@@ -2397,15 +2397,133 @@ body.dark .monthly-badge.dn{background:#3a1a1a;color:#e05a4e;}
 .sched-event.sm{padding:0 4px;font-size:10px;line-height:1;white-space:nowrap;border-radius:4px;justify-content:flex-start;}
 </style>
 
+<style id="pcd-style">
+@media(min-width:681px){
+#page-dashboard{--pcd-ac:#2D4BE0;--pcd-ac-bg:#E8ECFC;--pcd-mute:#6B6B75;--pcd-chk:#A9A9B4;--pcd-line:#EFEFF2;--pcd-field:#F7F7F9;padding:12px 16px 28px;}
+body.dark #page-dashboard{--pcd-ac:#8EA2FF;--pcd-ac-bg:rgba(142,162,255,.16);--pcd-mute:#9C9CA6;--pcd-chk:#5B5B66;--pcd-line:#26272A;--pcd-field:#202124;}
+#page-dashboard button:focus-visible,#page-dashboard input:focus-visible{outline:2px solid var(--pcd-ac);outline-offset:2px;}
+
+/* 헤더 */
+#page-dashboard .dash-header{margin-bottom:22px;}
+#page-dashboard .dash-date-lbl{font-size:14px;font-weight:600;letter-spacing:-.02em;text-transform:none;color:var(--text2);margin-bottom:2px;}
+#page-dashboard .dash-title{font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1.1;}
+
+/* 지표: 한 장의 패널, 4칸 */
+#page-dashboard .dm-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-bottom:16px;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+#page-dashboard .dm-card{flex:none;background:transparent;border-radius:0;padding:20px 26px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;border-left:1px solid var(--border);}
+#page-dashboard .dm-card:first-child{border-left:none;}
+#page-dashboard .dm-card .dm-eyebrow{font-size:13px;font-weight:600;letter-spacing:-.01em;color:var(--text2);}
+#page-dashboard .dm-eyebrow svg{display:none;}
+#page-dashboard .dm-val-row{margin-top:0;align-items:flex-end;gap:8px;}
+#page-dashboard .dm-card .dm-val{font-size:40px;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--text);}
+#page-dashboard .dm-val span{font-size:16px;font-weight:600;letter-spacing:-.02em;color:var(--pcd-mute);margin-left:4px;}
+#page-dashboard .dm-card .dm-sub{font-size:13px;font-weight:500;margin-top:0;color:var(--pcd-mute);}
+#page-dashboard #dm-sub,#page-dashboard .dm-ring-wrap{display:none;}
+#page-dashboard #dm-done{font-size:40px;font-weight:700;letter-spacing:-.04em;color:var(--text);margin-left:0;}
+#page-dashboard .dm-delta{background:var(--pcd-ac-bg);color:var(--pcd-ac);}
+#page-dashboard .dm-add-btn{top:16px;right:20px;width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:18px;}
+#page-dashboard .dm-add-btn:hover{background:var(--surface2);}
+#page-dashboard .dm-seg{display:flex;gap:4px;min-height:6px;}
+#page-dashboard .dm-seg i{flex:1;min-width:0;height:6px;border-radius:3px;background:var(--border);}
+#page-dashboard .dm-seg i.on{background:var(--pcd-ac);}
+
+/* 패널 */
+#page-dashboard .dash-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:stretch;}
+#page-dashboard .dash-col{gap:16px;min-width:0;}
+#page-dashboard .do-card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:none;padding:0;}
+#page-dashboard .do-card-head{padding:18px 22px 10px;margin:0;}
+#page-dashboard .do-card-left{gap:10px;}
+#page-dashboard .do-eyebrow{font-size:17px;font-weight:700;letter-spacing:-.02em;text-transform:none;color:var(--text);}
+#page-dashboard .badge{background:none;border:none;border-radius:0;padding:0;font-size:13px;font-weight:600;color:var(--text2);}
+#page-dashboard .icon-btn,#page-dashboard .card-add-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:18px;}
+#page-dashboard .icon-btn:hover,#page-dashboard .card-add-btn:hover{background:var(--surface2);border-color:var(--border);color:var(--text);}
+#page-dashboard .memo-pins-btn{background:var(--pcd-ac-bg);color:var(--pcd-ac);}
+#page-dashboard .card-body{padding:0 0 8px;}
+#card-habit,#card-todo,#card-diary{flex:1 1 auto;}
+#page-dashboard .dash-col>#card-memo,#page-dashboard .dash-col>#card-meal{flex:0 0 auto;}
+#page-dashboard .dash-col>.do-card:only-child{flex:1 1 auto;}
+#page-dashboard .todo-list>.empty,#page-dashboard .habit-list>.empty{padding:14px 22px;font-style:normal;font-size:14px;color:var(--pcd-mute);border-top:1px solid var(--pcd-line);}
+
+/* 체크 (습관·할 일 공통) */
+#page-dashboard .habit-chk,#page-dashboard .todo-chk{width:24px;height:24px;border-radius:50%;border:2px solid var(--pcd-chk);font-size:0;position:relative;background:transparent;}
+#page-dashboard .habit-chk.on,#page-dashboard .todo-chk.on{background:var(--pcd-ac);border-color:var(--pcd-ac);}
+#page-dashboard .habit-chk.on::after,#page-dashboard .todo-chk.on::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat;}
+
+/* 습관 */
+#page-dashboard .pcd-bar{margin:0 22px 8px;height:6px;border-radius:3px;background:var(--border);overflow:hidden;}
+#page-dashboard .pcd-bar>div{height:100%;width:0;background:var(--pcd-ac);transition:width .4s ease;}
+#page-dashboard .habit-list{gap:0;margin:0;}
+#page-dashboard .habit-row{gap:14px;min-height:52px;padding:0 22px;border-top:1px solid var(--pcd-line);border-bottom:none;}
+#page-dashboard .habit-name{font-size:15px;font-weight:600;color:var(--text);}
+#page-dashboard .habit-name.done{color:var(--pcd-mute);text-decoration:line-through;font-weight:500;}
+#page-dashboard .habit-streak{font-size:12px;font-weight:500;color:var(--pcd-mute);}
+#page-dashboard .habit-tod{font-size:12px;font-weight:500;color:var(--pcd-mute);width:28px;text-align:right;flex-shrink:0;}
+
+/* 할 일 */
+#page-dashboard .pc-todo-toggle{background:var(--surface2);border-radius:10px;padding:3px;}
+#page-dashboard .pc-todo-toggle-btn{height:30px;padding:0 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--text2);}
+#page-dashboard .pc-todo-toggle-btn.active{background:var(--card);color:var(--text);box-shadow:0 1px 2px rgba(20,20,30,.1);}
+#page-dashboard #todo-today-date,#page-dashboard #todo-tomorrow-date{display:none;}
+#page-dashboard .todo-list{gap:0;margin:0;}
+#page-dashboard .todo-row{gap:12px;min-height:50px;padding:0 22px;border-top:1px solid var(--pcd-line);}
+#page-dashboard .todo-text{font-size:15px;font-weight:600;}
+#page-dashboard .todo-text.done{color:var(--pcd-mute);font-weight:500;}
+#page-dashboard .todo-inp-row,#page-dashboard .memo-inp-row{gap:8px;padding:12px 22px 16px;margin:0;}
+#page-dashboard .todo-inp{min-width:0;height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--border);background:var(--pcd-field);font-size:14px;}
+#page-dashboard .todo-inp:focus{border-color:var(--pcd-ac);}
+#page-dashboard .add-btn{width:40px;height:40px;padding:0;border-radius:10px;border:none;background:var(--text);color:var(--card);font-size:22px;line-height:1;flex-shrink:0;}
+#page-dashboard .add-btn:hover{background:var(--text);color:var(--card);border:none;opacity:.88;}
+
+/* 메모 */
+#page-dashboard .memo-inp-row{padding:2px 22px 12px;}
+#page-dashboard .memo-list{max-height:260px;}
+#page-dashboard .memo-row{align-items:center;gap:12px;min-height:46px;padding:0 22px;border-top:1px solid var(--pcd-line);}
+#page-dashboard .memo-row+.memo-row{border-top:1px solid var(--pcd-line);}
+#page-dashboard .memo-time{background:none;color:var(--pcd-mute);font-size:12px;font-weight:600;min-width:0;padding:0;border-radius:0;}
+#page-dashboard .memo-row.pinned .memo-time{background:none;color:var(--pcd-ac);}
+#page-dashboard .memo-text{font-size:14px;font-weight:500;padding:12px 0;}
+#page-dashboard .memo-pin.on,#page-dashboard .memo-pin:hover{color:var(--pcd-ac);}
+#page-dashboard .memo-tag{color:var(--pcd-ac);}
+#page-dashboard .memo-empty{padding:12px 22px;font-style:normal;font-size:14px;color:var(--pcd-mute);border-top:1px solid var(--pcd-line);}
+
+/* 식사 */
+#page-dashboard .pc-meal-row{gap:12px;min-height:46px;padding:0 22px;border-top:1px solid var(--pcd-line);}
+#page-dashboard .pc-meal-row+.pc-meal-row{border-top:1px solid var(--pcd-line);}
+#page-dashboard .pc-meal-chip{width:36px;text-align:left;background:none;color:var(--text2);font-size:13px;font-weight:600;padding:0;border-radius:0;}
+#page-dashboard .pc-meal-text{font-size:14px;font-weight:600;}
+#page-dashboard .pc-meal-text.empty{font-weight:400;font-style:normal;color:var(--pcd-mute);}
+
+/* 일기 */
+#page-dashboard #diary-mood-disp{font-size:20px;margin-left:0;}
+#page-dashboard #card-diary .card-body{padding:0 22px 8px;}
+#page-dashboard .diary-card-preview{background:none;border-radius:0;border-top:1px solid var(--pcd-line);padding:16px 0 0;margin-top:4px;min-height:0;display:block;}
+#page-dashboard .diary-card-preview:has(.diary-prev-empty){justify-content:flex-start;}
+#page-dashboard .diary-card-preview:hover{background:none;}
+#page-dashboard .diary-prev-emoji{display:none;}
+#page-dashboard .diary-prev-title{font-size:15px;font-weight:700;margin-bottom:6px;white-space:normal;}
+#page-dashboard .diary-prev-body{font-size:15px;line-height:1.7;color:var(--text);-webkit-line-clamp:8;}
+#page-dashboard .diary-prev-empty{font-size:14px;font-style:normal;color:var(--pcd-mute);}
+#page-dashboard .pcd-foot{padding:0 22px 20px;}
+#page-dashboard .pcd-ghost{height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--border);background:var(--card);font-size:14px;font-weight:600;color:var(--text);cursor:pointer;}
+#page-dashboard .pcd-ghost:hover{background:var(--surface2);}
+}
+@media(min-width:681px) and (max-width:900px){
+#page-dashboard .dm-row{grid-template-columns:repeat(2,minmax(0,1fr));}
+#page-dashboard .dm-card:nth-child(odd){border-left:none;}
+#page-dashboard .dm-card:nth-child(n+3){border-top:1px solid var(--border);}
+}
+</style>
 <style id="nf-style">
+:root{--nf-ac:#2D4BE0;--nf-ac-bg:#E8ECFC}
+body.dark{--nf-ac:#9DB0FF;--nf-ac-bg:rgba(157,176,255,.16)}
 /* ── 새로운 기능 안내 (nf-) ── */
 .nf-ico{width:40px;height:40px;border-radius:12px;background:var(--surface2);color:var(--text);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.nf-ico.new{background:var(--accent-light);color:var(--accent)}
+.nf-ico.new{background:var(--nf-ac-bg);color:var(--nf-ac)}
 .nf-it{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--border)}
 .nf-it:first-child{border-top:none}
 .nf-itt{font-size:15px;font-weight:700;color:var(--text);line-height:1.35}
 .nf-itd{font-size:14px;color:var(--text2);line-height:1.55;margin-top:3px}
-.nf-chip{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-light);padding:3px 9px;border-radius:20px;white-space:nowrap}
+.nf-chip{font-size:12px;font-weight:700;color:var(--nf-ac);background:var(--nf-ac-bg);padding:3px 9px;border-radius:20px;white-space:nowrap}
 .nf-gd{font-size:13px;font-weight:600;color:var(--text2);display:flex;align-items:center;gap:8px;padding:14px 0 2px}
 .nf-gd:first-child{padding-top:0}
 .nf-acc{border-top:1px solid var(--border)}
@@ -2414,7 +2532,7 @@ body.dark .monthly-badge.dn{background:#3a1a1a;color:#e05a4e;}
 .nf-acc summary::-webkit-details-marker{display:none}
 .nf-acc summary::after{content:'';width:8px;height:8px;border-right:2px solid var(--text3);border-bottom:2px solid var(--text3);transform:rotate(45deg);margin-left:auto;margin-right:4px;transition:transform .2s}
 .nf-acc[open] summary::after{transform:rotate(-135deg)}
-.nf-acc summary:focus-visible,.nf-btn:focus-visible,.nfm-back:focus-visible,.nfm-seg button:focus-visible,.nfp-x:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.nf-acc summary:focus-visible,.nf-btn:focus-visible,.nfm-back:focus-visible,.nfm-seg button:focus-visible,.nfp-x:focus-visible{outline:2px solid var(--nf-ac);outline-offset:2px;border-radius:8px}
 .nf-acc ol{margin:0;padding:0 4px 14px;list-style:none;counter-reset:nfs}
 .nf-acc li{display:flex;gap:10px;font-size:14px;line-height:1.6;color:var(--text);counter-increment:nfs;padding:2px 0}
 .nf-acc li::before{content:counter(nfs);width:20px;height:20px;border-radius:10px;background:var(--text);color:var(--bg);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
@@ -2432,7 +2550,7 @@ body.dark .monthly-badge.dn{background:#3a1a1a;color:#e05a4e;}
 .nfm-sheet{position:fixed;inset:0;z-index:23002;background:var(--bg);color:var(--text);display:flex;flex-direction:column;transform:translateY(100%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
 .nfm-sheet.open{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .nfm-top{display:flex;align-items:center;gap:8px;padding:max(14px,env(safe-area-inset-top)) 16px 10px}
-.nfm-top h2{margin:0;font-size:26px;font-weight:800;letter-spacing:-0.04em;color:var(--text)}
+.nfm-top h2{margin:0;font-size:28px;font-weight:800;letter-spacing:-0.04em;color:var(--text)}
 .nfm-back{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow)}
 .nfm-seg{display:flex;background:var(--surface2);border-radius:12px;padding:3px;margin:4px 16px 12px}
 .nfm-seg button{flex:1;height:38px;border-radius:10px;border:0;background:transparent;font-family:inherit;font-size:14px;font-weight:600;color:var(--text2);cursor:pointer}
@@ -2440,7 +2558,7 @@ body.dark .monthly-badge.dn{background:#3a1a1a;color:#e05a4e;}
 .nfm-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
 .nfm-panel{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:2px 16px;margin-top:6px}
 .n3-gear.nf-dot{position:relative}
-.n3-gear.nf-dot::after{content:'';position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--bg)}
+.n3-gear.nf-dot::after{content:'';position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--nf-ac);box-shadow:0 0 0 2px var(--bg)}
 /* PC */
 .nfp-dim{position:fixed;inset:0;background:rgba(23,23,26,.5);z-index:23000;display:none;align-items:center;justify-content:center}
 .nfp-dim.open{display:flex}
@@ -2450,6 +2568,15 @@ body.dark .monthly-badge.dn{background:#3a1a1a;color:#e05a4e;}
 .nfp-foot .nf-btn{height:44px;padding:0 24px;border-radius:12px;font-size:14px}
 .nfp-foot .nf-btn.s{border:1px solid var(--border)}
 @media (prefers-reduced-motion:reduce){.nfm-pop,.nfm-sheet,.nfm-dim,.nf-acc summary::after{transition:none!important}}
+
+/* PC 설정: 좌우 두 칸 */
+.nfp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px;align-items:start;margin-bottom:14px}
+.nfp-panel{background:var(--card);border:1px solid var(--border);border-radius:18px;min-width:0}
+.nfp-ph{display:flex;align-items:center;gap:10px;padding:20px 22px 8px}
+.nfp-pt{font-size:18px;font-weight:700;color:var(--text)}
+.nfp-pb{padding:0 22px 10px}
+.nfp-pb .nf-acc summary{padding:0}
+.nfp-pb .nf-acc ol{padding:0 0 14px}
 </style>
 
 </head>
@@ -2789,7 +2916,7 @@ body.dark .monthly-badge.dn{background:#3a1a1a;color:#e05a4e;}
     <div class="page active" id="page-dashboard">
       <div class="dash-header">
         <div class="dash-date-lbl" id="dash-date-lbl"></div>
-        <div class="dash-title">TODAY</div>
+        <div class="dash-title" id="dash-title"></div>
       </div>
 
       <!-- 4칸 지표 행 -->
@@ -2805,6 +2932,7 @@ body.dark .monthly-badge.dn{background:#3a1a1a;color:#e05a4e;}
               <div class="dm-sub" id="dm-sub">목표 달성률 0%</div>
             </div>
           </div>
+          <div class="dm-seg" id="dm-seg"></div>
           <div class="dm-ring-wrap">
             <svg class="dm-ring-svg" width="82" height="82" viewBox="0 0 82 82">
               <circle class="dm-ring-track" cx="41" cy="41" r="35" stroke-width="7"/>
@@ -2854,15 +2982,18 @@ body.dark .monthly-badge.dn{background:#3a1a1a;color:#e05a4e;}
           <!-- 습관 체크 -->
           <div class="do-card" id="card-habit">
             <div class="do-card-head">
-              <div class="do-card-left"><span class="do-eyebrow">습관 체크</span><span class="badge badge-green" id="habit-badge">0/0</span></div>
-              <button class="card-add-btn" onclick="goPage('settings')" title="습관 추가/관리">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
-              </button>
+              <div class="do-card-left"><span class="do-eyebrow">습관</span><span class="badge badge-green" id="habit-badge">0/0</span></div>
+              <button class="card-add-btn" onclick="goPage('settings')" title="습관 추가/관리" aria-label="습관 관리"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
             </div>
+            <div class="pcd-bar"><div id="habit-bar"></div></div>
             <div class="card-body" id="cb-habit">
               <div class="habit-list" id="habit-list"></div>
             </div>
           </div>
+
+        </div>
+
+        <div class="dash-col dash-col-mid">
 
           <!-- 할 일 (오늘/내일 토글로 병합) -->
           <div class="do-card" id="card-todo">
@@ -2897,40 +3028,10 @@ body.dark .monthly-badge.dn{background:#3a1a1a;color:#e05a4e;}
             </div>
           </div>
 
-        </div>
-
-        <div class="dash-col dash-col-right">
-
-          <!-- 식사 -->
-          <div class="do-card" id="card-meal">
-            <div class="do-card-head">
-              <div class="do-card-left"><span class="do-eyebrow">식사</span><span class="badge badge-gray" id="meal-badge"></span></div>
-              <button class="icon-btn" onclick="openModal('meal')">+</button>
-            </div>
-            <div class="card-body">
-              <div id="meal-list-pc"></div>
-            </div>
-          </div>
-
-          <!-- 오늘의 일기 (남은 높이 채움) -->
-          <div class="do-card" id="card-diary">
-            <div class="do-card-head">
-              <div class="do-card-left"><span class="do-eyebrow">오늘의 일기</span><span id="diary-mood-disp" style="font-size:16px;margin-left:4px;"></span></div>
-              <div style="display:flex;align-items:center;gap:6px;">
-                <button class="icon-btn" id="diary-add-btn" onclick="openDiaryEditor()">+</button>
-              </div>
-            </div>
-            <div class="card-body" id="cb-diary">
-              <div id="diary-preview" class="diary-card-preview" style="flex:1;">
-                <div class="diary-prev-empty">일기를 작성하세요</div>
-              </div>
-            </div>
-          </div>
-
           <!-- MEMO (PC 전용) -->
           <div class="do-card" id="card-memo">
             <div class="do-card-head">
-              <div class="do-card-left"><span class="do-eyebrow">MEMO</span><span class="badge badge-gray" id="memo-badge"></span></div>
+              <div class="do-card-left"><span class="do-eyebrow">메모</span><span class="badge badge-gray" id="memo-badge"></span></div>
               <button class="memo-pins-btn" id="memo-pins-btn" onclick="openPinnedMemos()" style="display:none;"></button>
             </div>
             <div class="card-body">
@@ -2940,6 +3041,37 @@ body.dark .monthly-badge.dn{background:#3a1a1a;color:#e05a4e;}
               </div>
               <div class="memo-list" id="memo-list"></div>
             </div>
+          </div>
+
+        </div>
+
+        <div class="dash-col dash-col-right">
+
+          <!-- 식사 -->
+          <div class="do-card" id="card-meal">
+            <div class="do-card-head">
+              <div class="do-card-left"><span class="do-eyebrow">식사</span><span class="badge badge-gray" id="meal-badge"></span></div>
+              <button class="icon-btn" onclick="openModal('meal')" aria-label="식사 기록 추가"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+            <div class="card-body">
+              <div id="meal-list-pc"></div>
+            </div>
+          </div>
+
+          <!-- 오늘의 일기 -->
+          <div class="do-card" id="card-diary">
+            <div class="do-card-head">
+              <div class="do-card-left"><span class="do-eyebrow">오늘의 일기</span><span id="diary-mood-disp"></span></div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <button class="icon-btn" id="diary-add-btn" onclick="openDiaryEditor()" aria-label="일기 쓰기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>
+              </div>
+            </div>
+            <div class="card-body" id="cb-diary">
+              <div id="diary-preview" class="diary-card-preview" style="flex:1;">
+                <div class="diary-prev-empty">일기를 작성하세요</div>
+              </div>
+            </div>
+            <div class="pcd-foot" id="diary-foot" style="display:none;"><button class="pcd-ghost" onclick="openDiaryEditor()">이어서 쓰기</button></div>
           </div>
 
         </div>
@@ -3075,13 +3207,15 @@ body.dark .monthly-badge.dn{background:#3a1a1a;color:#e05a4e;}
 
     <!-- SETTINGS -->
     <div class="page" id="page-settings">
-      <div class="settings-section" id="nfp-news-sec">
-        <div class="settings-head" style="display:flex;align-items:center;gap:8px;">새로운 기능 <span class="nf-chip" id="nfp-chip" style="display:none;">새 소식</span></div>
-        <div class="settings-body" id="nfp-news"></div>
-      </div>
-      <div class="settings-section" id="nfp-guide-sec">
-        <div class="settings-head">사용법</div>
-        <div class="settings-body" id="nfp-guide"></div>
+      <div class="nfp-grid">
+        <div class="nfp-panel" id="nfp-news-sec">
+          <div class="nfp-ph"><span class="nfp-pt">새로운 기능</span><span class="nf-chip" id="nfp-chip" style="display:none;">새 소식</span></div>
+          <div class="nfp-pb" id="nfp-news"></div>
+        </div>
+        <div class="nfp-panel" id="nfp-guide-sec">
+          <div class="nfp-ph"><span class="nfp-pt">사용법</span></div>
+          <div class="nfp-pb" id="nfp-guide"></div>
+        </div>
       </div>
       <div class="settings-section">
         <div class="settings-head">위젯 표시</div>
@@ -3574,6 +3708,27 @@ body.dark .monthly-badge.dn{background:#3a1a1a;color:#e05a4e;}
       </div>
     </div>
 
+    <!-- 도움말 -->
+    <div class="mob-set-section-lbl">도움말</div>
+    <div class="mob-group-card">
+      <div class="mob-set-row" onclick="nfMobOpen('news')" role="button" tabindex="0" aria-label="새로운 기능">
+        <div class="mob-set-icon" style="background:#ECECF7;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6667AB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+        </div>
+        <span class="mob-set-row-title">새로운 기능</span>
+        <span class="nf-chip" id="nfm-set-chip" style="display:none;margin-left:auto;">새 소식</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </div>
+      <div class="mob-set-sep"></div>
+      <div class="mob-set-row" onclick="nfMobOpen('guide')" role="button" tabindex="0" aria-label="사용법">
+        <div class="mob-set-icon" style="background:#E6F7EB;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#34C759" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17v.1"/></svg>
+        </div>
+        <span class="mob-set-row-title">사용법</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </div>
+    </div>
+
     <!-- 데이터 -->
     <div class="mob-set-section-lbl">데이터</div>
     <div class="mob-group-card">
@@ -3605,23 +3760,6 @@ body.dark .monthly-badge.dn{background:#3a1a1a;color:#e05a4e;}
     <!-- 정보 -->
     <div class="mob-set-section-lbl">정보</div>
     <div class="mob-group-card">
-      <div class="mob-set-row" onclick="nfMobOpen('news')" role="button" tabindex="0" aria-label="새로운 기능">
-        <div class="mob-set-icon" style="background:#ECECF7;">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6667AB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
-        </div>
-        <span class="mob-set-row-title">새로운 기능</span>
-        <span class="nf-chip" id="nfm-set-chip" style="display:none;margin-left:auto;">새 소식</span>
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-      </div>
-      <div class="mob-set-sep"></div>
-      <div class="mob-set-row" onclick="nfMobOpen('guide')" role="button" tabindex="0" aria-label="사용법">
-        <div class="mob-set-icon" style="background:#E6F7EB;">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#34C759" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17v.1"/></svg>
-        </div>
-        <span class="mob-set-row-title">사용법</span>
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-      </div>
-      <div class="mob-set-sep"></div>
       <div class="mob-set-row" onclick="mobShareApp()">
         <div class="mob-set-icon" style="background:#E5EFF9;">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3E83C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.2M8.3 13.3l7.4 4.2"/></svg>
@@ -4720,7 +4858,14 @@ function goPage(page){
 function updateDateLabel(){
   const s=formatDate(curDateStr);
   const dl=document.getElementById('date-lbl');if(dl)dl.textContent=s;
-  const dd=document.getElementById('dash-date-lbl');if(dd)dd.textContent=s;
+  const dd=document.getElementById('dash-date-lbl');
+  const dtl=document.getElementById('dash-title');
+  if(dd||dtl){
+    const dp=curDateStr.split('-').map(Number);
+    const wk=['일','월','화','수','목','금','토'][new Date(dp[0],dp[1]-1,dp[2]).getDay()];
+    if(dd)dd.textContent=dp[0]+'년 · '+wk+'요일';
+    if(dtl)dtl.textContent=dp[1]+'월 '+dp[2]+'일';
+  }
   const sd=document.getElementById('sidebar-date');if(sd)sd.textContent=formatDate(todayStr());
 }
 function moveDate(dir){
@@ -4742,6 +4887,12 @@ function updateHero(d,habits){
 
   const dmDone=document.getElementById('dm-done');if(dmDone)dmDone.textContent=done;
   const dmTotal=document.getElementById('dm-total');if(dmTotal)dmTotal.textContent='/'+total;
+  const dmSeg=document.getElementById('dm-seg');
+  if(dmSeg){
+    const n=Math.min(total,20),on=total?Math.round(done/total*n):0;
+    let sh='';for(let i=0;i<n;i++)sh+='<i'+(i<on?' class="on"':'')+'></i>';
+    dmSeg.innerHTML=sh;
+  }
   const dmSub=document.getElementById('dm-sub');if(dmSub)dmSub.textContent='목표 달성률 '+pct+'%';
   const dmPct=document.getElementById('dm-ring-pct');if(dmPct)dmPct.textContent=pct+'%';
   const dmRing=document.getElementById('dm-ring-fill');
@@ -5365,32 +5516,18 @@ function renderHabits(d,habits){
         chk.setDate(chk.getDate()-1);
       }
     }
+    const tod=(h.period||'morning')==='morning'?'오전':'오후';
     return`<div class="habit-row">
       <div class="habit-chk ${on?'on':''}" onclick="toggleHabit('${nm.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}')">${on?'✓':''}</div>
       <span class="habit-name ${on?'done':''}">${nm}</span>
-      <span class="habit-streak">${streak}일</span>
+      ${streak>=2?`<span class="habit-streak">${streak}일 연속</span>`:''}
+      <span class="habit-tod">${tod}</span>
     </div>`;
   };
-  const groupHtml=(period,title)=>{
-    const items=habits.filter(h=>(h.period||'morning')===period);
-    const doneCnt=items.filter(h=>d.habits&&d.habits[habitName(h)]).length;
-    const open=pcHabitOpenGroups[period];
-    const iconSvg=period==='morning'
-      ?`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="17" r="4"/><path d="M12 3v2M4.2 8.2l1.4 1.4M19.8 8.2l-1.4 1.4M3 17h2M19 17h2"/></svg>`
-      :`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.5A8.5 8.5 0 1 1 11.5 4a7 7 0 0 0 8.5 8.5z"/></svg>`;
-    return`<div class="habit-subgroup ${open?'open':''}">
-      <div class="habit-subgroup-head" onclick="togglePcHabitGroup('${period}')">
-        <div class="habit-subgroup-icon">${iconSvg}</div>
-        <span class="habit-subgroup-title">${title}</span>
-        <span class="habit-subgroup-cnt">${doneCnt}/${items.length}</span>
-        <svg class="habit-subgroup-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-      </div>
-      <div class="habit-subgroup-body">
-        ${items.length?items.map(rowHtml).join(''):'<div class="habit-subgroup-empty">등록된 습관이 없습니다</div>'}
-      </div>
-    </div>`;
-  };
-  list.innerHTML=groupHtml('morning','오전 습관')+groupHtml('evening','오후 습관');
+  // 오전·오후를 한 목록으로 (오전 → 오후 순서, 데이터 구조는 그대로)
+  const isAm=h=>(h.period||'morning')==='morning';
+  const ordered=habits.filter(isAm).concat(habits.filter(h=>!isAm(h)));
+  list.innerHTML=ordered.map(rowHtml).join('');
 }
 function togglePcHabitGroup(period){
   pcHabitOpenGroups[period]=!pcHabitOpenGroups[period];
@@ -5420,6 +5557,7 @@ function renderDiaryPreview(d){
   const hasDiary=!!(d.diary||d.diaryTitle);
   // + 버튼: 일기 없을 때만 표시
   if(addBtn)addBtn.style.display=hasDiary?'none':'flex';
+  const dFoot=document.getElementById('diary-foot');if(dFoot)dFoot.style.display=hasDiary?'block':'none';
   if(!hasDiary){
     el.style.cursor='default';
     el.onclick=null;
@@ -5751,7 +5889,7 @@ function renderMealListPc(meals){
     const foodList=recs.map(r=>r.food).join(', ');
     return`<div class="pc-meal-row">
       <div class="pc-meal-chip">${s}</div>
-      <div class="pc-meal-text${done?'':' empty'}">${done?foodList:'아직 기록 전'}</div>
+      <div class="pc-meal-text${done?'':' empty'}">${done?foodList:'기록 없음'}</div>
       ${done?`<button class="pc-meal-del" onclick="pcDelMealSlot('${s}')">×</button>`:''}
     </div>`;
   }).join('');
@@ -9252,7 +9390,7 @@ window.addEventListener('focus',()=>{mobAutoPullIfDue();});
 <div class="nfm-pop" id="nfm-pop" role="dialog" aria-modal="true" aria-labelledby="nfm-pop-t" aria-hidden="true">
   <div class="nfm-grab"></div>
   <span class="nf-chip" id="nfm-pop-chip"></span>
-  <div class="nf-poptitle" id="nfm-pop-t">새로운 소식이 있어요</div>
+  <div class="nf-poptitle" id="nfm-pop-t">새로운 기능이<br>추가됐어요</div>
   <div id="nfm-pop-items"></div>
   <button class="nf-btn p" id="nfm-pop-ok" style="margin-top:10px;" onclick="nfMobPopClose()">확인</button>
   <button class="nf-btn s" style="margin-top:4px;" onclick="nfMobPopGuide()">사용법 보기</button>
@@ -9272,7 +9410,7 @@ window.addEventListener('focus',()=>{mobAutoPullIfDue();});
   <div class="nfp-modal" role="dialog" aria-modal="true" aria-labelledby="nfp-pop-t">
     <div style="display:flex;align-items:center;"><span class="nf-chip" id="nfp-pop-chip"></span><div style="flex:1"></div>
       <button class="nfp-x" onclick="nfPcPopClose()" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="nf-poptitle" id="nfp-pop-t" style="font-size:26px;margin:12px 0 8px;">새로운 소식이 있어요</div>
+    <div class="nf-poptitle" id="nfp-pop-t" style="font-size:26px;margin:12px 0 8px;">새로운 기능이 추가됐어요</div>
     <div id="nfp-pop-items"></div>
     <div class="nfp-foot"><button class="nf-btn s" onclick="nfPcPopGuide()">사용법 보기</button><button class="nf-btn p" id="nfp-pop-ok" onclick="nfPcPopClose()">확인</button></div>
   </div>
@@ -9350,8 +9488,8 @@ function setVis(el,on){if(el)el.style.display=on?'':'none';}
 function refreshBadges(){
   var u=unseen();
   var g=document.querySelector('.n3-gear');if(g)g.classList.toggle('nf-dot',u);
-  setVis(document.getElementById('nfm-set-chip'),u);
-  setVis(document.getElementById('nfp-chip'),u);
+  var n=NF_NEWS[0]?NF_NEWS[0].items.length:0;
+  ['nfm-set-chip','nfp-chip'].forEach(function(id){var c=document.getElementById(id);if(c){c.textContent='새 소식 '+n;setVis(c,u);}});
 }
 function markSeen(){lset(NF_KEY,latestId());refreshBadges();}
 function popItems(){var e=NF_NEWS[0];return e?e.items.map(function(it){return itemHtml(it,true);}).join(''):'';}
