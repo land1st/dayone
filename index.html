@@ -2396,6 +2396,62 @@ body.dark .monthly-badge.dn{background:#3a1a1a;color:#e05a4e;}
 .sched-cell.hl{border-bottom:1px solid var(--border);}
 .sched-event.sm{padding:0 4px;font-size:10px;line-height:1;white-space:nowrap;border-radius:4px;justify-content:flex-start;}
 </style>
+
+<style id="nf-style">
+/* ── 새로운 기능 안내 (nf-) ── */
+.nf-ico{width:40px;height:40px;border-radius:12px;background:var(--surface2);color:var(--text);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nf-ico.new{background:var(--accent-light);color:var(--accent)}
+.nf-it{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--border)}
+.nf-it:first-child{border-top:none}
+.nf-itt{font-size:15px;font-weight:700;color:var(--text);line-height:1.35}
+.nf-itd{font-size:14px;color:var(--text2);line-height:1.55;margin-top:3px}
+.nf-chip{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-light);padding:3px 9px;border-radius:20px;white-space:nowrap}
+.nf-gd{font-size:13px;font-weight:600;color:var(--text2);display:flex;align-items:center;gap:8px;padding:14px 0 2px}
+.nf-gd:first-child{padding-top:0}
+.nf-acc{border-top:1px solid var(--border)}
+.nf-acc:first-child{border-top:none}
+.nf-acc summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:52px;padding:0 4px;font-size:15px;font-weight:700;color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nf-acc summary::-webkit-details-marker{display:none}
+.nf-acc summary::after{content:'';width:8px;height:8px;border-right:2px solid var(--text3);border-bottom:2px solid var(--text3);transform:rotate(45deg);margin-left:auto;margin-right:4px;transition:transform .2s}
+.nf-acc[open] summary::after{transform:rotate(-135deg)}
+.nf-acc summary:focus-visible,.nf-btn:focus-visible,.nfm-back:focus-visible,.nfm-seg button:focus-visible,.nfp-x:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.nf-acc ol{margin:0;padding:0 4px 14px;list-style:none;counter-reset:nfs}
+.nf-acc li{display:flex;gap:10px;font-size:14px;line-height:1.6;color:var(--text);counter-increment:nfs;padding:2px 0}
+.nf-acc li::before{content:counter(nfs);width:20px;height:20px;border-radius:10px;background:var(--text);color:var(--bg);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.nf-btn{height:50px;border-radius:14px;border:0;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nf-btn.p{background:var(--text);color:var(--bg)}
+.nf-btn.s{background:transparent;color:var(--text);font-weight:600}
+.nf-poptitle{font-size:24px;font-weight:800;letter-spacing:-0.04em;line-height:1.3;color:var(--text);margin:10px 0 6px}
+/* 모바일 */
+.nfm-dim{position:fixed;inset:0;background:rgba(23,23,26,.5);z-index:23000;opacity:0;pointer-events:none;transition:opacity .2s}
+.nfm-dim.open{opacity:1;pointer-events:auto}
+.nfm-pop{position:fixed;left:0;right:0;bottom:0;z-index:23001;background:var(--card);color:var(--text);border-radius:28px 28px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
+.nfm-pop.open{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.nfm-grab{width:40px;height:5px;border-radius:3px;background:var(--border2);margin:0 auto 16px}
+.nfm-pop .nf-btn{width:100%}
+.nfm-sheet{position:fixed;inset:0;z-index:23002;background:var(--bg);color:var(--text);display:flex;flex-direction:column;transform:translateY(100%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
+.nfm-sheet.open{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.nfm-top{display:flex;align-items:center;gap:8px;padding:max(14px,env(safe-area-inset-top)) 16px 10px}
+.nfm-top h2{margin:0;font-size:26px;font-weight:800;letter-spacing:-0.04em;color:var(--text)}
+.nfm-back{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow)}
+.nfm-seg{display:flex;background:var(--surface2);border-radius:12px;padding:3px;margin:4px 16px 12px}
+.nfm-seg button{flex:1;height:38px;border-radius:10px;border:0;background:transparent;font-family:inherit;font-size:14px;font-weight:600;color:var(--text2);cursor:pointer}
+.nfm-seg button[aria-selected="true"]{background:var(--card);color:var(--text);font-weight:700;box-shadow:var(--shadow)}
+.nfm-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
+.nfm-panel{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:2px 16px;margin-top:6px}
+.n3-gear.nf-dot{position:relative}
+.n3-gear.nf-dot::after{content:'';position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--bg)}
+/* PC */
+.nfp-dim{position:fixed;inset:0;background:rgba(23,23,26,.5);z-index:23000;display:none;align-items:center;justify-content:center}
+.nfp-dim.open{display:flex}
+.nfp-modal{width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow-y:auto;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:22px;padding:26px 30px 24px;box-shadow:0 24px 60px rgba(20,20,30,.3)}
+.nfp-x{width:34px;height:34px;border-radius:10px;border:0;background:var(--surface2);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.nfp-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+.nfp-foot .nf-btn{height:44px;padding:0 24px;border-radius:12px;font-size:14px}
+.nfp-foot .nf-btn.s{border:1px solid var(--border)}
+@media (prefers-reduced-motion:reduce){.nfm-pop,.nfm-sheet,.nfm-dim,.nf-acc summary::after{transition:none!important}}
+</style>
+
 </head>
 <body>
 
@@ -3019,6 +3075,14 @@ body.dark .monthly-badge.dn{background:#3a1a1a;color:#e05a4e;}
 
     <!-- SETTINGS -->
     <div class="page" id="page-settings">
+      <div class="settings-section" id="nfp-news-sec">
+        <div class="settings-head" style="display:flex;align-items:center;gap:8px;">새로운 기능 <span class="nf-chip" id="nfp-chip" style="display:none;">새 소식</span></div>
+        <div class="settings-body" id="nfp-news"></div>
+      </div>
+      <div class="settings-section" id="nfp-guide-sec">
+        <div class="settings-head">사용법</div>
+        <div class="settings-body" id="nfp-guide"></div>
+      </div>
       <div class="settings-section">
         <div class="settings-head">위젯 표시</div>
         <div class="settings-body" style="display:flex;flex-direction:column;gap:0;">
@@ -3541,6 +3605,23 @@ body.dark .monthly-badge.dn{background:#3a1a1a;color:#e05a4e;}
     <!-- 정보 -->
     <div class="mob-set-section-lbl">정보</div>
     <div class="mob-group-card">
+      <div class="mob-set-row" onclick="nfMobOpen('news')" role="button" tabindex="0" aria-label="새로운 기능">
+        <div class="mob-set-icon" style="background:#ECECF7;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6667AB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+        </div>
+        <span class="mob-set-row-title">새로운 기능</span>
+        <span class="nf-chip" id="nfm-set-chip" style="display:none;margin-left:auto;">새 소식</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </div>
+      <div class="mob-set-sep"></div>
+      <div class="mob-set-row" onclick="nfMobOpen('guide')" role="button" tabindex="0" aria-label="사용법">
+        <div class="mob-set-icon" style="background:#E6F7EB;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#34C759" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17v.1"/></svg>
+        </div>
+        <span class="mob-set-row-title">사용법</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </div>
+      <div class="mob-set-sep"></div>
       <div class="mob-set-row" onclick="mobShareApp()">
         <div class="mob-set-icon" style="background:#E5EFF9;">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3E83C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.2M8.3 13.3l7.4 4.2"/></svg>
@@ -9164,6 +9245,193 @@ setInterval(()=>{if(gAccessToken)updateSyncUI(true);},60000); // 시간 경과�
 window.addEventListener('pageshow',()=>{mobAutoPullIfDue();});
 window.addEventListener('focus',()=>{mobAutoPullIfDue();});
 
+</script>
+
+<!-- ══ 새로운 기능 안내: 모바일 팝업·시트 / PC 모달 ══ -->
+<div class="nfm-dim" id="nfm-dim" onclick="nfMobPopClose()"></div>
+<div class="nfm-pop" id="nfm-pop" role="dialog" aria-modal="true" aria-labelledby="nfm-pop-t" aria-hidden="true">
+  <div class="nfm-grab"></div>
+  <span class="nf-chip" id="nfm-pop-chip"></span>
+  <div class="nf-poptitle" id="nfm-pop-t">새로운 소식이 있어요</div>
+  <div id="nfm-pop-items"></div>
+  <button class="nf-btn p" id="nfm-pop-ok" style="margin-top:10px;" onclick="nfMobPopClose()">확인</button>
+  <button class="nf-btn s" style="margin-top:4px;" onclick="nfMobPopGuide()">사용법 보기</button>
+</div>
+<div class="nfm-sheet" id="nfm-sheet" role="dialog" aria-modal="true" aria-labelledby="nfm-sheet-t" aria-hidden="true">
+  <div class="nfm-top">
+    <button class="nfm-back" onclick="nfMobClose()" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <h2 id="nfm-sheet-t">새로운 기능</h2>
+  </div>
+  <div class="nfm-seg" role="tablist">
+    <button role="tab" id="nfm-tab-news" aria-selected="true" onclick="nfMobTab('news')">업데이트</button>
+    <button role="tab" id="nfm-tab-guide" aria-selected="false" onclick="nfMobTab('guide')">사용법</button>
+  </div>
+  <div class="nfm-body" id="nfm-body"></div>
+</div>
+<div class="nfp-dim" id="nfp-dim" onclick="if(event.target===this)nfPcPopClose()">
+  <div class="nfp-modal" role="dialog" aria-modal="true" aria-labelledby="nfp-pop-t">
+    <div style="display:flex;align-items:center;"><span class="nf-chip" id="nfp-pop-chip"></span><div style="flex:1"></div>
+      <button class="nfp-x" onclick="nfPcPopClose()" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="nf-poptitle" id="nfp-pop-t" style="font-size:26px;margin:12px 0 8px;">새로운 소식이 있어요</div>
+    <div id="nfp-pop-items"></div>
+    <div class="nfp-foot"><button class="nf-btn s" onclick="nfPcPopGuide()">사용법 보기</button><button class="nf-btn p" id="nfp-pop-ok" onclick="nfPcPopClose()">확인</button></div>
+  </div>
+</div>
+
+<script>
+/* ══ 새로운 기능 안내 ══
+   안내 내용은 아래 NF_NEWS(업데이트 소식)와 NF_GUIDE_M / NF_GUIDE_PC(사용법)에 직접 작성합니다.
+   새 소식을 추가할 때는 NF_NEWS 맨 앞에 새 항목을 넣으세요. id가 바뀌면 모두에게 팝업이 한 번 뜹니다. */
+(function(){
+'use strict';
+var NF_KEY='do_news_seen'; // 이 기기에서 마지막으로 본 안내 id (Drive 동기화 대상 아님)
+var NF_NEWS=[
+  {id:'2026-12-03',date:'12월 3일',items:[
+    {ic:'bell',t:'새로운 기능 안내',d:'설정의 “새로운 기능”에서 업데이트 소식과 사용법을 다시 볼 수 있어요.'}]},
+  {id:'2026-11-17',date:'11월 17일',items:[
+    {ic:'sync',t:'PC 동기화 버튼',d:'PC 상단에서 Google Drive와 바로 동기화할 수 있어요.'}]},
+  {id:'2026-11-16',date:'11월 16일',items:[
+    {ic:'cal',t:'스케줄과 타임라인',d:'일정을 완료·미룸·취소로 표시하고, 하루 흐름을 타임라인으로 볼 수 있어요.'}]},
+  {id:'2026-11-15',date:'11월 15일',items:[
+    {ic:'book',t:'일기 탭',d:'모바일에서도 일기를 쓰고, 한 달 목록과 검색으로 찾아볼 수 있어요.'},
+    {ic:'face',t:'이번 주 기분',d:'오늘 화면에서 한 주의 기분을 아이콘으로 기록해요.'}]}
+];
+var NF_GUIDE_M=[
+  {t:'오늘',s:['이번 주 기분에서 날짜를 눌러 그날 기분을 기록해요.','습관은 이름 옆 원을 눌러 완료로 표시해요.','공부·운동 카드를 누르면 기록을 보고 추가할 수 있어요.','메모는 입력창에 적고 + 를 눌러 저장해요.']},
+  {t:'스케줄',s:['오른쪽 위 + 로 일정을 추가해요.','일정 오른쪽 원을 눌러 완료로 표시해요.','일정을 눌러 수정하고, 완료·미룸·취소 상태를 바꿔요.','위쪽 스위치로 스케줄과 타임라인을 전환해요.','할 일은 아래 카드에서 추가해요.']},
+  {t:'기록',s:['달력에서 날짜를 눌러 그날 기록한 내용을 확인해요.']},
+  {t:'일기',s:['오른쪽 위 버튼으로 새 일기를 써요.','화살표로 달을 넘겨 한 달 단위 목록을 봐요.','검색 창에서 일기와 메모를 한 번에 찾아요.']},
+  {t:'통계',s:['위쪽에서 30일, 3개월, 전체 기간을 골라요.','습관 달성률에서 오전·오후 탭을 바꿔 습관별 달성률을 봐요.']},
+  {t:'설정',s:['오늘 화면 오른쪽 위 버튼으로 열어요.','테마 컬러, 화면 모드, 습관 관리를 바꿔요.','계정·동기화에서 Google Drive를 연결하고, 데이터는 내보내거나 가져와요.']}
+];
+var NF_GUIDE_PC=[
+  {t:'대시보드',s:['오늘 완료, 체중, 운동, 공부를 한눈에 봐요.','습관은 체크해서 완료로 표시해요.','할 일은 오늘·내일 탭으로 나눠 추가해요.','메모는 입력창에 적고 Enter로 저장해요.']},
+  {t:'캘린더',s:['날짜를 눌러 그날의 기록을 봐요.']},
+  {t:'통계',s:['기간을 골라 달성률, 체중 추이, 기분 분포를 확인해요.']},
+  {t:'월간 리포트',s:['한 달 동안의 기록을 모아서 봐요.']},
+  {t:'주간 스케줄러',s:['주간 일정을 추가하고 관리해요.','저장한 일정은 그날 할 일에도 함께 나타나요.']},
+  {t:'동기화',s:['처음에는 LOGIN 버튼으로 Google 계정을 연결해요.','상단 동기화 버튼을 누르면 Google Drive와 바로 동기화해요.']},
+  {t:'설정',s:['위젯 표시, 날씨 지역, 트래커 이름, 습관을 관리해요.','데이터는 내보내거나 가져와요.']}
+];
+var NF_ICONS={
+  bell:'<path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  sync:'<path d="M20 11a8 8 0 0 0-14-4M4 5v4h4"/><path d="M4 13a8 8 0 0 0 14 4M20 19v-4h-4"/>',
+  cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/>',
+  face:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14c1 1.6 2.2 2.3 3.5 2.3s2.5-.7 3.5-2.3"/><path d="M9 9.5v.5M15 9.5v.5"/>',
+  habit:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+  spark:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 16v4M16 18h4"/>'
+};
+function ls(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lset(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function esc(x){return String(x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function latestId(){return NF_NEWS.length?NF_NEWS[0].id:'';}
+function unseen(){return !!latestId()&&ls(NF_KEY)!==latestId();}
+var NEW_ID=''; // 이번에 처음 보는 안내 id (목록에서 강조)
+function icon(n){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(NF_ICONS[n]||NF_ICONS.bell)+'</svg>';}
+function itemHtml(it,isNew){return '<div class="nf-it"><div class="nf-ico'+(isNew?' new':'')+'">'+icon(it.ic)+'</div><div style="flex:1;min-width:0"><div class="nf-itt">'+esc(it.t)+'</div><div class="nf-itd">'+esc(it.d)+'</div></div></div>';}
+function newsHtml(wrapPanel){
+  var h='';
+  NF_NEWS.forEach(function(e){
+    var isNew=(e.id===NEW_ID);
+    h+='<div class="nf-gd">'+esc(e.date)+(isNew?'<span class="nf-chip">새 소식</span>':'')+'</div>';
+    var items=e.items.map(function(it){return itemHtml(it,isNew);}).join('');
+    h+=wrapPanel?'<div class="nfm-panel">'+items+'</div>':'<div>'+items+'</div>';
+  });
+  return h;
+}
+function guideHtml(list,wrapPanel){
+  var h=list.map(function(g,i){
+    return '<details class="nf-acc"'+(i===0?' open':'')+'><summary>'+esc(g.t)+'</summary><ol>'+g.s.map(function(x){return '<li><span>'+esc(x)+'</span></li>';}).join('')+'</ol></details>';
+  }).join('');
+  return wrapPanel?'<div class="nfm-panel">'+h+'</div>':h;
+}
+function setVis(el,on){if(el)el.style.display=on?'':'none';}
+function refreshBadges(){
+  var u=unseen();
+  var g=document.querySelector('.n3-gear');if(g)g.classList.toggle('nf-dot',u);
+  setVis(document.getElementById('nfm-set-chip'),u);
+  setVis(document.getElementById('nfp-chip'),u);
+}
+function markSeen(){lset(NF_KEY,latestId());refreshBadges();}
+function popItems(){var e=NF_NEWS[0];return e?e.items.map(function(it){return itemHtml(it,true);}).join(''):'';}
+function popChip(){var e=NF_NEWS[0];return e?esc(e.date)+' 업데이트':'';}
+
+/* ── 모바일 ── */
+var mobOpener=null;
+window.nfMobPopOpen=function(){
+  document.getElementById('nfm-pop-chip').textContent=NF_NEWS[0]?NF_NEWS[0].date+' 업데이트':'';
+  document.getElementById('nfm-pop-items').innerHTML=popItems();
+  var d=document.getElementById('nfm-dim'),p=document.getElementById('nfm-pop');
+  d.classList.add('open');p.classList.add('open');p.setAttribute('aria-hidden','false');
+  setTimeout(function(){var b=document.getElementById('nfm-pop-ok');if(b)b.focus();},300);
+};
+window.nfMobPopClose=function(){
+  document.getElementById('nfm-dim').classList.remove('open');
+  var p=document.getElementById('nfm-pop');p.classList.remove('open');p.setAttribute('aria-hidden','true');
+  markSeen();
+};
+window.nfMobPopGuide=function(){window.nfMobPopClose();window.nfMobOpen('guide');};
+window.nfMobTab=function(t){
+  var isNews=(t!=='guide');
+  document.getElementById('nfm-tab-news').setAttribute('aria-selected',isNews?'true':'false');
+  document.getElementById('nfm-tab-guide').setAttribute('aria-selected',isNews?'false':'true');
+  var b=document.getElementById('nfm-body');
+  b.innerHTML=isNews?newsHtml(true):guideHtml(NF_GUIDE_M,true);
+  b.scrollTop=0;
+};
+window.nfMobOpen=function(t){
+  mobOpener=document.activeElement;
+  window.nfMobTab(t||'news');
+  var s=document.getElementById('nfm-sheet');s.classList.add('open');s.setAttribute('aria-hidden','false');
+  markSeen();
+  setTimeout(function(){var b=s.querySelector('.nfm-back');if(b)b.focus();},320);
+};
+window.nfMobClose=function(){
+  var s=document.getElementById('nfm-sheet');s.classList.remove('open');s.setAttribute('aria-hidden','true');
+  if(mobOpener&&mobOpener.focus){try{mobOpener.focus();}catch(e){}}
+};
+
+/* ── PC ── */
+window.nfPcPopOpen=function(){
+  document.getElementById('nfp-pop-chip').textContent=NF_NEWS[0]?NF_NEWS[0].date+' 업데이트':'';
+  document.getElementById('nfp-pop-items').innerHTML=popItems();
+  document.getElementById('nfp-dim').classList.add('open');
+  setTimeout(function(){var b=document.getElementById('nfp-pop-ok');if(b)b.focus();},50);
+};
+window.nfPcPopClose=function(){document.getElementById('nfp-dim').classList.remove('open');markSeen();};
+window.nfPcPopGuide=function(){
+  window.nfPcPopClose();
+  if(typeof goPage==='function')goPage('settings');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  setTimeout(function(){var el=document.getElementById('nfp-guide-sec');if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});},60);
+};
+
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  if(document.getElementById('nfp-dim').classList.contains('open'))window.nfPcPopClose();
+  else if(document.getElementById('nfm-pop').classList.contains('open'))window.nfMobPopClose();
+  else if(document.getElementById('nfm-sheet').classList.contains('open'))window.nfMobClose();
+});
+
+function init(){
+  var onboarded=(ls('do_onboarded')==='1');
+  if(!onboarded){lset(NF_KEY,latestId());} // 처음 쓰는 분에게는 팝업을 띄우지 않음
+  NEW_ID=unseen()?latestId():'';
+  var pn=document.getElementById('nfp-news');if(pn)pn.innerHTML=newsHtml(false);
+  var pg=document.getElementById('nfp-guide');if(pg)pg.innerHTML=guideHtml(NF_GUIDE_PC,false);
+  refreshBadges();
+  if(onboarded&&unseen()){
+    setTimeout(function(){
+      var ob=document.getElementById('ob-overlay');
+      if(ob&&getComputedStyle(ob).display!=='none')return;
+      var isPc=window.matchMedia&&window.matchMedia('(min-width:681px)').matches;
+      if(isPc)window.nfPcPopOpen();else window.nfMobPopOpen();
+    },900);
+  }
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
 </script>
 </body>
 </html>
