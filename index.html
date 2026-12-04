@@ -2564,7 +2564,16 @@ body.dark{--nf-ac:#9DB0FF;--nf-ac-bg:rgba(157,176,255,.16)}
 .nfp-dim.open{display:flex}
 .nfp-modal{width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow-y:auto;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:22px;padding:26px 30px 24px;box-shadow:0 24px 60px rgba(20,20,30,.3)}
 .nfp-x{width:34px;height:34px;border-radius:10px;border:0;background:var(--surface2);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center}
-.nfp-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+.nf-chk{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;font-weight:600;color:var(--text2);-webkit-tap-highlight-color:transparent;user-select:none}
+.nf-chk input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.nf-chk .bx{width:22px;height:22px;border-radius:7px;border:2px solid var(--border2);box-sizing:border-box;flex-shrink:0;position:relative;transition:background .12s,border-color .12s}
+.nf-chk input:checked+.bx{background:var(--nf-ac);border-color:var(--nf-ac)}
+.nf-chk input:checked+.bx::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
+body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
+.nf-chk input:focus-visible+.bx{outline:2px solid var(--nf-ac);outline-offset:2px}
+.nfm-chk{margin:14px 2px 2px}
+.nfp-foot{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:14px}
+.nfp-foot .nf-chk{margin-right:auto}
 .nfp-foot .nf-btn{height:44px;padding:0 24px;border-radius:12px;font-size:14px}
 .nfp-foot .nf-btn.s{border:1px solid var(--border)}
 @media (prefers-reduced-motion:reduce){.nfm-pop,.nfm-sheet,.nfm-dim,.nf-acc summary::after{transition:none!important}}
@@ -9392,7 +9401,8 @@ window.addEventListener('focus',()=>{mobAutoPullIfDue();});
   <span class="nf-chip" id="nfm-pop-chip"></span>
   <div class="nf-poptitle" id="nfm-pop-t">새로운 기능이<br>추가됐어요</div>
   <div id="nfm-pop-items"></div>
-  <button class="nf-btn p" id="nfm-pop-ok" style="margin-top:10px;" onclick="nfMobPopClose()">확인</button>
+  <label class="nf-chk nfm-chk"><input type="checkbox" id="nfm-pop-never"><span class="bx"></span>다시 보지 않기</label>
+  <button class="nf-btn p" id="nfm-pop-ok" style="margin-top:12px;" onclick="nfMobPopClose()">확인</button>
   <button class="nf-btn s" style="margin-top:4px;" onclick="nfMobPopGuide()">사용법 보기</button>
 </div>
 <div class="nfm-sheet" id="nfm-sheet" role="dialog" aria-modal="true" aria-labelledby="nfm-sheet-t" aria-hidden="true">
@@ -9412,7 +9422,7 @@ window.addEventListener('focus',()=>{mobAutoPullIfDue();});
       <button class="nfp-x" onclick="nfPcPopClose()" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="nf-poptitle" id="nfp-pop-t" style="font-size:26px;margin:12px 0 8px;">새로운 기능이 추가됐어요</div>
     <div id="nfp-pop-items"></div>
-    <div class="nfp-foot"><button class="nf-btn s" onclick="nfPcPopGuide()">사용법 보기</button><button class="nf-btn p" id="nfp-pop-ok" onclick="nfPcPopClose()">확인</button></div>
+    <div class="nfp-foot"><label class="nf-chk"><input type="checkbox" id="nfp-pop-never"><span class="bx"></span>다시 보지 않기</label><button class="nf-btn s" onclick="nfPcPopGuide()">사용법 보기</button><button class="nf-btn p" id="nfp-pop-ok" onclick="nfPcPopClose()">확인</button></div>
   </div>
 </div>
 
@@ -9500,6 +9510,7 @@ var mobOpener=null;
 window.nfMobPopOpen=function(){
   document.getElementById('nfm-pop-chip').textContent=NF_NEWS[0]?NF_NEWS[0].date+' 업데이트':'';
   document.getElementById('nfm-pop-items').innerHTML=popItems();
+  var nv=document.getElementById('nfm-pop-never');if(nv)nv.checked=false;
   var d=document.getElementById('nfm-dim'),p=document.getElementById('nfm-pop');
   d.classList.add('open');p.classList.add('open');p.setAttribute('aria-hidden','false');
   setTimeout(function(){var b=document.getElementById('nfm-pop-ok');if(b)b.focus();},300);
@@ -9507,7 +9518,7 @@ window.nfMobPopOpen=function(){
 window.nfMobPopClose=function(){
   document.getElementById('nfm-dim').classList.remove('open');
   var p=document.getElementById('nfm-pop');p.classList.remove('open');p.setAttribute('aria-hidden','true');
-  markSeen();
+  var nv=document.getElementById('nfm-pop-never');if(nv&&nv.checked)markSeen(); // '다시 보지 않기'를 체크했을 때만 이번 소식을 숨김
 };
 window.nfMobPopGuide=function(){window.nfMobPopClose();window.nfMobOpen('guide');};
 window.nfMobTab=function(t){
@@ -9534,10 +9545,11 @@ window.nfMobClose=function(){
 window.nfPcPopOpen=function(){
   document.getElementById('nfp-pop-chip').textContent=NF_NEWS[0]?NF_NEWS[0].date+' 업데이트':'';
   document.getElementById('nfp-pop-items').innerHTML=popItems();
+  var nv=document.getElementById('nfp-pop-never');if(nv)nv.checked=false;
   document.getElementById('nfp-dim').classList.add('open');
   setTimeout(function(){var b=document.getElementById('nfp-pop-ok');if(b)b.focus();},50);
 };
-window.nfPcPopClose=function(){document.getElementById('nfp-dim').classList.remove('open');markSeen();};
+window.nfPcPopClose=function(){document.getElementById('nfp-dim').classList.remove('open');var nv=document.getElementById('nfp-pop-never');if(nv&&nv.checked)markSeen();};
 window.nfPcPopGuide=function(){
   window.nfPcPopClose();
   if(typeof goPage==='function')goPage('settings');
