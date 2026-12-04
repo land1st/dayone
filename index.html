@@ -2406,6 +2406,9 @@ body.dark .sidebar{--sb-bg:#141416;--sb-mute:#9C9CA6;--sb-ac:#8EA2FF;--sb-ac-bg:
 /* 로고 */
 .sidebar .logo-wrap{display:flex;align-items:center;gap:11px;padding:24px 22px 18px;border-bottom:none;}
 .sidebar .sb-mark{width:36px;height:36px;border-radius:11px;background:var(--text);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex-shrink:0;}
+.sidebar .sb-mark{overflow:hidden;}
+.sidebar .sb-mark:has(img){background:none;}
+.sidebar .sb-mark img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);}
 .sidebar .logo{font-size:18px;font-weight:800;color:var(--text);letter-spacing:-.04em;line-height:1.1;}
 .sidebar .logo-sub{font-size:12px;font-weight:500;color:var(--sb-mute);margin-top:3px;}
 
@@ -2800,7 +2803,7 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
 <div class="pc-wrap" id="pc-root">
 <div class="sidebar" id="sidebar">
   <div class="logo-wrap" onclick="goPage('dashboard')">
-    <div class="sb-mark" aria-hidden="true">1</div>
+    <div class="sb-mark" aria-hidden="true"><img src="https://land1st.github.io/dayone/2_mark.png" alt="" onerror="var p=this.parentNode;p.textContent='1';"></div>
     <div class="sb-brand"><div class="logo">Day One</div>
     <div class="logo-sub" id="sidebar-date"></div></div>
   </div>
