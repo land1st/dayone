@@ -2654,6 +2654,60 @@ body.dark #page-dashboard .pcw-day.today .pcw-pct{color:#4A4A55;}
 #page-dashboard .pcw-grid{gap:6px;}
 #page-dashboard .pcw-day{border-radius:16px;padding:12px 2px 10px;}
 }
+
+/* ── PC 캘린더 새 디자인 ── */
+@media(min-width:681px){
+#page-calendar{--pcc-ac:#2D4BE0;--pcc-ac-bg:#E8ECFC;--pcc-mute:#6B6B75;--pcc-line:#ECECF1;--pcc-dg:#D0453A;--pcc-sel:#000000;--pcc-d:#A9AAB6;--pcc-sh:0 1px 3px rgba(20,20,30,.06);padding:12px 16px 28px;}
+body.dark #page-calendar{--pcc-ac:#8EA2FF;--pcc-ac-bg:rgba(142,162,255,.16);--pcc-mute:#9C9CA6;--pcc-line:#2A2B2E;--pcc-dg:#FF8A80;--pcc-sel:#FFFFFF;--pcc-d:#6B6B75;--pcc-sh:none;}
+#page-calendar .cal-wrap{max-width:none;}
+#page-calendar .cal-header{display:flex;align-items:center;justify-content:flex-start;gap:12px;margin:6px 0 18px;}
+#page-calendar .cal-month-title{margin:0;font-size:30px;font-weight:800;letter-spacing:-.045em;color:var(--text);}
+#page-calendar .cal-circ{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;}
+#page-calendar .cal-circ:hover,#page-calendar .cal-today-btn:hover{background:var(--surface2);}
+#page-calendar .cal-today-btn{height:34px;padding:0 16px;border-radius:999px;border:1px solid var(--border);background:var(--card);font-size:13px;font-weight:700;color:var(--text);cursor:pointer;}
+#page-calendar .cal-layout{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;}
+#page-calendar .cal-grid{flex:999 1 520px;min-width:0;box-sizing:border-box;background:var(--card);border:0;border-radius:24px;box-shadow:var(--pcc-sh);padding:22px 20px 18px;overflow:visible;}
+#page-calendar .cal-dow-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;background:none;border:0;margin-bottom:10px;}
+#page-calendar .cal-dow{padding:0;font-size:13px;font-weight:600;text-transform:none;color:var(--pcc-mute);}
+#page-calendar .cal-dow.sun{color:var(--pcc-dg);font-weight:700;}
+#page-calendar .cal-dow.sat{color:var(--pcc-ac);font-weight:700;}
+#page-calendar .cal-cells{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;}
+#page-calendar .cal-cell{height:92px;min-height:0;box-sizing:border-box;border:1px solid var(--pcc-line);border-radius:14px;padding:9px 10px;display:flex;flex-direction:column;justify-content:space-between;background:var(--card);cursor:pointer;}
+#page-calendar .cal-cell:nth-child(7n){border-right:1px solid var(--pcc-line);}
+#page-calendar .cal-cell:hover{background:var(--surface2);}
+#page-calendar .cal-cell.is-today{background:var(--card);}
+#page-calendar .cal-cell.selected{border-color:var(--pcc-sel);box-shadow:inset 0 0 0 1px var(--pcc-sel);outline:none;}
+#page-calendar .cal-cell.other-month{opacity:1;cursor:default;background:transparent;border-color:var(--pcc-line);}
+#page-calendar .cal-cell.other-month:hover{background:transparent;}
+#page-calendar .cal-num{font-size:13px;font-weight:700;color:var(--text);margin:0;padding-left:2px;line-height:1.2;}
+#page-calendar .cal-num.sun{color:var(--pcc-dg);}
+#page-calendar .cal-num.sat{color:var(--pcc-ac);}
+#page-calendar .other-month .cal-num{color:var(--text3);font-weight:600;}
+#page-calendar .cal-num.today-num{align-self:flex-start;min-width:24px;width:auto;height:24px;padding:0 2px;border-radius:12px;background:#000000;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;}
+body.dark #page-calendar .cal-num.today-num{background:#FFFFFF;color:#000000;}
+#page-calendar .cal-dots{display:flex;flex-wrap:nowrap;gap:4px;margin:0;padding-left:2px;min-height:7px;}
+#page-calendar .cal-dot{display:block;width:7px;height:7px;border-radius:50%;}
+#page-calendar .cal-dot.h{background:var(--pcc-ac);}
+#page-calendar .cal-dot.e{background:var(--text);}
+#page-calendar .cal-dot.d{background:var(--pcc-d);}
+#page-calendar .cal-legend{display:flex;gap:18px;align-items:center;margin:14px 4px 0;font-size:12px;color:var(--pcc-mute);}
+#page-calendar .cal-legend span{display:flex;align-items:center;gap:6px;}
+#page-calendar .cal-summary{flex:1 1 300px;max-width:360px;margin:0;box-sizing:border-box;background:var(--card);border:0;border-radius:24px;box-shadow:var(--pcc-sh);padding:22px 22px 12px;}
+#page-calendar .cal-sum-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+#page-calendar .cal-sum-date{font-size:18px;font-weight:800;letter-spacing:-.035em;color:var(--text);margin:0;}
+#page-calendar .cal-badge{height:26px;padding:0 10px;border-radius:999px;background:var(--pcc-ac-bg);color:var(--pcc-ac);font-size:12px;font-weight:700;display:flex;align-items:center;}
+#page-calendar .cal-sum-hint{font-size:13px;color:var(--pcc-mute);margin-bottom:12px;}
+#page-calendar .cal-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--pcc-line);}
+#page-calendar .cal-rk{font-size:13px;font-weight:600;color:var(--pcc-mute);}
+#page-calendar .cal-rv{font-size:15px;font-weight:700;text-align:right;color:var(--text);}
+#page-calendar .cal-rlink{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--pcc-ac);cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+#page-calendar .cal-open-btn{width:100%;height:44px;margin:8px 0 10px;border-radius:12px;border:0;background:#141416;color:#FFFFFF;font-size:14px;font-weight:700;cursor:pointer;}
+body.dark #page-calendar .cal-open-btn{background:#F2F2F7;color:#141416;}
+}
+@media(min-width:681px) and (max-width:900px){
+#page-calendar .cal-cells,#page-calendar .cal-dow-row{gap:5px;}
+#page-calendar .cal-cell{height:72px;padding:7px;}
+}
 </style>
 <style id="nf-style">
 :root{--nf-ac:#2D4BE0;--nf-ac-bg:#E8ECFC}
@@ -3254,22 +3308,21 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
     <div class="page" id="page-calendar">
       <div class="cal-wrap">
         <div class="cal-header">
-          <div class="cal-month-title" id="cal-month-title"></div>
-          <div style="display:flex;gap:8px;">
-            <button class="cal-nav-btn" onclick="calMove(-1)">‹ 이전</button>
-            <button class="cal-nav-btn" onclick="calMove(1)">다음 ›</button>
-          </div>
+          <button type="button" class="cal-circ" onclick="calMove(-1)" aria-label="이전 달"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <h1 class="cal-month-title" id="cal-month-title"></h1>
+          <button type="button" class="cal-circ" onclick="calMove(1)" aria-label="다음 달"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button type="button" class="cal-today-btn" onclick="calToday()">이번 달</button>
         </div>
-        <div class="cal-grid">
-          <div class="cal-dow-row">
-            <div class="cal-dow sun">일</div><div class="cal-dow">월</div><div class="cal-dow">화</div>
-            <div class="cal-dow">수</div><div class="cal-dow">목</div><div class="cal-dow">금</div><div class="cal-dow sat">토</div>
+        <div class="cal-layout">
+          <div class="cal-grid">
+            <div class="cal-dow-row">
+              <div class="cal-dow sun">일</div><div class="cal-dow">월</div><div class="cal-dow">화</div>
+              <div class="cal-dow">수</div><div class="cal-dow">목</div><div class="cal-dow">금</div><div class="cal-dow sat">토</div>
+            </div>
+            <div class="cal-cells" id="cal-cells"></div>
+            <div class="cal-legend"><span><i class="cal-dot h"></i>습관</span><span><i class="cal-dot e"></i>운동</span><span><i class="cal-dot d"></i>일기</span></div>
           </div>
-          <div class="cal-cells" id="cal-cells"></div>
-        </div>
-        <div class="cal-summary" id="cal-summary" style="display:none;">
-          <div class="cal-sum-date" id="cal-sum-date"></div>
-          <div class="cal-sum-grid" id="cal-sum-grid"></div>
+          <aside class="cal-summary" id="cal-summary" aria-label="선택한 날 기록"></aside>
         </div>
       </div>
     </div>
@@ -6305,59 +6358,74 @@ function delTodo(i){
 }
 
 // ── CALENDAR ──
+var calSelStr=null;
+var CAL_MOOD_LBL=['','울적함','보통','차분함','아주 좋음','활기참'];
+function calEsc(x){return String(x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function renderCalendar(){
   const all=getAllData();const habits=getHabits();
   const fd=new Date(calYear,calMonth,1).getDay();
   const dim=new Date(calYear,calMonth+1,0).getDate();
   const ts=todayStr();
   document.getElementById('cal-month-title').textContent=calYear+'년 '+(calMonth+1)+'월';
+  const total=Math.ceil((fd+dim)/7)*7;
   let h='';
-  for(let i=0;i<fd;i++)h+='<div class="cal-cell other-month"></div>';
-  for(let d=1;d<=dim;d++){
-    const ds=calYear+'-'+pad(calMonth+1)+'-'+pad(d);
+  for(let i=0;i<total;i++){
+    const dt=new Date(calYear,calMonth,1-fd+i);
+    if(dt.getMonth()!==calMonth){ // 앞뒤 달의 날짜는 흐리게, 선택 불가
+      h+=`<div class="cal-cell other-month"><div class="cal-num">${dt.getDate()}</div><div class="cal-dots"></div></div>`;
+      continue;
+    }
+    const d=dt.getDate();
+    const ds=localDateStr(dt);
     const dd=all[ds]||{};
     const isT=ds===ts;
-    const dw=new Date(calYear,calMonth,d).getDay();
+    const dw=dt.getDay();
     let nc='cal-num'+(dw===0?' sun':dw===6?' sat':'');
     let numHtml=isT?`<div class="${nc} today-num">${d}</div>`:`<div class="${nc}">${d}</div>`;
     let dots='';
-    if(dd.mood)dots+=`<div class="cal-mood">${MOODS[dd.mood]}</div>`;
     const dh=habits.filter(hb=>dd.habits&&dd.habits[habitName(hb)]).length;
-    if(dh>0)dots+=`<div class="cal-dot" style="background:var(--green)"></div>`;
-    if(dd.diary||dd.diaryTitle)dots+=`<div class="cal-dot" style="background:var(--accent)"></div>`;
-    if(dd.exercises&&dd.exercises.length)dots+=`<div class="cal-dot" style="background:var(--amber)"></div>`;
-    else if(dd.exercise)dots+=`<div class="cal-dot" style="background:var(--amber)"></div>`;
-    h+=`<div class="cal-cell ${isT?'is-today':''}" onclick="calSelectDay('${ds}')">${numHtml}<div class="cal-dots">${dots}</div></div>`;
+    if(dh>0)dots+='<i class="cal-dot h"></i>';
+    if((dd.exercises&&dd.exercises.length)||dd.exercise)dots+='<i class="cal-dot e"></i>';
+    if(dd.diary||dd.diaryTitle)dots+='<i class="cal-dot d"></i>';
+    h+=`<div class="cal-cell ${isT?'is-today':''}" data-ds="${ds}" onclick="calSelectDay('${ds}')">${numHtml}<div class="cal-dots">${dots}</div></div>`;
   }
   document.getElementById('cal-cells').innerHTML=h;
+  // 선택한 날: 이전 선택이 이 달이면 유지, 아니면 오늘(이 달이면) 또는 1일
+  const mp=calYear+'-'+pad(calMonth+1)+'-';
+  let target=(calSelStr&&calSelStr.indexOf(mp)===0)?calSelStr:(ts.indexOf(mp)===0?ts:mp+'01');
+  calSelectDay(target);
 }
-function calMove(dir){calMonth+=dir;if(calMonth>11){calMonth=0;calYear++;}else if(calMonth<0){calMonth=11;calYear--;}renderCalendar();}
+function calMove(dir){calMonth+=dir;if(calMonth>11){calMonth=0;calYear++;}else if(calMonth<0){calMonth=11;calYear--;}calSelStr=null;renderCalendar();}
+function calToday(){const n=new Date();calYear=n.getFullYear();calMonth=n.getMonth();calSelStr=null;renderCalendar();}
 function calSelectDay(str){
-  document.querySelectorAll('.cal-cell.selected').forEach(c=>c.classList.remove('selected'));
-  // 선택된 셀에 selected 클래스 추가
-  document.querySelectorAll('.cal-cell').forEach(c=>{
-    if(c.getAttribute('onclick')==="calSelectDay('"+str+"')")c.classList.add('selected');
-  });
-  const all=getAllData();const d=all[str]||{};
+  calSelStr=str;
+  document.querySelectorAll('#cal-cells .cal-cell.selected').forEach(c=>c.classList.remove('selected'));
+  const cell=document.querySelector('#cal-cells .cal-cell[data-ds="'+str+'"]');
+  if(cell)cell.classList.add('selected');
   const sum=document.getElementById('cal-summary');
-  const sdate=document.getElementById('cal-sum-date');
-  const sgrid=document.getElementById('cal-sum-grid');
   if(!sum)return;
-  sum.style.display='block';
-  if(sdate)sdate.textContent=formatDate(str);
+  const d=getAllData()[str]||{};
   const habits=getHabits();
-  const dh=habits.filter(h=>d.habits&&d.habits[habitName(h)]).length;
-  // 일기: 기분 이모지 또는 📓, 없으면 —. 클릭 시 해당 날짜 일기 리더 열기
+  const dh=habits.filter(x=>d.habits&&d.habits[habitName(x)]).length;
+  const p=str.split('-').map(Number);
+  const wk=['일','월','화','수','목','금','토'][new Date(p[0],p[1]-1,p[2]).getDay()];
+  const exS=d.exercises||(d.exercise?[d.exercise]:[]);
+  const exMin=exS.reduce((a,x)=>a+(x.dur||0),0);
+  const exTypes=exS.map(x=>x.type).filter(Boolean).join(' · ');
+  const stS=d.study||[];
+  const stMin=stS.reduce((a,x)=>a+(x.dur||0),0);
   const hasDiary=!!(d.diary||d.diaryTitle);
-  const diaryEmoji=hasDiary?(d.diaryMood?MOODS[d.diaryMood]:'📓'):'—';
-  const diaryStyle=hasDiary?'cursor:pointer;':'';
-  const diaryClick=hasDiary?`onclick="calOpenDiary('${str}')" title="일기 보기"`:'' ;
-  if(sgrid)sgrid.innerHTML=[
-    {l:'기분',v:d.mood?MOODS[d.mood]:'—',style:'',click:''},
-    {l:'습관',v:habits.length?dh+'/'+habits.length:'—',style:'',click:''},
-    {l:'체중',v:d.weight?d.weight+'kg':'—',style:'',click:''},
-    {l:'일기',v:diaryEmoji,style:diaryStyle,click:diaryClick},
-  ].map(s=>`<div class="cal-sum-item" style="${s.style}" ${s.click}><div class="cal-sum-val">${s.v}</div><div class="cal-sum-lbl">${s.l}</div></div>`).join('');
+  const row=(k,v,raw)=>'<div class="cal-row"><div class="cal-rk">'+k+'</div><div class="cal-rv">'+(raw?v:calEsc(v))+'</div></div>';
+  let h='<div class="cal-sum-head"><div class="cal-sum-date">'+p[1]+'월 '+p[2]+'일 '+wk+'요일</div>'+(str===todayStr()?'<span class="cal-badge">오늘</span>':'')+'</div>'
+    +'<div class="cal-sum-hint">날짜를 누르면 그날 기록이 여기에 나와요.</div>'
+    +row('기분',d.mood?CAL_MOOD_LBL[d.mood]:'—')
+    +row('체중',d.weight!=null?d.weight+' kg':'—')
+    +row('운동',exMin?exMin+'분'+(exTypes?' · '+exTypes:''):'기록 없음')
+    +row('공부',stMin?stMin+'분':'기록 없음')
+    +row('습관',habits.length?dh+' / '+habits.length+' 완료':'—')
+    +row('일기',hasDiary?'<button type="button" class="cal-rlink" onclick="calOpenDiary(\''+str+'\')">일기 보기</button>':'기록 없음',true)
+    +'<button type="button" class="cal-open-btn" onclick="mcClick(\''+str+'\')">이날 기록 열기</button>';
+  sum.innerHTML=h;
 }
 
 // PC 캘린더 날짜별 일기 모달 열기
@@ -9642,10 +9710,11 @@ window.addEventListener('focus',()=>{mobAutoPullIfDue();});
 'use strict';
 var NF_KEY='do_news_seen'; // 이 기기에서 마지막으로 본 안내 id (Drive 동기화 대상 아님)
 var NF_NEWS=[
-  {id:'2026-12-06',date:'12월 6일',items:[
+  {id:'2026-12-06b',date:'12월 6일',items:[
     {ic:'face',t:'대시보드 인사말',d:'PC 대시보드 날짜 옆에 시간대에 맞는 인사말이 나와요.'},
     {ic:'habit',t:'주간 습관 완료율',d:'PC 대시보드에서 최근 일주일의 습관 완료율을 한눈에 보고, 화살표로 지난 주도 볼 수 있어요.'},
-    {ic:'spark',t:'PC 사이드바 정리',d:'Day One 로고가 검정색으로 바뀌고, 메뉴 구분 글자를 없애 더 깔끔해졌어요.'}]},
+    {ic:'spark',t:'PC 사이드바 정리',d:'Day One 로고가 검정색으로 바뀌고, 메뉴 구분 글자를 없애 더 깔끔해졌어요.'},
+    {ic:'cal',t:'PC 캘린더 새 디자인',d:'달력과 선택한 날의 기록을 나란히 보여줘요. 날짜를 누르면 그날 기분·체중·운동·습관이 오른쪽에 나와요.'}]},
   {id:'2026-12-03',date:'12월 3일',items:[
     {ic:'bell',t:'새로운 기능 안내',d:'설정의 “새로운 기능”에서 업데이트 소식과 사용법을 다시 볼 수 있어요.'}]},
   {id:'2026-11-17',date:'11월 17일',items:[
@@ -9666,7 +9735,7 @@ var NF_GUIDE_M=[
 ];
 var NF_GUIDE_PC=[
   {t:'대시보드',s:['오늘 완료, 체중, 운동, 공부를 한눈에 봐요.','습관은 체크해서 완료로 표시해요.','지난 일주일 습관 완료율은 가운데 주간 카드에서 보고, 화살표로 지난 주를 넘겨봐요.','할 일은 오늘·내일 탭으로 나눠 추가해요.','메모는 입력창에 적고 Enter로 저장해요.']},
-  {t:'캘린더',s:['날짜를 눌러 그날의 기록을 봐요.']},
+  {t:'캘린더',s:['날짜를 누르면 그날의 기록이 오른쪽에 나와요.','“이날 기록 열기”로 그날의 대시보드로 이동해요.','날짜 아래 점은 습관(파랑)·운동(검정)·일기(회색) 기록이 있다는 뜻이에요.']},
   {t:'통계',s:['기간을 골라 달성률, 체중 추이, 기분 분포를 확인해요.']},
   {t:'월간 리포트',s:['한 달 동안의 기록을 모아서 봐요.']},
   {t:'주간 스케줄러',s:['주간 일정을 추가하고 관리해요.','저장한 일정은 그날 할 일에도 함께 나타나요.']},
