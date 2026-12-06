@@ -2612,6 +2612,48 @@ body.dark #page-dashboard{--pcd-ac:#8EA2FF;--pcd-ac-bg:rgba(142,162,255,.16);--p
 #page-dashboard .dm-card:nth-child(odd){border-left:none;}
 #page-dashboard .dm-card:nth-child(n+3){border-top:1px solid var(--border);}
 }
+
+/* ── 사이드바 로고·메뉴 수정 / 히어로 인사말 / 주간 습관 완료율 (PC 전용) ── */
+@media(min-width:681px){
+.sidebar .sb-mark{background:#000000;color:#FFFFFF;}
+body.dark .sidebar .sb-mark{background:#FFFFFF;color:#000000;}
+.sidebar .nav-wrap{padding-top:18px;}
+.sidebar #nav-calendar,.sidebar #nav-settings{margin-top:12px;}
+#page-dashboard .dash-title-row{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:16px;}
+#page-dashboard .dash-greet{font-size:22px;font-weight:600;letter-spacing:-.035em;color:var(--pcd-mute);}
+#page-dashboard .pcw{margin:0 0 16px;}
+#page-dashboard .pcw-head{display:flex;align-items:center;gap:10px;margin:0 0 12px 4px;}
+#page-dashboard .pcw-nav{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;}
+#page-dashboard .pcw-nav:hover{background:var(--surface2);}
+#page-dashboard .pcw-range{font-size:14px;font-weight:700;color:var(--text);}
+#page-dashboard .pcw-cap{margin-left:auto;font-size:12px;font-weight:500;color:var(--pcd-mute);}
+#page-dashboard .pcw-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;}
+#page-dashboard .pcw-day{background:var(--card);border-radius:20px;padding:16px 6px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 1px 3px rgba(20,20,30,.06);}
+#page-dashboard .pcw-day.today{background:#000000;box-shadow:0 4px 14px rgba(0,0,0,.18);}
+body.dark #page-dashboard .pcw-day.today{background:var(--text);}
+#page-dashboard .pcw-day.future{opacity:.55;}
+#page-dashboard .pcw-wd{font-size:13px;font-weight:600;color:var(--pcd-mute);}
+#page-dashboard .pcw-day.today .pcw-wd{color:#FFB8C4;}
+body.dark #page-dashboard .pcw-day.today .pcw-wd{color:#C2185B;}
+#page-dashboard .pcw-ring{position:relative;width:48px;height:48px;}
+#page-dashboard .pcw-ring svg{transform:rotate(-90deg);display:block;}
+#page-dashboard .pcw-trk{fill:none;stroke:var(--border);stroke-width:4;}
+#page-dashboard .pcw-fil{fill:none;stroke:var(--pcd-ac);stroke-width:4;stroke-linecap:round;}
+#page-dashboard .pcw-day.today .pcw-trk{stroke:#3A3A44;}
+#page-dashboard .pcw-day.today .pcw-fil{stroke:#8EA2FF;}
+body.dark #page-dashboard .pcw-day.today .pcw-trk{stroke:#D9DBE4;}
+body.dark #page-dashboard .pcw-day.today .pcw-fil{stroke:#2D4BE0;}
+#page-dashboard .pcw-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--text);}
+#page-dashboard .pcw-day.today .pcw-num{color:#FFFFFF;}
+body.dark #page-dashboard .pcw-day.today .pcw-num{color:var(--bg);}
+#page-dashboard .pcw-pct{font-size:12px;font-weight:600;color:var(--pcd-mute);}
+#page-dashboard .pcw-day.today .pcw-pct{color:#C9CAD3;}
+body.dark #page-dashboard .pcw-day.today .pcw-pct{color:#4A4A55;}
+}
+@media(min-width:681px) and (max-width:900px){
+#page-dashboard .pcw-grid{gap:6px;}
+#page-dashboard .pcw-day{border-radius:16px;padding:12px 2px 10px;}
+}
 </style>
 <style id="nf-style">
 :root{--nf-ac:#2D4BE0;--nf-ac-bg:#E8ECFC}
@@ -2803,7 +2845,7 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
 <div class="pc-wrap" id="pc-root">
 <div class="sidebar" id="sidebar">
   <div class="logo-wrap" onclick="goPage('dashboard')">
-    <div class="sb-mark" aria-hidden="true"><img src="https://land1st.github.io/dayone/2_mark.png" alt="" onerror="var p=this.parentNode;p.textContent='1';"></div>
+    <div class="sb-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <div class="sb-brand"><div class="logo">Day One</div>
     <div class="logo-sub" id="sidebar-date"></div></div>
   </div>
@@ -2830,14 +2872,11 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
   </div>
 
   <div class="nav-wrap">
-    <span class="nav-lbl">오늘</span>
     <div class="nav-item active" id="nav-dashboard" onclick="goPage('dashboard')"><div class="nav-dot"></div>대시보드</div>
-    <span class="nav-lbl">기록</span>
     <div class="nav-item" id="nav-calendar" onclick="goPage('calendar')"><div class="nav-dot"></div>캘린더</div>
     <div class="nav-item" id="nav-stats" onclick="goPage('stats')"><div class="nav-dot"></div>통계</div>
     <div class="nav-item" id="nav-monthly" onclick="goPage('monthly')"><div class="nav-dot"></div>월간 리포트</div>
     <div class="nav-item" id="nav-schedule" onclick="goPage('schedule')"><div class="nav-dot"></div>주간 스케줄러</div>
-    <span class="nav-lbl">관리</span>
     <div class="nav-item" id="nav-settings" onclick="goPage('settings')"><div class="nav-dot"></div>설정</div>
   </div>
 
@@ -3028,7 +3067,7 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
     <div class="page active" id="page-dashboard">
       <div class="dash-header">
         <div class="dash-date-lbl" id="dash-date-lbl"></div>
-        <div class="dash-title" id="dash-title"></div>
+        <div class="dash-title-row"><div class="dash-title" id="dash-title"></div><div class="dash-greet" id="dash-greet"></div></div>
       </div>
 
       <!-- 4칸 지표 행 -->
@@ -3087,6 +3126,17 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
           <div class="dm-sub" id="dm-study-sub">기록 없음</div>
         </div>
       </div>
+
+      <!-- 지난 일주일 습관 완료율 -->
+      <section class="pcw" aria-label="주간 습관 완료율">
+        <div class="pcw-head">
+          <button type="button" class="pcw-nav" onclick="pcWeekMove(-1)" aria-label="이전 주"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <div class="pcw-range" id="pcw-range"></div>
+          <button type="button" class="pcw-nav" onclick="pcWeekMove(1)" aria-label="다음 주"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <div class="pcw-cap">습관 완료율</div>
+        </div>
+        <div class="pcw-grid" id="pcw-grid"></div>
+      </section>
 
       <div class="dash-cols">
         <div class="dash-col dash-col-left">
@@ -4979,6 +5029,7 @@ function updateDateLabel(){
     if(dtl)dtl.textContent=dp[1]+'월 '+dp[2]+'일';
   }
   const sd=document.getElementById('sidebar-date');if(sd)sd.textContent=formatDate(todayStr());
+  try{pcUpdateGreeting();}catch(e){}
 }
 function moveDate(dir){
   const parts=curDateStr.split('-');
@@ -4988,6 +5039,58 @@ function moveDate(dir){
   updateDateLabel();loadDay(curDateStr);
 }
 function goToday(){curDateStr=todayStr();updateDateLabel();loadDay(curDateStr);}
+
+// ══════════ PC 대시보드: 인사말 + 주간 습관 완료율 ══════════
+function pcGreetText(){
+  const h=new Date().getHours();
+  const name=(localStorage.getItem('do_pf_name')||'').trim();
+  const suf=name?(', '+name+'님'):'';
+  if(h<5)return '늦은 밤이네요'+suf;
+  if(h<12)return '좋은 아침이에요'+suf;
+  if(h<18)return '안녕하세요'+suf;
+  return '하루를 정리할 시간'+suf;
+}
+function pcUpdateGreeting(){
+  const el=document.getElementById('dash-greet');
+  if(el)el.textContent=pcGreetText();
+}
+var pcWkOff=0; // 0 = 오늘이 속한 주, -1 = 지난주 …
+function pcWeekMove(dir){
+  if(dir>0&&pcWkOff>=0)return; // 미래 주는 보지 않음
+  pcWkOff+=dir;
+  pcRenderWeek();
+}
+function pcRenderWeek(d,habits){
+  const grid=document.getElementById('pcw-grid');
+  if(!grid)return;
+  habits=habits||getHabits();
+  const all=getAllData();
+  const today=new Date();today.setHours(0,0,0,0);
+  const mon=new Date(today);
+  mon.setDate(today.getDate()-((today.getDay()+6)%7)+pcWkOff*7); // 월요일 시작
+  const total=habits.length;
+  const C=2*Math.PI*19;
+  const wk=['월','화','수','목','금','토','일'];
+  let html='';
+  for(let i=0;i<7;i++){
+    const dt=new Date(mon);dt.setDate(mon.getDate()+i);
+    const ds=localDateStr(dt);
+    const isToday=(dt.getTime()===today.getTime());
+    const isFuture=(dt.getTime()>today.getTime());
+    const rec=(d&&ds===curDateStr)?d:(all[ds]||{});
+    const done=habits.filter(h=>rec.habits&&rec.habits[habitName(h)]).length;
+    const pct=(total&&!isFuture)?Math.round(done/total*100):0;
+    html+='<div class="pcw-day'+(isToday?' today':'')+(isFuture?' future':'')+'">'
+      +'<div class="pcw-wd">'+wk[i]+'</div>'
+      +'<div class="pcw-ring"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle class="pcw-trk" cx="24" cy="24" r="19"/><circle class="pcw-fil" cx="24" cy="24" r="19" stroke-dasharray="'+(C*pct/100).toFixed(2)+' '+C.toFixed(2)+'"'+(pct?'':' style="display:none"')+'/></svg><div class="pcw-num">'+dt.getDate()+'</div></div>'
+      +'<div class="pcw-pct">'+(isFuture?'–':pct+'%')+'</div></div>';
+  }
+  grid.innerHTML=html;
+  const e=new Date(mon);e.setDate(mon.getDate()+6);
+  const rg=document.getElementById('pcw-range');
+  if(rg)rg.textContent=(mon.getMonth()+1)+'월 '+mon.getDate()+'일 – '+(e.getMonth()+1)+'월 '+e.getDate()+'일';
+}
+setInterval(function(){try{pcUpdateGreeting();}catch(e){}},60000);
 
 // ── HERO CARD ──
 function updateHero(d,habits){
@@ -5047,6 +5150,7 @@ function updateHero(d,habits){
   const stTotal=stSessions.reduce((s,x)=>s+(x.dur||0),0);
   const dmStVal=document.getElementById('dm-study-val');if(dmStVal)dmStVal.innerHTML=(stTotal||0)+'<span>분</span>';
   const dmStSub=document.getElementById('dm-study-sub');if(dmStSub)dmStSub.textContent=stSessions.length?stSessions.map(x=>x.subject||x.content).filter(Boolean).join(' · '):'기록 없음';
+  try{pcRenderWeek(d,habits);}catch(e){}
 }
 
 // ── LOAD DAY ──
@@ -6664,6 +6768,7 @@ function saveProfile(f){
   pfTouch();
   disp.textContent=v||(f==='name'?'이름을 입력하세요':'한 줄 소개를 입력하세요');
   disp.style.display='';inp.style.display='none';
+  try{pcUpdateGreeting();}catch(e){}
 }
 function cancelProfile(f){
   const inp=document.getElementById('pf-'+f+'-inp');
