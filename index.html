@@ -3912,13 +3912,13 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
     </button>
   </div>
 
-  <!-- 습관 트래커 (오전/오후 아코디언 — 기능 그대로) -->
+  <!-- 습관 트래커 (오전/오후 구분 없이 하나의 목록) -->
   <div class="m2-habit-group" id="m2-habit-group-morning">
     <div class="m2-habit-group-head" onclick="mobToggleHabitGroup('morning')">
       <div class="m2-habit-group-icon">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="17" r="4"/><path d="M12 3v2M4.2 8.2l1.4 1.4M19.8 8.2l-1.4 1.4M3 17h2M19 17h2"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>
       </div>
-      <div class="m2-habit-group-name">오전 습관</div>
+      <div class="m2-habit-group-name">습관</div>
       <div class="m2-habit-group-cnt" id="m2-habit-morning-cnt">0/0</div>
       <svg class="m2-habit-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
     </div>
@@ -3926,20 +3926,6 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
       <div class="m2-habit-list-inner" id="m2-habit-list-morning"></div>
     </div>
   </div>
-  <div class="m2-habit-group" id="m2-habit-group-evening">
-    <div class="m2-habit-group-head" onclick="mobToggleHabitGroup('evening')">
-      <div class="m2-habit-group-icon">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.5A8.5 8.5 0 1 1 11.5 4a7 7 0 0 0 8.5 8.5z"/></svg>
-      </div>
-      <div class="m2-habit-group-name">오후 습관</div>
-      <div class="m2-habit-group-cnt" id="m2-habit-evening-cnt">0/0</div>
-      <svg class="m2-habit-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-    </div>
-    <div class="m2-habit-group-body">
-      <div class="m2-habit-list-inner" id="m2-habit-list-evening"></div>
-    </div>
-  </div>
-
 
   <!-- 식사 기록 (기본: 접힘) -->
   <div class="n3-card n3-acc" id="n3-meal-card">
@@ -4069,10 +4055,6 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
     <div class="m2-section-title-row">
       <span class="m2-section-title" style="padding:0;">습관 달성률</span>
       <span class="m2-section-count" id="mob-stat-habit-total"></span>
-    </div>
-    <div class="m2-stat-habit-tabs">
-      <div class="m2-stat-habit-tab" id="mob-stat-tab-morning" onclick="mobSetStatsHabitTab('morning')">오전</div>
-      <div class="m2-stat-habit-tab" id="mob-stat-tab-evening" onclick="mobSetStatsHabitTab('evening')">오후</div>
     </div>
     <div class="m2-stat-card" id="mob-stat-habit-bars"></div>
 
@@ -4327,10 +4309,6 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
     <!-- 추가 입력 -->
     <div class="mob-set-add-row">
       <input class="mob-set-field-inp" id="mob-habit-new-inp" type="text" maxlength="20" placeholder="새 습관 이름..." style="flex:1;margin-bottom:0;">
-      <select class="mob-set-field-inp" id="mob-habit-new-period" style="flex:0 0 74px;margin-bottom:0;">
-        <option value="morning">오전</option>
-        <option value="evening">오후</option>
-      </select>
       <button class="mob-set-add-btn" onclick="mobAddHabit()">추가</button>
     </div>
   </div>
@@ -7693,12 +7671,11 @@ function mobRenderHero(d,habits){
 }
 
 // ── 습관 아코디언 렌더 ──
-let mobOpenHabitGroup=(new Date().getHours()<14)?'morning':'evening';
+let mobOpenHabitGroup='morning'; // 습관 목록은 기본으로 펼침
 function mobRenderHabits(d,habits){
-  const morning=habits.filter(h=>(h.period||'morning')==='morning');
-  const evening=habits.filter(h=>h.period==='evening');
-  mobRenderHabitGroup('morning',morning,d);
-  mobRenderHabitGroup('evening',evening,d);
+  // 오전·오후 구분 없이 한 목록 (기존 오전 → 오후 순서 유지, 데이터 구조는 그대로)
+  const ordered=habits.filter(h=>(h.period||'morning')==='morning').concat(habits.filter(h=>(h.period||'morning')!=='morning'));
+  mobRenderHabitGroup('morning',ordered,d);
   document.getElementById('m2-habit-group-morning')?.classList.toggle('open',mobOpenHabitGroup==='morning');
   document.getElementById('m2-habit-group-evening')?.classList.toggle('open',mobOpenHabitGroup==='evening');
 }
@@ -8145,7 +8122,6 @@ function mobRenderHabitSheet(){
     const period=h.period||'morning';
     return`
     <div class="mob-habits-row" id="mob-habit-row-${i}">
-      <button onclick="mobTogglePeriodHabit(${i})" title="탭해서 오전/오후 전환" style="flex-shrink:0;border:none;cursor:pointer;font-size:11px;font-weight:600;padding:4px 9px;border-radius:20px;background:${period==='morning'?'#FFF3DF':'#E4ECEF'};color:${period==='morning'?'#8C6B2A':'#3F6B7A'};">${period==='morning'?'오전':'오후'}</button>
       <span class="mob-habits-name">${nm}</span>
       <button class="mob-habits-edit" onclick="mobEditHabitStart(${i})" title="이름 변경">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
@@ -8160,8 +8136,7 @@ function mobRenderHabitSheet(){
 function mobAddHabit(){
   const inp=document.getElementById('mob-habit-new-inp');
   const v=inp?.value?.trim();
-  const periodSel=document.getElementById('mob-habit-new-period');
-  const period=periodSel?periodSel.value:'morning';
+  const period='morning'; // 오전·오후 구분은 쓰지 않음(기존 데이터 구조 유지)
   if(!v){toast('습관 이름을 입력하세요');return;}
   const habits=getHabits();
   if(habits.some(h=>habitName(h)===v)){toast('이미 있는 습관입니다');return;}
@@ -8404,18 +8379,14 @@ function mobRenderStats(){
   }
 
   // 습관 탭 필터
-  const morningHabits=habits.filter(h=>(h.period||'morning')==='morning');
-  const eveningHabits=habits.filter(h=>h.period==='evening');
-  document.getElementById('mob-stat-tab-morning')?.classList.toggle('active',mobStatsHabitTab==='morning');
-  document.getElementById('mob-stat-tab-evening')?.classList.toggle('active',mobStatsHabitTab==='evening');
-  const tabHabits=mobStatsHabitTab==='morning'?morningHabits:eveningHabits;
+  const tabHabits=habits; // 오전·오후 구분 없이 전체 습관
   const totalEl=document.getElementById('mob-stat-habit-total');
   if(totalEl)totalEl.textContent='전체 '+tabHabits.length+'개';
 
   const barsEl=document.getElementById('mob-stat-habit-bars');
   if(barsEl){
     if(!tabHabits.length){
-      barsEl.innerHTML=`<div class="m2-stat-habit-empty">${mobStatsHabitTab==='morning'?'오전':'오후'} 습관이 없습니다</div>`;
+      barsEl.innerHTML=`<div class="m2-stat-habit-empty">습관이 없습니다</div>`;
     } else {
       const computed=tabHabits.map(h=>{
         const nm=habitName(h);
@@ -9665,7 +9636,7 @@ function mobRenderCalSum(sel){
   const done=habits.filter(isDone).length;
   const pct=total?Math.round(done/total*100):0;
   const mor=habits.map((h,i)=>({h,i})).filter(x=>(x.h.period||'morning')==='morning');
-  const eve=habits.map((h,i)=>({h,i})).filter(x=>x.h.period==='evening');
+  const eve=habits.map((h,i)=>({h,i})).filter(x=>(x.h.period||'morning')!=='morning');
   const cnt=a=>a.filter(x=>isDone(x.h)).length;
   const bar=(name,a,color)=>{
     const p=a.length?Math.round(cnt(a)/a.length*100):0;
@@ -9682,9 +9653,8 @@ function mobRenderCalSum(sel){
       <div><div class="mg-habit-lbl">습관 달성률</div><div class="mg-habit-num">${done}<span>/${total}</span></div></div>
       <div class="mg-ring"><svg viewBox="0 0 64 64"><circle class="mg-ring-track" cx="32" cy="32" r="${R}"/><circle class="mg-ring-fill" cx="32" cy="32" r="${R}" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C*(1-pct/100)).toFixed(2)}"/></svg><div class="mg-ring-pct">${pct}%</div></div>
     </div>
-    ${bar('오전',mor,'#D8F035')}${bar('오후',eve,'#B4BAF5')}
     <div class="mg-habit-toggle" onclick="mobGatherToggleOpen()"><span>습관 체크하기</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
-    <div class="mg-habit-list">${total?grp('오전',mor)+grp('오후',eve):'<div class="mg-habit-empty">등록된 습관이 없어요</div>'}</div>
+    <div class="mg-habit-list">${total?mor.concat(eve).map(row).join(''):'<div class="mg-habit-empty">등록된 습관이 없어요</div>'}</div>
   </div>`;
 
   // ── 지표 3칸 ──
@@ -10233,11 +10203,11 @@ window.addEventListener('focus',()=>{mobAutoPullIfDue();});
 'use strict';
 var NF_KEY='do_news_seen'; // 이 기기에서 마지막으로 본 안내 id (Drive 동기화 대상 아님)
 var NF_NEWS=[
-  {id:'2026-12-07b',date:'12월 7일',items:[
+  {id:'2026-12-07c',date:'12월 7일',items:[
     {ic:'book',t:'데일리노트',d:'책에서 읽은 문장이나 오늘의 말씀을 문장·출처·태그(책·성경·기타)로 남겨요. PC는 사이드바 “데일리노트”, 모바일은 오늘 화면의 데일리노트 카드에서 모아 봐요.'},
     {ic:'spark',t:'PC 일기 카드 정리',d:'대시보드의 일기는 내용을 숨기고 작성 여부만 보여줘요. “일기 쓰기” 버튼으로 바로 쓸 수 있어요.'},
     {ic:'bell',t:'안내 팝업 정리',d:'새 소식이 많아도 팝업에는 5개만 보여요. 전체보기를 누르면 설정의 새로운 기능으로 이동해요.'},
-    {ic:'habit',t:'PC 습관 줄 정리',d:'대시보드 습관 줄에서 오전·오후 표시를 없애 더 깔끔해졌어요.'},
+    {ic:'habit',t:'습관 오전·오후 구분 삭제',d:'PC와 모바일 모두 습관을 오전·오후로 나누지 않고 하나의 목록으로 보여줘요. 통계·설정·기록 화면도 같이 정리됐어요.'},
     {ic:'cal',t:'체중 그래프 색',d:'통계와 월간 리포트의 체중 그래프 선이 포인트 색인 인디고로 바뀌었어요.'}]},
   {id:'2026-12-06g',date:'12월 6일',items:[
     {ic:'cal',t:'월간 리포트 새 디자인',d:'한 달 습관을 점 줄로 보고, 요약 카드에서 지난달과 비교해요. 기분·체중·공부·운동·일기도 새 모습으로 바뀌었어요.'},
@@ -10264,7 +10234,7 @@ var NF_GUIDE_M=[
   {t:'스케줄',s:['오른쪽 위 + 로 일정을 추가해요.','일정 오른쪽 원을 눌러 완료로 표시해요.','일정을 눌러 수정하고, 완료·미룸·취소 상태를 바꿔요.','위쪽 스위치로 스케줄과 타임라인을 전환해요.','할 일은 아래 카드에서 추가해요.']},
   {t:'기록',s:['달력에서 날짜를 눌러 그날 기록한 내용을 확인해요.']},
   {t:'일기',s:['오른쪽 위 버튼으로 새 일기를 써요.','화살표로 달을 넘겨 한 달 단위 목록을 봐요.','검색 창에서 일기와 메모를 한 번에 찾아요.']},
-  {t:'통계',s:['위쪽에서 30일, 3개월, 전체 기간을 골라요.','습관 달성률에서 오전·오후 탭을 바꿔 습관별 달성률을 봐요.']},
+  {t:'통계',s:['위쪽에서 30일, 3개월, 전체 기간을 골라요.','습관 달성률에서 습관별 달성률을 봐요.']},
   {t:'설정',s:['오늘 화면 오른쪽 위 버튼으로 열어요.','테마 컬러, 화면 모드, 습관 관리를 바꿔요.','계정·동기화에서 Google Drive를 연결하고, 데이터는 내보내거나 가져와요.']}
 ];
 var NF_GUIDE_PC=[
