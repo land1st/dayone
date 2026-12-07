@@ -2857,6 +2857,77 @@ body.dark #page-monthly .mr-cb,body.dark #page-monthly .mr-today{border-color:#3
 .set-info-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:13px;color:var(--text);}
 .set-info-row+.set-info-row{border-top:1px solid var(--border);}
 .set-info-row span:last-child{color:var(--text3);}
+
+/* 데일리노트 */
+.dn-new{margin-left:auto;font-size:10px;font-weight:800;color:#2D4BE0;background:#E8ECFC;border-radius:999px;padding:2px 7px;line-height:1.3;}
+body.dark .dn-new{color:#8EA2FF;background:rgba(142,162,255,.16);}
+.dn-chip{display:inline-block;font-size:12px;font-weight:700;line-height:1;padding:4px 9px;border-radius:999px;background:#EDEEF2;color:#55555F;}
+.dn-chip.bk{background:#E8ECFC;color:#2D4BE0;}
+.dn-chip.bb{background:#F6EEDC;color:#8A5A12;}
+body.dark .dn-chip{background:#2C2C2E;color:#A9A9B4;}
+body.dark .dn-chip.bk{background:rgba(142,162,255,.16);color:#8EA2FF;}
+body.dark .dn-chip.bb{background:rgba(217,177,106,.16);color:#D9B16A;}
+.dn-add{height:34px;padding:0 14px;border-radius:10px;border:none;background:#141416;color:#fff;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;}
+body.dark .dn-add{background:#F2F2F7;color:#141416;}
+.dn-add:hover{opacity:.88;}
+.dn-add-lg{height:40px;padding:0 20px;}
+.dn-tags{display:flex;gap:6px;}
+.dn-tagbtn{border:none;background:none;padding:0;border-radius:999px;cursor:pointer;opacity:.5;font-family:inherit;}
+.dn-tagbtn .dn-chip{font-size:13px;padding:6px 12px;}
+.dn-tagbtn.on{opacity:1;}
+.dn-tagbtn.on .dn-chip{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px currentColor;}
+.dn-tx{font-size:15px;font-weight:500;line-height:1.6;color:var(--text);white-space:pre-wrap;word-break:break-word;margin-top:8px;}
+.dn-src{font-size:12px;font-weight:500;color:var(--text2);margin-top:6px;word-break:break-word;}
+.dn-empty{font-size:14px;color:var(--text2);padding:14px 22px;border-top:1px solid var(--border);}
+#page-dashboard #card-notes{flex:0 0 auto;}
+#page-dashboard #card-notes .do-card-head{padding-bottom:12px;}
+#page-dashboard #card-notes .card-body{padding:0;}
+#card-notes .dn-it{padding:14px 22px;border-top:1px solid var(--pcd-line,#EFEFF2);cursor:pointer;transition:background .12s;}
+#card-notes .dn-it:hover{background:var(--surface2);}
+#card-notes .dn-tx{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
+#card-notes .dn-empty{border-top:1px solid var(--pcd-line,#EFEFF2);}
+.dn-foot{border-top:1px solid var(--pcd-line,#EFEFF2);padding:12px 22px;}
+.dn-link{background:none;border:none;padding:0;font-family:inherit;font-size:13px;font-weight:600;color:var(--text2);cursor:pointer;}
+.dn-link:hover{color:var(--text);}
+#page-dashboard #card-diary{flex:0 0 auto;}
+#card-diary .dd-row{display:flex;align-items:center;gap:12px;padding:14px 18px;}
+#card-diary .dd-ico{width:34px;height:34px;border-radius:10px;background:var(--surface2);color:var(--text2);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+#card-diary .dd-txt{flex:1;min-width:0;}
+#card-diary .dd-t{font-size:15px;font-weight:700;color:var(--text);}
+#card-diary .dd-s{font-size:12px;font-weight:500;color:var(--text2);margin-top:2px;}
+#card-diary .dd-btn{height:34px;padding:0 14px;font-size:13px;}
+#page-notes{--dn-line:#ECECF0;padding:12px 16px 28px;}
+body.dark #page-notes{--dn-line:#26272A;}
+#page-notes .dn-pg{max-width:880px;}
+#page-notes .dn-pg-head{display:flex;align-items:baseline;gap:12px;margin-top:6px;}
+#page-notes .dn-pg-head h2{margin:0;font-size:30px;font-weight:800;letter-spacing:-.045em;color:var(--text);}
+#page-notes #dn-total{font-size:14px;font-weight:600;color:var(--text2);}
+#page-notes .dn-sub{font-size:13px;color:var(--text2);margin-top:4px;}
+#page-notes .dn-form{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px 22px;margin-top:18px;}
+#page-notes .dn-form textarea{width:100%;box-sizing:border-box;min-height:76px;resize:vertical;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);font-family:inherit;font-size:14px;line-height:1.6;padding:12px 14px;outline:none;}
+#page-notes .dn-form-row{display:flex;gap:10px;align-items:center;margin-top:10px;}
+#page-notes .dn-form input,#page-notes .dn-bar input{height:40px;box-sizing:border-box;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);font-family:inherit;font-size:14px;padding:0 14px;outline:none;min-width:0;}
+#page-notes .dn-form-row input{flex:1;}
+#page-notes .dn-form textarea:focus,#page-notes .dn-form input:focus,#page-notes .dn-bar input:focus{border-color:var(--accent);}
+#page-notes .dn-hint{font-size:12px;color:var(--text2);margin-top:8px;}
+#page-notes .dn-bar{display:flex;align-items:center;gap:10px;margin-top:20px;}
+#page-notes .dn-bar input{margin-left:auto;width:240px;height:34px;}
+#page-notes .dn-seg{display:flex;gap:6px;}
+#page-notes .dn-seg button{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text2);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;}
+#page-notes .dn-seg button.on{background:#141416;border-color:#141416;color:#fff;}
+body.dark #page-notes .dn-seg button.on{background:#F2F2F7;border-color:#F2F2F7;color:#141416;}
+#page-notes .dn-gh{display:flex;align-items:baseline;gap:8px;margin:22px 4px 10px;}
+#page-notes .dn-gt{font-size:15px;font-weight:800;color:var(--text);}
+#page-notes .dn-gs{font-size:12px;font-weight:600;color:var(--text2);}
+#page-notes .dn-gc{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:0 22px;}
+#page-notes .dn-pit{display:flex;gap:12px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--dn-line);}
+#page-notes .dn-pit:first-child{border-top:none;}
+#page-notes .dn-pit>div:first-child{flex:1;min-width:0;}
+#page-notes .dn-acts{display:flex;gap:6px;flex-shrink:0;opacity:0;transition:opacity .12s;}
+#page-notes .dn-pit:hover .dn-acts,#page-notes .dn-acts:focus-within{opacity:1;}
+#page-notes .dn-acts button{width:28px;height:28px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text2);font-size:14px;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;}
+#page-notes .dn-acts button:hover{background:var(--surface2);color:var(--text);}
+#page-notes .dn-empty-pg{background:var(--card);border:1px dashed var(--border2);border-radius:16px;padding:32px;text-align:center;font-size:14px;color:var(--text2);margin-top:22px;}
 </style>
 <style id="nf-style">
 :root{--nf-ac:#2D4BE0;--nf-ac-bg:#E8ECFC}
@@ -3080,6 +3151,7 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
     <div class="nav-item" id="nav-stats" onclick="goPage('stats')"><div class="nav-dot"></div>통계</div>
     <div class="nav-item" id="nav-monthly" onclick="goPage('monthly')"><div class="nav-dot"></div>월간 리포트</div>
     <div class="nav-item" id="nav-schedule" onclick="goPage('schedule')"><div class="nav-dot"></div>주간 스케줄러</div>
+    <div class="nav-item" id="nav-notes" onclick="goPage('notes')"><div class="nav-dot"></div>데일리노트<span class="dn-new">NEW</span></div>
     <div class="nav-item" id="nav-settings" onclick="goPage('settings')"><div class="nav-dot"></div>설정</div>
   </div>
 
@@ -3196,6 +3268,7 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
       <div class="nav-item" id="dnav-calendar" onclick="goPage('calendar');closeDrawer();"><div class="nav-dot"></div>캘린더</div>
       <div class="nav-item" id="dnav-stats" onclick="goPage('stats');closeDrawer();"><div class="nav-dot"></div>통계</div>
       <div class="nav-item" id="dnav-monthly" onclick="goPage('monthly');closeDrawer();"><div class="nav-dot"></div>월간 리포트</div>
+      <div class="nav-item" id="dnav-notes" onclick="goPage('notes');closeDrawer();"><div class="nav-dot"></div>데일리노트<span class="dn-new">NEW</span></div>
       <div class="nav-item" id="dnav-settings" onclick="goPage('settings');closeDrawer();"><div class="nav-dot"></div>설정</div>
     </div>
     <div class="sidebar-widgets" style="margin-top:8px;">
@@ -3423,20 +3496,29 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
             </div>
           </div>
 
-          <!-- 오늘의 일기 -->
-          <div class="do-card" id="card-diary">
+          <!-- 데일리노트 -->
+          <div class="do-card" id="card-notes">
             <div class="do-card-head">
-              <div class="do-card-left"><span class="do-eyebrow">오늘의 일기</span><span id="diary-mood-disp"></span></div>
-              <div style="display:flex;align-items:center;gap:6px;">
-                <button class="icon-btn" id="diary-add-btn" onclick="openDiaryEditor()" aria-label="일기 쓰기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>
-              </div>
+              <div class="do-card-left"><span class="do-eyebrow">데일리노트</span><span class="badge badge-gray" id="note-badge"></span></div>
+              <button type="button" class="dn-add" onclick="openNoteEditor()" aria-label="데일리노트 추가">+ 추가</button>
             </div>
-            <div class="card-body" id="cb-diary">
-              <div id="diary-preview" class="diary-card-preview" style="flex:1;">
-                <div class="diary-prev-empty">일기를 작성하세요</div>
-              </div>
+            <div class="card-body"><div id="note-list-pc"></div></div>
+            <div class="dn-foot"><button type="button" class="dn-link" id="note-more" onclick="goPage('notes')">전체 기록 보기 <span aria-hidden="true">→</span></button></div>
+          </div>
+
+          <!-- 일기 (내용은 숨기고 작성 여부만 표시) -->
+          <div class="do-card" id="card-diary">
+            <div class="dd-row">
+              <div class="dd-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+              <div class="dd-txt"><div class="dd-t">일기</div><div class="dd-s" id="diary-state">아직 쓰지 않았어요</div></div>
+              <button type="button" class="pcd-ghost dd-btn" id="diary-btn" onclick="openDiaryEditor()">일기 쓰기</button>
             </div>
-            <div class="pcd-foot" id="diary-foot" style="display:none;"><button class="pcd-ghost" onclick="openDiaryEditor()">이어서 쓰기</button></div>
+            <div style="display:none;">
+              <span id="diary-mood-disp"></span>
+              <button id="diary-add-btn" onclick="openDiaryEditor()" aria-label="일기 쓰기"></button>
+              <div id="diary-preview" class="diary-card-preview"><div class="diary-prev-empty">일기를 작성하세요</div></div>
+              <div id="diary-foot"></div>
+            </div>
           </div>
 
         </div>
@@ -3558,6 +3640,25 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
         <div class="sched-scroll">
           <div class="sched-grid" id="sched-grid"></div>
         </div>
+      </div>
+    </div>
+
+    <!-- DAILY NOTES -->
+    <div class="page" id="page-notes">
+      <div class="dn-pg">
+        <div class="dn-pg-head"><h2>데일리노트</h2><span id="dn-total"></span></div>
+        <div class="dn-sub">책에서 읽은 문장, 오늘의 말씀 등을 자유롭게 모아 두세요.</div>
+        <section class="dn-form">
+          <textarea id="dn-p-text" maxlength="1000" placeholder="남기고 싶은 문장을 입력하세요"></textarea>
+          <div class="dn-form-row">
+            <input id="dn-p-src" type="text" maxlength="80" placeholder="출처 (책 제목·쪽수, 성경 장절 등)" onkeydown="if(event.key==='Enter'){event.preventDefault();dnPageAdd();}">
+            <div class="dn-tags" id="dn-p-tags"></div>
+            <button type="button" class="dn-add dn-add-lg" onclick="dnPageAdd()">추가</button>
+          </div>
+          <div class="dn-hint">태그는 하나 선택 · 날짜는 오늘로 저장됩니다</div>
+        </section>
+        <div class="dn-bar"><div class="dn-seg" id="dn-seg"></div><input id="dn-search" type="search" placeholder="검색" oninput="dnSearch(this.value)"></div>
+        <div id="dn-groups"></div>
       </div>
     </div>
 
@@ -4585,6 +4686,18 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
   </div>
 </div>
 
+<!-- DAILY NOTE MODAL -->
+<div class="modal-bg" id="modal-note">
+  <div class="modal" style="width:520px;" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('modal-note')">×</button>
+    <div class="modal-title" id="note-modal-title">데일리노트 추가</div>
+    <div class="form-row"><label class="form-lbl">문장</label><textarea class="form-textarea" id="note-text" maxlength="1000" placeholder="남기고 싶은 문장을 입력하세요" style="min-height:130px;"></textarea></div>
+    <div class="form-row"><label class="form-lbl">출처 <span style="color:var(--text3);font-weight:400;">(선택)</span></label><input class="form-input" id="note-src" type="text" maxlength="80" placeholder="책 제목·쪽수, 성경 장절 등"></div>
+    <div class="form-row"><label class="form-lbl">태그</label><div class="dn-tags" id="note-tags"></div></div>
+    <div class="modal-btns"><button class="btn-cancel" id="note-del" style="margin-right:auto;color:#E5484D;display:none;" onclick="deleteNote()">삭제</button><button class="btn-cancel" onclick="closeModal('modal-note')">취소</button><button class="btn-save" onclick="saveNoteEditor()">저장</button></div>
+  </div>
+</div>
+
 <!-- DIARY EDITOR MODAL -->
 <div class="modal-bg" id="modal-diary-editor">
   <div class="modal" style="width:580px;" onclick="event.stopPropagation()">
@@ -5186,7 +5299,7 @@ function goPage(page){
   const pe=document.getElementById('page-'+page);
   if(pe)pe.classList.add('active');
 
-  ['dashboard','calendar','stats','settings','monthly','schedule'].forEach(p=>{
+  ['dashboard','calendar','stats','settings','monthly','schedule','notes'].forEach(p=>{
     const n=document.getElementById('nav-'+p);
     const dn=document.getElementById('dnav-'+p);
     const mn=document.getElementById('mtab-'+p);
@@ -5195,7 +5308,7 @@ function goPage(page){
     if(mn)mn.classList.toggle('active',p===page);
   });
 
-  const titles={dashboard:'대시보드',calendar:'캘린더',stats:'통계',settings:'설정',monthly:'월간 리포트',schedule:'주간 스케줄러'};
+  const titles={dashboard:'대시보드',calendar:'캘린더',stats:'통계',settings:'설정',monthly:'월간 리포트',schedule:'주간 스케줄러',notes:'데일리노트'};
   document.getElementById('topbar-title').textContent=titles[page]||page;
   document.getElementById('date-nav-wrap').style.display=page==='dashboard'?'flex':'none';
 
@@ -5203,6 +5316,7 @@ function goPage(page){
   if(page==='stats')renderStats();
   if(page==='monthly')renderMonthly();
   if(page==='schedule')renderSchedule();
+  if(page==='notes'){renderNotesPage();try{localStorage.setItem('do_notes_seen','1');}catch(e){}document.querySelectorAll('.dn-new').forEach(function(e){e.style.display='none';});}
   if(page==='settings'){renderHabitSettings();initWeatherCityUI();}
 }
 
@@ -5961,6 +6075,10 @@ function renderDiaryPreview(d){
   const moodEmoji=d.diaryMood?MOODS[d.diaryMood]:'';
   if(moodDisp)moodDisp.textContent=moodEmoji;
   const hasDiary=!!(d.diary||d.diaryTitle);
+  const dst=document.getElementById('diary-state');
+  if(dst)dst.textContent=hasDiary?((curDateStr===todayStr()?'오늘 ':'')+'작성함 · 내용은 숨김'):'아직 쓰지 않았어요';
+  const dbt=document.getElementById('diary-btn');if(dbt)dbt.textContent=hasDiary?'이어서 쓰기':'일기 쓰기';
+  try{renderDailyNote();}catch(e){}
   // + 버튼: 일기 없을 때만 표시
   if(addBtn)addBtn.style.display=hasDiary?'none':'flex';
   const dFoot=document.getElementById('diary-foot');if(dFoot)dFoot.style.display=hasDiary?'block':'none';
@@ -6154,6 +6272,149 @@ function saveDiaryEditor(){
   toast('일기 저장 ✓');
   mobSyncNow();
 }
+
+// ── 데일리노트 ──
+var DN_TAGS=['책','성경','기타'];
+var dnEditDate=null,dnEditId=null,dnMTag='책',dnPTag='책',dnFilter='전체',dnQuery='';
+function dnEsc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function dnCls(t){return t==='책'?'bk':t==='성경'?'bb':'ot';}
+function dnChip(t){return '<span class="dn-chip '+dnCls(t)+'">'+dnEsc(t)+'</span>';}
+function dnNotes(d){return(d&&Array.isArray(d.notes))?d.notes:[];}
+function dnNewId(){return 'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function dnAll(){
+  const all=getAllData(),out=[];
+  Object.keys(all).forEach(function(ds){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(ds))return;
+    dnNotes(all[ds]).forEach(function(n){out.push({ds:ds,n:n});});
+  });
+  return out;
+}
+function dnSortDesc(a,b){return (b.ts||0)-(a.ts||0);}
+function dnTagBtns(boxId,cur,fn){
+  const box=document.getElementById(boxId);if(!box)return;
+  box.innerHTML=DN_TAGS.map(function(t){
+    return '<button type="button" class="dn-tagbtn'+(t===cur?' on':'')+'" aria-pressed="'+(t===cur)+'" onclick="'+fn+'(\''+t+'\')">'+dnChip(t)+'</button>';
+  }).join('');
+}
+function dnSetMTag(t){dnMTag=t;dnTagBtns('note-tags',dnMTag,'dnSetMTag');}
+function dnSetPTag(t){dnPTag=t;dnTagBtns('dn-p-tags',dnPTag,'dnSetPTag');}
+function renderDailyNote(){
+  const list=document.getElementById('note-list-pc');if(!list)return;
+  const arr=dnNotes(getDayData(curDateStr)).slice().sort(dnSortDesc);
+  const badge=document.getElementById('note-badge');
+  if(badge)badge.textContent=arr.length?((curDateStr===todayStr()?'오늘 ':'')+arr.length):'';
+  if(!arr.length){list.innerHTML='<div class="dn-empty">남기고 싶은 문장을 추가하세요</div>';}
+  else{
+    list.innerHTML=arr.slice(0,3).map(function(n){
+      return '<div class="dn-it" onclick="openNoteEditor(\''+curDateStr+'\',\''+dnEsc(n.id)+'\')"><div>'+dnChip(n.tag)+'</div><div class="dn-tx">'+dnEsc(n.text)+'</div>'+(n.src?'<div class="dn-src">'+dnEsc(n.src)+'</div>':'')+'</div>';
+    }).join('');
+  }
+  const more=document.getElementById('note-more');
+  if(more){const rest=arr.length>3?(' (+'+(arr.length-3)+')'):'';more.innerHTML='전체 기록 보기'+rest+' <span aria-hidden="true">→</span>';}
+}
+function openNoteEditor(ds,id){
+  dnEditDate=ds||curDateStr;dnEditId=id||null;
+  let n=null;
+  if(id)n=dnNotes(getDayData(dnEditDate)).filter(function(x){return x.id===id;})[0]||null;
+  if(id&&!n){dnEditId=null;}
+  document.getElementById('note-text').value=n?n.text:'';
+  document.getElementById('note-src').value=n?(n.src||''):'';
+  document.getElementById('note-modal-title').textContent=n?'데일리노트 수정':'데일리노트 추가';
+  document.getElementById('note-del').style.display=n?'':'none';
+  dnSetMTag(n&&DN_TAGS.indexOf(n.tag)>=0?n.tag:'책');
+  document.getElementById('modal-note').classList.add('open');
+  setTimeout(function(){const t=document.getElementById('note-text');if(t)t.focus();},60);
+}
+function dnAfterChange(){
+  try{renderDailyNote();}catch(e){}
+  try{if(curPage==='notes')renderNotesPage();}catch(e){}
+}
+function dnSave(ds,note,isNew){
+  const d=getDayData(ds);
+  const arr=dnNotes(d).slice();
+  if(isNew)arr.push(note);
+  else{for(let i=0;i<arr.length;i++){if(arr[i].id===note.id){arr[i]=note;}}}
+  d.notes=arr;
+  saveDayData(ds,d);
+  dnAfterChange();
+  mobSyncNow();
+}
+function saveNoteEditor(){
+  const text=(document.getElementById('note-text').value||'').trim();
+  if(!text){toast('문장을 입력하세요');return;}
+  const src=(document.getElementById('note-src').value||'').trim();
+  const ds=dnEditDate||curDateStr;
+  if(dnEditId){
+    const old=dnNotes(getDayData(ds)).filter(function(x){return x.id===dnEditId;})[0];
+    dnSave(ds,{id:dnEditId,text:text,src:src,tag:dnMTag,ts:old&&old.ts?old.ts:Date.now()},false);
+  }else{
+    dnSave(ds,{id:dnNewId(),text:text,src:src,tag:dnMTag,ts:Date.now()},true);
+  }
+  closeModal('modal-note');
+  toast('데일리노트 저장 ✓');
+}
+function dnDelete(ds,id){
+  const d=getDayData(ds);
+  const arr=dnNotes(d).filter(function(x){return x.id!==id;});
+  if(arr.length)d.notes=arr;else delete d.notes;
+  saveDayData(ds,d);
+  dnAfterChange();
+  mobSyncNow();
+}
+function deleteNote(){
+  if(!dnEditId)return;
+  if(!confirm('이 기록을 삭제할까요?'))return;
+  dnDelete(dnEditDate||curDateStr,dnEditId);
+  closeModal('modal-note');
+  toast('삭제했어요');
+}
+function dnPageAdd(){
+  const ti=document.getElementById('dn-p-text'),si=document.getElementById('dn-p-src');
+  const text=(ti.value||'').trim();
+  if(!text){toast('문장을 입력하세요');ti.focus();return;}
+  dnSave(todayStr(),{id:dnNewId(),text:text,src:(si.value||'').trim(),tag:dnPTag,ts:Date.now()},true);
+  ti.value='';si.value='';
+  toast('데일리노트 저장 ✓');
+}
+function dnSetFilter(t){dnFilter=t;renderNotesPage();}
+function dnSearch(v){dnQuery=(v||'').trim().toLowerCase();renderNotesGroups();}
+function dnDateLabel(ds){
+  const d=new Date(ds+'T00:00:00'),dn=['일','월','화','수','목','금','토'];
+  const y=d.getFullYear()!==new Date().getFullYear()?d.getFullYear()+'년 ':'';
+  return y+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+dn[d.getDay()]+'요일';
+}
+function renderNotesGroups(){
+  const box=document.getElementById('dn-groups');if(!box)return;
+  const all=dnAll();
+  let rows=all.filter(function(r){
+    if(dnFilter!=='전체'&&r.n.tag!==dnFilter)return false;
+    if(dnQuery){const hay=((r.n.text||'')+' '+(r.n.src||'')).toLowerCase();if(hay.indexOf(dnQuery)<0)return false;}
+    return true;
+  });
+  if(!rows.length){
+    box.innerHTML='<div class="dn-empty-pg">'+(all.length?'조건에 맞는 기록이 없어요':'아직 기록이 없어요. 위에서 첫 문장을 남겨 보세요.')+'</div>';
+    return;
+  }
+  const by={};rows.forEach(function(r){(by[r.ds]=by[r.ds]||[]).push(r.n);});
+  const today=todayStr();
+  box.innerHTML=Object.keys(by).sort().reverse().map(function(ds){
+    const items=by[ds].slice().sort(dnSortDesc);
+    return '<div class="dn-gh"><div class="dn-gt">'+dnEsc(dnDateLabel(ds))+'</div><div class="dn-gs">'+(ds===today?'오늘 · ':'')+items.length+'개</div></div><section class="dn-gc">'+
+      items.map(function(n){
+        return '<div class="dn-pit"><div>'+dnChip(n.tag)+'<div class="dn-tx">'+dnEsc(n.text)+'</div>'+(n.src?'<div class="dn-src">'+dnEsc(n.src)+'</div>':'')+'</div>'+
+          '<div class="dn-acts"><button type="button" aria-label="수정" onclick="openNoteEditor(\''+ds+'\',\''+dnEsc(n.id)+'\')">✎</button><button type="button" aria-label="삭제" onclick="if(confirm(\'이 기록을 삭제할까요?\'))dnDelete(\''+ds+'\',\''+dnEsc(n.id)+'\')">×</button></div></div>';
+      }).join('')+'</section>';
+  }).join('');
+}
+function renderNotesPage(){
+  const tot=dnAll().length;
+  const te=document.getElementById('dn-total');if(te)te.textContent=tot?('총 '+tot+'개'):'';
+  dnTagBtns('dn-p-tags',dnPTag,'dnSetPTag');
+  const seg=document.getElementById('dn-seg');
+  if(seg)seg.innerHTML=['전체'].concat(DN_TAGS).map(function(t){return '<button type="button" class="'+(t===dnFilter?'on':'')+'" onclick="dnSetFilter(\''+t+'\')">'+t+'</button>';}).join('');
+  renderNotesGroups();
+}
+(function(){try{if(localStorage.getItem('do_notes_seen')==='1')document.querySelectorAll('.dn-new').forEach(function(e){e.style.display='none';});}catch(e){}})();
 
 // ── STUDY LIST ──
 function renderStudyList(sessions){
@@ -9641,6 +9902,8 @@ function refreshAllViews(){
   mobRenderStats();
   mobRenderSettings();
   try{n3SchedRender();}catch(e){}
+  try{renderDailyNote();}catch(e){}
+  try{if(curPage==='notes')renderNotesPage();}catch(e){}
 }
 // Drive 데이터를 이 기기에 병합한다.
 //  · 아직 올리지 못한 변경(dirty)은 이 기기 것을 지킨다
@@ -9884,6 +10147,10 @@ window.addEventListener('focus',()=>{mobAutoPullIfDue();});
 'use strict';
 var NF_KEY='do_news_seen'; // 이 기기에서 마지막으로 본 안내 id (Drive 동기화 대상 아님)
 var NF_NEWS=[
+  {id:'2026-12-07',date:'12월 7일',items:[
+    {ic:'book',t:'PC 데일리노트',d:'책에서 읽은 문장이나 오늘의 말씀을 문장·출처·태그(책·성경·기타)로 남겨요. 대시보드와 사이드바 “데일리노트”에서 날짜별로 모아 보고 검색해요.'},
+    {ic:'spark',t:'PC 일기 카드 정리',d:'대시보드의 일기는 내용을 숨기고 작성 여부만 보여줘요. “일기 쓰기” 버튼으로 바로 쓸 수 있어요.'},
+    {ic:'bell',t:'안내 팝업 정리',d:'새 소식이 많아도 팝업에는 5개만 보여요. 전체보기를 누르면 설정의 새로운 기능으로 이동해요.'}]},
   {id:'2026-12-06g',date:'12월 6일',items:[
     {ic:'cal',t:'월간 리포트 새 디자인',d:'한 달 습관을 점 줄로 보고, 요약 카드에서 지난달과 비교해요. 기분·체중·공부·운동·일기도 새 모습으로 바뀌었어요.'},
     {ic:'spark',t:'설정 정리',d:'새로운 기능은 5개만 보이고 전체보기로 펼쳐요. 습관 관리에서 오전·오후 구분이 없어지고, 데이터 가져오기와 개발자 정보가 추가됐어요.'},
@@ -9918,6 +10185,7 @@ var NF_GUIDE_PC=[
   {t:'통계',s:['지난 30일의 습관 달성률과 체중 추이를 한눈에 봐요.','습관 한 칸이 하루이고, 검정 칸은 한 날이에요. 오른쪽에 달성률과 연속일이 나와요.','위쪽 카드의 증감은 그 전 30일과 비교한 값이에요.']},
   {t:'월간 리포트',s:['위쪽 화살표로 달을 옮기고, “이번 달”로 돌아와요.','습관은 한 칸이 하루이고, 인디고 칸이 한 날이에요.','위쪽 카드의 증감은 지난달 같은 기간과 비교한 값이에요.']},
   {t:'주간 스케줄러',s:['주간 일정을 추가하고 관리해요.','저장한 일정은 그날 할 일에도 함께 나타나요.']},
+  {t:'데일리노트',s:['대시보드 데일리노트 카드의 + 추가로 문장, 출처, 태그(책·성경·기타)를 남겨요.','사이드바 “데일리노트”에서 날짜별 기록을 모아 보고, 태그로 거르거나 검색해요.','항목에 마우스를 올리면 나오는 ✎ 로 수정하고 × 로 삭제해요.','대시보드의 일기는 내용이 보이지 않고 작성 여부만 표시돼요.']},
   {t:'동기화',s:['처음에는 LOGIN 버튼으로 Google 계정을 연결해요.','상단 동기화 버튼을 누르면 Google Drive와 바로 동기화해요.']},
   {t:'설정',s:['위젯 표시, 날씨 지역, 트래커 이름, 습관을 관리해요.','데이터는 JSON으로 내보내거나 가져와요. 가져오면 현재 기록이 파일 내용으로 바뀌어요.','새로운 기능은 5개만 보이고, 전체보기를 누르면 모두 펼쳐져요.']}
 ];
@@ -9974,14 +10242,21 @@ function refreshBadges(){
   ['nfm-set-chip','nfp-chip'].forEach(function(id){var c=document.getElementById(id);if(c){c.textContent='새 소식 '+n;setVis(c,u);}});
 }
 function markSeen(){lset(NF_KEY,latestId());refreshBadges();}
-function popItems(){var e=NF_NEWS[0];return e?e.items.map(function(it){return itemHtml(it,true);}).join(''):'';}
+var NF_POP_MAX=5; // 팝업에 보여 줄 최대 항목 수
+function popItems(pc){
+  var e=NF_NEWS[0];if(!e)return '';
+  var h=e.items.slice(0,NF_POP_MAX).map(function(it){return itemHtml(it,true);}).join('');
+  var rest=e.items.length-NF_POP_MAX;
+  if(rest>0)h+='<button type="button" class="nf-morebtn" onclick="'+(pc?'nfPcPopAll()':'nfMobPopAll()')+'">전체보기 ('+rest+'개 더)</button>';
+  return h;
+}
 function popChip(){var e=NF_NEWS[0];return e?esc(e.date)+' 업데이트':'';}
 
 /* ── 모바일 ── */
 var mobOpener=null;
 window.nfMobPopOpen=function(){
   document.getElementById('nfm-pop-chip').textContent=NF_NEWS[0]?NF_NEWS[0].date+' 업데이트':'';
-  document.getElementById('nfm-pop-items').innerHTML=popItems();
+  document.getElementById('nfm-pop-items').innerHTML=popItems(false);
   var nv=document.getElementById('nfm-pop-never');if(nv)nv.checked=false;
   var d=document.getElementById('nfm-dim'),p=document.getElementById('nfm-pop');
   d.classList.add('open');p.classList.add('open');p.setAttribute('aria-hidden','false');
@@ -9992,6 +10267,7 @@ window.nfMobPopClose=function(){
   var p=document.getElementById('nfm-pop');p.classList.remove('open');p.setAttribute('aria-hidden','true');
   var nv=document.getElementById('nfm-pop-never');if(nv&&nv.checked)markSeen(); // '다시 보지 않기'를 체크했을 때만 이번 소식을 숨김
 };
+window.nfMobPopAll=function(){window.nfMobPopClose();window.nfMobOpen('news');};
 window.nfMobPopGuide=function(){window.nfMobPopClose();window.nfMobOpen('guide');};
 window.nfMobTab=function(t){
   var isNews=(t!=='guide');
@@ -10016,12 +10292,22 @@ window.nfMobClose=function(){
 /* ── PC ── */
 window.nfPcPopOpen=function(){
   document.getElementById('nfp-pop-chip').textContent=NF_NEWS[0]?NF_NEWS[0].date+' 업데이트':'';
-  document.getElementById('nfp-pop-items').innerHTML=popItems();
+  document.getElementById('nfp-pop-items').innerHTML=popItems(true);
   var nv=document.getElementById('nfp-pop-never');if(nv)nv.checked=false;
   document.getElementById('nfp-dim').classList.add('open');
   setTimeout(function(){var b=document.getElementById('nfp-pop-ok');if(b)b.focus();},50);
 };
 window.nfPcPopClose=function(){document.getElementById('nfp-dim').classList.remove('open');var nv=document.getElementById('nfp-pop-never');if(nv&&nv.checked)markSeen();};
+window.nfPcPopAll=function(){
+  window.nfPcPopClose();
+  if(typeof goPage==='function')goPage('settings');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  setTimeout(function(){
+    var b=document.querySelector('#nfp-news .nf-morebtn');
+    if(b&&b.getAttribute('aria-expanded')!=='true')window.nfToggleMore(b);
+    var el=document.getElementById('nfp-news-sec');if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  },60);
+};
 window.nfPcPopGuide=function(){
   window.nfPcPopClose();
   if(typeof goPage==='function')goPage('settings');
