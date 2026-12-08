@@ -840,14 +840,15 @@ body.dark .monthly-badge.dn{background:#3a1a1a;color:#e05a4e;}
 .ob-body{padding:20px 20px 100px;flex:1;}
 .ob-features{display:flex;flex-direction:column;gap:10px;margin-bottom:4px;}
 .ob-feature{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:0 1px 4px rgba(0,0,0,0.05);}
-.ob-feature-icon{width:40px;height:40px;border-radius:12px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.ob-feature-icon{width:40px;height:40px;border-radius:12px;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
 .ob-feature-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px;}
 .ob-feature-sub{font-size:12px;color:var(--text3);}
 
 /* record grid */
 .ob-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
 .ob-card{background:var(--card);border-radius:16px;padding:16px 12px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,0.05);}
-.ob-card-em{font-size:28px;margin-bottom:6px;}
+.ob-card-em{font-size:28px;margin-bottom:6px;color:var(--accent);}
+.ob-card-em svg{width:28px;height:28px;display:block;}
 .ob-card-lbl{font-size:13px;font-weight:600;color:var(--text);}
 .ob-card-sub{font-size:11px;color:var(--text3);margin-top:2px;}
 
@@ -861,7 +862,7 @@ body.dark .monthly-badge.dn{background:#3a1a1a;color:#e05a4e;}
 
 /* sync */
 .ob-sync{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,0.05);display:flex;align-items:center;gap:14px;margin-bottom:16px;}
-.ob-sync-icon{width:44px;height:44px;border-radius:13px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.ob-sync-icon{width:44px;height:44px;border-radius:13px;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
 .ob-sync-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px;}
 .ob-sync-sub{font-size:12px;color:var(--text3);line-height:1.5;}
 
@@ -3039,22 +3040,22 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
         <div class="ob-hero-icon">
           <img src="https://land1st.github.io/dayone/2_mark.png" alt="Day One" onerror="this.parentElement.innerHTML='✅'">
         </div>
-        <div class="ob-hero-title">오늘의 작은 흔적이<br>내일의 나를 만듭니다</div>
-        <div class="ob-hero-sub">하루를 기록하고, 습관을 쌓고,<br>나를 더 잘 알아가세요.</div>
+        <div class="ob-hero-title">습관, 노트, 일기를<br>하루 한 곳에</div>
+        <div class="ob-hero-sub">체크하고, 한 줄 남기고,<br>필요하면 길게 쓰세요.</div>
       </div>
       <div class="ob-body">
         <div class="ob-features">
           <div class="ob-feature">
-            <div class="ob-feature-icon">✅</div>
-            <div><div class="ob-feature-title">습관 트래커</div><div class="ob-feature-sub">매일 체크하고 연속 기록을 이어가세요</div></div>
+            <div class="ob-feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg></div>
+            <div><div class="ob-feature-title">습관 체크</div><div class="ob-feature-sub">탭 한 번으로 오늘 습관을 체크해요</div></div>
           </div>
           <div class="ob-feature">
-            <div class="ob-feature-icon">📊</div>
-            <div><div class="ob-feature-title">통계 & 인사이트</div><div class="ob-feature-sub">나의 패턴을 한눈에 확인하세요</div></div>
+            <div class="ob-feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></div>
+            <div><div class="ob-feature-title">데일리노트</div><div class="ob-feature-sub">마음에 남은 문장을 출처와 함께 모아요</div></div>
           </div>
           <div class="ob-feature">
-            <div class="ob-feature-icon">☁️</div>
-            <div><div class="ob-feature-title">Google Drive 동기화</div><div class="ob-feature-sub">어떤 기기에서도 데이터를 이어가세요</div></div>
+            <div class="ob-feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></div>
+            <div><div class="ob-feature-title">통계</div><div class="ob-feature-sub">습관 달성과 체중 변화를 그래프로 봐요</div></div>
           </div>
         </div>
       </div>
@@ -3064,15 +3065,15 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
     <div class="ob-slide" id="ob-slide-1">
       <div class="ob-hero">
         <div class="ob-hero-tag">RECORD</div>
-        <div class="ob-hero-title">무엇이든 기록하세요</div>
-        <div class="ob-hero-sub">일기, 운동, 식사, 공부, 체중까지<br>하루의 모든 것을 한 곳에</div>
+        <div class="ob-hero-title">필요한 것만 적어요</div>
+        <div class="ob-hero-sub">일기, 운동, 식사, 공부, 체중.<br>하루에 하나만 써도 괜찮아요.</div>
       </div>
       <div class="ob-body">
         <div class="ob-grid">
-          <div class="ob-card"><div class="ob-card-em">📓</div><div class="ob-card-lbl">일기</div><div class="ob-card-sub">기분 & 하루 기록</div></div>
-          <div class="ob-card"><div class="ob-card-em">💪</div><div class="ob-card-lbl">운동</div><div class="ob-card-sub">세션 & 시간</div></div>
-          <div class="ob-card"><div class="ob-card-em">🍽️</div><div class="ob-card-lbl">식사</div><div class="ob-card-sub">아침 점심 저녁</div></div>
-          <div class="ob-card"><div class="ob-card-em">📚</div><div class="ob-card-lbl">공부</div><div class="ob-card-sub">과목 & 집중 시간</div></div>
+          <div class="ob-card"><div class="ob-card-em"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8 4.5 4 4.5v14c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-14c-4 0-6.5.5-8 2z"/><path d="M12 6.5v14"/></svg></div><div class="ob-card-lbl">일기</div><div class="ob-card-sub">기분 & 하루 기록</div></div>
+          <div class="ob-card"><div class="ob-card-em"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></div><div class="ob-card-lbl">운동</div><div class="ob-card-sub">세션 & 시간</div></div>
+          <div class="ob-card"><div class="ob-card-em"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 005 0V3M7 11v10M17 21V3c-2.2 1.2-3 3.6-3 6.5V14h3"/></svg></div><div class="ob-card-lbl">식사</div><div class="ob-card-sub">아침 점심 저녁</div></div>
+          <div class="ob-card"><div class="ob-card-em"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9.5 2.5h5"/></svg></div><div class="ob-card-lbl">공부</div><div class="ob-card-sub">과목 & 집중 시간</div></div>
         </div>
         <div class="ob-diary">
           <div class="ob-diary-head">
@@ -3091,15 +3092,15 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
     <div class="ob-slide" id="ob-slide-2">
       <div class="ob-hero">
         <div class="ob-hero-tag">SYNC</div>
-        <div class="ob-hero-title">어디서든 이어가세요</div>
-        <div class="ob-hero-sub">Google Drive로 PC와 모바일의<br>데이터를 자동으로 동기화합니다</div>
+        <div class="ob-hero-title">PC와 모바일에서 같이</div>
+        <div class="ob-hero-sub">Google Drive에 저장해서<br>두 기기에서 같은 기록을 봐요</div>
       </div>
       <div class="ob-body">
         <div class="ob-sync">
-          <div class="ob-sync-icon">☁️</div>
+          <div class="ob-sync-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 010-8 5.5 5.5 0 0110.7 1.2A3.4 3.4 0 0117 18z"/></svg></div>
           <div>
             <div class="ob-sync-title">Google Drive 연동</div>
-            <div class="ob-sync-sub">로그인 한 번으로 모든 기기에서<br>동일한 데이터를 사용하세요</div>
+            <div class="ob-sync-sub">로그인 한 번이면 다른 기기에서도<br>이어서 쓸 수 있어요</div>
           </div>
         </div>
         <div class="ob-mood-label">오늘의 기분은?</div>
@@ -3111,7 +3112,7 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
           <div class="ob-mood-item" onclick="obSelectMood(this,5)"><div class="ob-mood-em">😄</div><div class="ob-mood-lbl">활기참</div></div>
         </div>
         <div class="ob-feature" style="margin-bottom:4px;">
-          <div class="ob-feature-icon">👤</div>
+          <div class="ob-feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg></div>
           <div style="flex:1;">
             <div class="ob-feature-title">이름을 알려주세요</div>
             <input id="ob-name-inp" type="text" placeholder="이름 입력..." style="width:100%;border:none;background:none;font-family:inherit;font-size:14px;color:var(--text);outline:none;margin-top:4px;" maxlength="20">
@@ -3172,7 +3173,6 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
     <div class="nav-item" id="nav-stats" onclick="goPage('stats')"><div class="nav-dot"></div>통계</div>
     <div class="nav-item" id="nav-monthly" onclick="goPage('monthly')"><div class="nav-dot"></div>월간 리포트</div>
     <div class="nav-item" id="nav-schedule" onclick="goPage('schedule')"><div class="nav-dot"></div>주간 스케줄러</div>
-    <div class="nav-item" id="nav-notes" onclick="goPage('notes')"><div class="nav-dot"></div>데일리노트<span class="dn-new">NEW</span></div>
     <div class="nav-item" id="nav-settings" onclick="goPage('settings')"><div class="nav-dot"></div>설정</div>
   </div>
 
@@ -3232,15 +3232,15 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
     <div class="quote-widget" id="widget-quote">
       <div class="dday-widget-head">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
-        <span>오늘의 명언</span>
+        <span>오늘의 한 줄</span>
       </div>
       <div class="quote-body">
-        <div class="quote-text" id="quote-text">...</div>
+        <div class="quote-text" id="quote-text"></div>
         <div class="quote-author" id="quote-author"></div>
       </div>
-      <button class="quote-refresh-btn" onclick="loadQuote(true)">
+      <button class="quote-refresh-btn" id="quote-btn" onclick="quoteBtn()">
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
-        새로고침
+        다른 문장
       </button>
     </div>
 
@@ -3289,7 +3289,6 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
       <div class="nav-item" id="dnav-calendar" onclick="goPage('calendar');closeDrawer();"><div class="nav-dot"></div>캘린더</div>
       <div class="nav-item" id="dnav-stats" onclick="goPage('stats');closeDrawer();"><div class="nav-dot"></div>통계</div>
       <div class="nav-item" id="dnav-monthly" onclick="goPage('monthly');closeDrawer();"><div class="nav-dot"></div>월간 리포트</div>
-      <div class="nav-item" id="dnav-notes" onclick="goPage('notes');closeDrawer();"><div class="nav-dot"></div>데일리노트<span class="dn-new">NEW</span></div>
       <div class="nav-item" id="dnav-settings" onclick="goPage('settings');closeDrawer();"><div class="nav-dot"></div>설정</div>
     </div>
     <div class="sidebar-widgets" style="margin-top:8px;">
@@ -3753,8 +3752,8 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
               </div>
               <div>
-                <div style="font-size:14px;font-weight:500;color:var(--text);">오늘의 명언</div>
-                <div style="font-size:12px;color:var(--text3);">매일 자동 변경</div>
+                <div style="font-size:14px;font-weight:500;color:var(--text);">오늘의 한 줄</div>
+                <div style="font-size:12px;color:var(--text3);">데일리노트에서 하루 한 줄</div>
               </div>
             </div>
             <label class="widget-toggle-wrap">
@@ -6345,6 +6344,7 @@ function openNoteEditor(ds,id){
 }
 function dnAfterChange(){
   try{renderDailyNote();}catch(e){}
+  try{loadQuote(false);}catch(e){}
   try{renderMobNote();}catch(e){}
   try{if(typeof mobCurTab!=='undefined'&&mobCurTab==='notes')mobRenderNotesPage();}catch(e){}
   try{if(curPage==='notes')renderNotesPage();}catch(e){}
@@ -9425,41 +9425,43 @@ function removeScheduleTodo(ev){
 }
 
 // ── 오늘의 명언 ──
-const QUOTES=[
-  {text:'시작이 반이다.',author:'아리스토텔레스'},
-  {text:'천 리 길도 한 걸음부터.',author:'노자'},
-  {text:'오늘 할 수 있는 일을 내일로 미루지 마라.',author:'벤자민 프랭클린'},
-  {text:'성공은 매일 반복되는 작은 노력들의 합이다.',author:'로버트 콜리어'},
-  {text:'할 수 있다고 믿는 사람이 결국 해낸다.',author:'나폴레옹 힐'},
-  {text:'포기하지 않는 한 실패란 없다.',author:'공자'},
-  {text:'지금 이 순간이 가장 중요하다.',author:'레프 톨스토이'},
-  {text:'자신을 이기는 것이 가장 큰 승리다.',author:'플라톤'},
-  {text:'행동 없는 꿈은 그저 꿈일 뿐이다.',author:'조엘 아서 바커'},
-  {text:'작은 일에도 최선을 다하면 큰 기회가 왔을 때 준비되어 있다.',author:'마크 트웨인'},
-  {text:'고난이 없으면 성장도 없다.',author:'프레더릭 더글러스'},
-  {text:'변화를 두려워하지 않는 자가 앞으로 나아간다.',author:'헤라클레이토스'},
-  {text:'자신을 믿어라. 그것이 모든 것의 시작이다.',author:'괴테'},
-  {text:'오늘의 나는 어제의 내가 만든 것이다.',author:'마하트마 간디'},
-  {text:'노력하는 사람은 즐기는 사람을 이길 수 없다.',author:'공자'},
-];
-
-function loadQuote(force){
+function quotePick(force){
+  const list=(typeof dnAll==='function')?dnAll().filter(function(x){return x.n&&x.n.text;}):[];
+  if(!list.length)return null;
   const todayKey=localDateStr(new Date());
-  const saved=localStorage.getItem('quote_date');
-  const savedIdx=parseInt(localStorage.getItem('quote_idx')||'0');
-  let idx;
-  if(!force && saved===todayKey){
-    idx=savedIdx;
-  } else {
-    do{ idx=Math.floor(Math.random()*QUOTES.length); }while(idx===savedIdx && QUOTES.length>1);
-    localStorage.setItem('quote_date',todayKey);
-    localStorage.setItem('quote_idx',String(idx));
+  const savedId=localStorage.getItem('quote_id');
+  let pick=null;
+  if(!force&&localStorage.getItem('quote_date')===todayKey&&savedId){
+    pick=list.find(function(x){return x.n.id===savedId;})||null;
   }
-  const q=QUOTES[idx];
+  if(!pick){
+    let pool=list.length>1?list.filter(function(x){return x.n.id!==savedId;}):list;
+    pick=pool[Math.floor(Math.random()*pool.length)];
+    localStorage.setItem('quote_date',todayKey);
+    localStorage.setItem('quote_id',pick.n.id);
+  }
+  return pick;
+}
+function loadQuote(force){
   const textEl=document.getElementById('quote-text');
   const authorEl=document.getElementById('quote-author');
-  if(textEl)  textEl.textContent='\u201c'+q.text+'\u201d';
-  if(authorEl)authorEl.textContent='— '+q.author;
+  const btn=document.getElementById('quote-btn');
+  if(!textEl)return;
+  const pick=quotePick(force);
+  if(!pick){
+    textEl.textContent='데일리노트에 문장을 남기면 하루 한 줄로 보여 드려요.';
+    if(authorEl)authorEl.textContent='';
+    if(btn){btn.dataset.mode='add';btn.lastChild.textContent='노트 쓰기';}
+    return;
+  }
+  textEl.textContent=pick.n.text;
+  if(authorEl)authorEl.textContent=pick.n.src?pick.n.src:'';
+  if(btn){btn.dataset.mode='next';btn.lastChild.textContent='다른 문장';}
+}
+function quoteBtn(){
+  const btn=document.getElementById('quote-btn');
+  if(btn&&btn.dataset.mode==='add'){goPage('notes');return;}
+  loadQuote(true);
 }
 
 // ── 트래커 이름 관리 ──
