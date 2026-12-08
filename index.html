@@ -2898,7 +2898,7 @@ body.dark .dn-add{background:#F2F2F7;color:#141416;}
 #card-diary .dd-btn{height:34px;padding:0 14px;font-size:13px;}
 #page-notes{--dn-line:#ECECF0;padding:12px 16px 28px;}
 body.dark #page-notes{--dn-line:#26272A;}
-#page-notes .dn-pg{max-width:880px;}
+#page-notes .dn-pg{max-width:880px;margin:0 auto;}
 #page-notes .dn-pg-head{display:flex;align-items:baseline;gap:12px;margin-top:6px;}
 #page-notes .dn-pg-head h2{margin:0;font-size:30px;font-weight:800;letter-spacing:-.045em;color:var(--text);}
 #page-notes #dn-total{font-size:14px;font-weight:600;color:var(--text2);}
@@ -10203,6 +10203,8 @@ window.addEventListener('focus',()=>{mobAutoPullIfDue();});
 'use strict';
 var NF_KEY='do_news_seen'; // 이 기기에서 마지막으로 본 안내 id (Drive 동기화 대상 아님)
 var NF_NEWS=[
+  {id:'2026-12-08a',date:'12월 8일',items:[
+    {ic:'spark',t:'데일리노트 가운데 정렬',d:'PC 브라우저가 넓을 때 데일리노트 화면이 가운데에 모여 보여요.'}]},
   {id:'2026-12-07c',date:'12월 7일',items:[
     {ic:'book',t:'데일리노트',d:'책에서 읽은 문장이나 오늘의 말씀을 문장·출처·태그(책·성경·기타)로 남겨요. PC는 사이드바 “데일리노트”, 모바일은 오늘 화면의 데일리노트 카드에서 모아 봐요.'},
     {ic:'spark',t:'PC 일기 카드 정리',d:'대시보드의 일기는 내용을 숨기고 작성 여부만 보여줘요. “일기 쓰기” 버튼으로 바로 쓸 수 있어요.'},
