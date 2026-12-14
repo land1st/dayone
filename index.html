@@ -2764,6 +2764,14 @@ body.dark #page-stats{--st-line:#2C2C2E;--st-off:#2C2C2E;--st-on:#F2F2F7;--st-ch
 #page-stats .st-svg .ring{fill:none;stroke:var(--accent);stroke-opacity:.22;}
 #page-stats .st-svg .s0{stop-color:var(--accent);stop-opacity:.12;}
 #page-stats .st-svg .s1{stop-color:var(--accent);stop-opacity:0;}
+#page-stats .st-svg .br{fill:var(--accent);}
+#page-stats .st-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;}
+#page-stats .st-pair .st-card{margin-top:0;min-width:0;}
+#page-stats .st-pair .st-head-top{flex-wrap:wrap;gap:8px 16px;}
+#page-stats .st-pair .st-wsum{gap:18px;}
+@media(max-width:1200px){
+#page-stats .st-pair{grid-template-columns:1fr;}
+}
 @media(max-width:1100px){
 #page-stats .st-hrow{grid-template-columns:140px 1fr 48px 84px;gap:12px;}
 #page-stats .st-kval{font-size:36px;}
@@ -3585,9 +3593,15 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
         <div class="st-head"><span class="st-title">습관 달성률</span><span class="st-note">최근 30일 · 한 칸이 하루예요</span></div>
         <div id="habit-rate-bars"></div>
       </div>
-      <div class="st-card">
-        <div class="st-head st-head-top"><div><div class="st-title">체중 추이</div><div class="st-note" style="margin-top:2px">최근 30일</div></div><div class="st-wsum" id="wt-sum"></div></div>
-        <div id="weight-chart-wrap"></div>
+      <div class="st-pair">
+        <div class="st-card">
+          <div class="st-head st-head-top"><div><div class="st-title">체중 추이</div><div class="st-note" style="margin-top:2px">최근 30일</div></div><div class="st-wsum" id="wt-sum"></div></div>
+          <div id="weight-chart-wrap"></div>
+        </div>
+        <div class="st-card" id="st-ex-card">
+          <div class="st-head st-head-top"><div><div class="st-title" id="ex-title">운동 추이</div><div class="st-note" style="margin-top:2px">최근 30일 · 하루 운동시간</div></div><div class="st-wsum" id="ex-sum"></div></div>
+          <div id="exercise-chart-wrap"></div>
+        </div>
       </div>
     </div>
 
@@ -7010,6 +7024,7 @@ function renderStats(){
     }
   }
   stRenderWeight(cur);
+  stRenderExercise(cur);
 }
 function stRenderWeight(cur){
   const wrap=document.getElementById('weight-chart-wrap'),sum=document.getElementById('wt-sum');
@@ -7034,6 +7049,36 @@ function stRenderWeight(cur){
   wrap.innerHTML='<svg class="st-svg" viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="최근 30일 체중 추이"><defs><linearGradient id="stg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s0"/><stop offset="1" class="s1"/></linearGradient></defs>'
     +g+(area?'<path d="'+area+'" fill="url(#stg)"/>':'')+(pts.length>1?'<path class="ln" d="'+dpath+'"/>':'')+small
     +'<circle class="dt" cx="'+X(lp.i).toFixed(1)+'" cy="'+Y(lp.v).toFixed(1)+'" r="5.5"/><circle class="ring" cx="'+X(lp.i).toFixed(1)+'" cy="'+Y(lp.v).toFixed(1)+'" r="9.5"/>'+l+'</svg>';
+}
+function stFmtMin(m){
+  m=Math.round(m);
+  if(m>=60){const h=Math.floor(m/60),r=m%60;return h+'시간'+(r?' '+r+'분':'');}
+  return m+'분';
+}
+function stRenderExercise(cur){
+  const wrap=document.getElementById('exercise-chart-wrap'),sum=document.getElementById('ex-sum'),ttl=document.getElementById('ex-title');
+  if(!wrap)return;
+  const nm=(typeof getTrackerNames==='function'?getTrackerNames().exercise:'운동')||'운동';
+  if(ttl)ttl.textContent=nm+' 추이';
+  const mins=cur.map(x=>{const d=x.dd||{};const ex=d.exercises||(d.exercise?[d.exercise]:[]);return ex.reduce((t,e)=>t+(+(e&&e.dur)||0),0);});
+  const total=mins.reduce((a,b)=>a+b,0),days=mins.filter(v=>v>0).length,mx=Math.max(...mins);
+  if(!total){wrap.innerHTML='<div class="empty" style="padding:28px 0">최근 30일에 '+stEsc(nm)+' 시간 기록이 없어요</div>';if(sum)sum.innerHTML='';return;}
+  if(sum)sum.innerHTML=[['30일 합계',stFmtMin(total)],['기록한 날',days+'일'],['하루 평균',stFmtMin(total/days)],['최장',stFmtMin(mx)]]
+    .map(a=>'<div><div class="l">'+a[0]+'</div><div class="v">'+a[1]+'</div></div>').join('');
+  const W=Math.max(480,wrap.clientWidth||560),H=190,pl=44,pr=16,pt=12,pb=26;
+  const hi=Math.max(30,Math.ceil(mx/30)*30),mid=hi/2;
+  const step=(W-pl-pr)/30,bw=Math.max(4,Math.min(14,step*0.62));
+  const X=i=>pl+step*i+step/2,Y=v=>pt+(H-pt-pb)*(1-v/hi);
+  let g='';[0,mid,hi].forEach(v=>{const y=Y(v);g+='<line class="gl" x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'"/><text class="tx" x="'+(pl-10)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end">'+Math.round(v)+'분</text>';});
+  let l='';[0,7,14,21,29].forEach(i=>{const d=cur[i].d;l+='<text class="tx" x="'+X(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle">'+(d.getMonth()+1)+'/'+d.getDate()+'</text>';});
+  let b='';
+  mins.forEach((v,i)=>{
+    if(!v)return;
+    const y=Y(v),h=Math.max(2,Y(0)-y),r=Math.min(3,bw/2,h);
+    const x=X(i)-bw/2,d=cur[i].d;
+    b+='<path class="br" d="M'+x.toFixed(1)+' '+(y+h).toFixed(1)+'V'+(y+r).toFixed(1)+'Q'+x.toFixed(1)+' '+y.toFixed(1)+' '+(x+r).toFixed(1)+' '+y.toFixed(1)+'H'+(x+bw-r).toFixed(1)+'Q'+(x+bw).toFixed(1)+' '+y.toFixed(1)+' '+(x+bw).toFixed(1)+' '+(y+r).toFixed(1)+'V'+(y+h).toFixed(1)+'Z"><title>'+(d.getMonth()+1)+'/'+d.getDate()+' '+stFmtMin(v)+'</title></path>';
+  });
+  wrap.innerHTML='<svg class="st-svg" viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="최근 30일 '+stEsc(nm)+' 시간 추이">'+g+b+l+'</svg>';
 }
 (function(){let t=null;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){const pg=document.getElementById('page-stats');if(pg&&pg.classList.contains('active')){try{renderStats();}catch(e){}}},180);});})();
 
@@ -10205,6 +10250,8 @@ window.addEventListener('focus',()=>{mobAutoPullIfDue();});
 'use strict';
 var NF_KEY='do_news_seen'; // 이 기기에서 마지막으로 본 안내 id (Drive 동기화 대상 아님)
 var NF_NEWS=[
+  {id:'2026-12-14a',date:'12월 14일',items:[
+    {ic:'cal',t:'통계에 운동 추이',d:'체중 추이 옆에 최근 30일 하루 운동시간이 막대 그래프로 나와요. 합계, 운동한 날, 하루 평균, 최장 시간도 함께 봐요.'}]},
   {id:'2026-12-08a',date:'12월 8일',items:[
     {ic:'spark',t:'데일리노트 가운데 정렬',d:'PC 브라우저가 넓을 때 데일리노트 화면이 가운데에 모여 보여요.'}]},
   {id:'2026-12-07c',date:'12월 7일',items:[
@@ -10244,7 +10291,7 @@ var NF_GUIDE_M=[
 var NF_GUIDE_PC=[
   {t:'대시보드',s:['오늘 완료, 체중, 운동, 공부를 한눈에 봐요.','습관은 체크해서 완료로 표시해요.','지난 일주일 습관 완료율은 가운데 주간 카드에서 보고, 화살표로 지난 주를 넘겨봐요.','할 일은 오늘·내일 탭으로 나눠 추가해요.','메모는 입력창에 적고 Enter로 저장해요.']},
   {t:'캘린더',s:['날짜를 누르면 그날의 기록이 오른쪽에 나와요.','“이날 기록 열기”로 그날의 대시보드로 이동해요.','날짜 아래 점은 습관(파랑)·운동(검정)·일기(회색) 기록이 있다는 뜻이에요.']},
-  {t:'통계',s:['지난 30일의 습관 달성률과 체중 추이를 한눈에 봐요.','습관 한 칸이 하루이고, 검정 칸은 한 날이에요. 오른쪽에 달성률과 연속일이 나와요.','위쪽 카드의 증감은 그 전 30일과 비교한 값이에요.']},
+  {t:'통계',s:['지난 30일의 습관 달성률, 체중 추이, 운동 추이를 한눈에 봐요.','습관 한 칸이 하루이고, 검정 칸은 한 날이에요. 오른쪽에 달성률과 연속일이 나와요.','위쪽 카드의 증감은 그 전 30일과 비교한 값이에요.']},
   {t:'월간 리포트',s:['위쪽 화살표로 달을 옮기고, “이번 달”로 돌아와요.','습관은 한 칸이 하루이고, 인디고 칸이 한 날이에요.','위쪽 카드의 증감은 지난달 같은 기간과 비교한 값이에요.']},
   {t:'주간 스케줄러',s:['주간 일정을 추가하고 관리해요.','저장한 일정은 그날 할 일에도 함께 나타나요.']},
   {t:'데일리노트',s:['대시보드 데일리노트 카드의 + 추가로 문장, 출처, 태그(책·성경·기타)를 남겨요.','사이드바 “데일리노트”에서 날짜별 기록을 모아 보고, 태그로 거르거나 검색해요.','항목에 마우스를 올리면 나오는 ✎ 로 수정하고 × 로 삭제해요.','대시보드의 일기는 내용이 보이지 않고 작성 여부만 표시돼요.']},
