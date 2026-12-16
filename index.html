@@ -1432,6 +1432,20 @@ body.dark .monthly-badge.dn{background:#3a1a1a;color:#e05a4e;}
   .mob-stat-wt-labels{display:flex;justify-content:space-between;padding:0 2px;margin-top:2px;}
   .mob-stat-wt-lbl{font-size:10.5px;font-weight:500;color:rgba(255,255,255,0.45);}
 
+  /* 운동 추이 */
+  .m2-stat-ex-card{margin:0 20px 20px;border-radius:20px;background:var(--m2-sub);padding:14px 14px 12px;}
+  .m2-stat-ex-sum{display:flex;gap:6px;margin-bottom:10px;}
+  .m2-stat-ex-sum>div{flex:1;min-width:0;}
+  .m2-stat-ex-sum .l{font-size:11px;font-weight:500;color:var(--m2-text2);white-space:nowrap;}
+  .m2-stat-ex-sum .v{font-size:15px;font-weight:700;color:var(--m2-text);letter-spacing:-0.02em;margin-top:2px;white-space:nowrap;}
+  .m2-stat-ex-svg{display:block;width:100%;}
+  .m2-stat-ex-bar{fill:var(--m2-indigo);}
+  body.dark .m2-stat-ex-bar{fill:var(--m2-lime);}
+  .m2-stat-ex-grid{stroke:var(--m2-div);stroke-width:1;}
+  .mob-stat-ex-labels{display:flex;justify-content:space-between;padding:0 2px;margin-top:4px;}
+  .mob-stat-ex-lbl{font-size:10.5px;font-weight:500;color:var(--m2-text3);}
+  .m2-stat-ex-empty{padding:18px 0;text-align:center;font-size:13.5px;color:var(--m2-text2);}
+
   /* How are you feeling? */
   .m2-mood-header{display:flex;align-items:baseline;justify-content:space-between;padding:0 20px 8px;}
   .m2-mood-title{font-size:13px;font-weight:700;color:var(--m2-text);}
@@ -3181,6 +3195,7 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
     <div class="nav-item" id="nav-stats" onclick="goPage('stats')"><div class="nav-dot"></div>통계</div>
     <div class="nav-item" id="nav-monthly" onclick="goPage('monthly')"><div class="nav-dot"></div>월간 리포트</div>
     <div class="nav-item" id="nav-schedule" onclick="goPage('schedule')"><div class="nav-dot"></div>주간 스케줄러</div>
+    <div class="nav-item" id="nav-notes" onclick="goPage('notes')"><div class="nav-dot"></div>데일리노트</div>
     <div class="nav-item" id="nav-settings" onclick="goPage('settings')"><div class="nav-dot"></div>설정</div>
   </div>
 
@@ -4083,6 +4098,13 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
       <svg id="mob-stat-wt-svg" width="100%" viewBox="0 0 318 64" style="display:block;margin:10px 0 4px;"></svg>
       <div class="mob-stat-wt-labels" id="mob-stat-wt-labels"></div>
     </div>
+
+    <!-- 운동 추이 -->
+    <div class="m2-section-title-row">
+      <span class="m2-section-title" style="padding:0;" id="mob-stat-ex-title">운동 추이</span>
+      <span class="m2-section-count" id="mob-stat-ex-sub"></span>
+    </div>
+    <div class="m2-stat-ex-card" id="mob-stat-ex-card"></div>
 
     <!-- How are you feeling? -->
     <div class="m2-mood-header">
@@ -8506,7 +8528,53 @@ function mobRenderStats(){
     if(wtLabelsEl)wtLabelsEl.innerHTML='';
   }
 
+  mobRenderExerciseTrend(all,today,N);
   mobRenderMoodTiles();
+}
+
+// ── 운동 추이 (선택한 기간의 하루 운동시간 막대 그래프) ──
+function mobRenderExerciseTrend(all,today,N){
+  const card=document.getElementById('mob-stat-ex-card');
+  if(!card)return;
+  const nm=(typeof getTrackerNames==='function'?getTrackerNames().exercise:'운동')||'운동';
+  const ttl=document.getElementById('mob-stat-ex-title'),sub=document.getElementById('mob-stat-ex-sub');
+  if(ttl)ttl.textContent=nm+' 추이';
+  const fmt=m=>{m=Math.round(m);if(m>=60){const h=Math.floor(m/60),r=m%60;return h+'시간'+(r?' '+r+'분':'');}return m+'분';};
+  const mins=[],dates=[];
+  for(let i=N-1;i>=0;i--){
+    const d=new Date(today);d.setDate(d.getDate()-i);
+    const dd=all[localDateStr(d)]||{};
+    const ex=dd.exercises||(dd.exercise?[dd.exercise]:[]);
+    mins.push(ex.reduce((t,e)=>t+(+(e&&e.dur)||0),0));
+    dates.push(d);
+  }
+  const total=mins.reduce((a,b)=>a+b,0),days=mins.filter(v=>v>0).length,mx=Math.max(0,...mins);
+  if(!total){
+    if(sub)sub.textContent='';
+    card.innerHTML='<div class="m2-stat-ex-empty">이 기간에 '+nm+' 시간 기록이 없습니다</div>';
+    return;
+  }
+  if(sub)sub.textContent='합계 '+fmt(total);
+  // 막대는 최대 30개: 기간이 길면 며칠씩 묶어 합산
+  const size=Math.max(1,Math.ceil(N/30));
+  const bars=[];
+  for(let i=0;i<N;i+=size){bars.push(mins.slice(i,i+size).reduce((a,b)=>a+b,0));}
+  const bmax=Math.max(...bars),hi=size===1?Math.max(30,Math.ceil(bmax/30)*30):bmax;
+  const PW=318,PH=72,PT=4,PB=2,n=bars.length;
+  const step=PW/n,bw=Math.max(3,Math.min(12,step*0.62));
+  const Y=v=>PT+(PH-PT-PB)*(1-v/hi);
+  let b='';
+  bars.forEach((v,i)=>{
+    if(!v)return;
+    const h=Math.max(2,Y(0)-Y(v)),x=step*i+(step-bw)/2,r=Math.min(3,bw/2);
+    b+='<rect class="m2-stat-ex-bar" x="'+x.toFixed(1)+'" y="'+(PH-PB-h).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="'+r+'"/>';
+  });
+  const lbl=d=>(d.getMonth()+1)+'/'+d.getDate();
+  const mid=Math.floor((N-1)/2);
+  card.innerHTML='<div class="m2-stat-ex-sum">'
+    +[['기록한 날',days+'일'],['하루 평균',fmt(total/days)],['최장',fmt(mx)]].map(a=>'<div><div class="l">'+a[0]+'</div><div class="v">'+a[1]+'</div></div>').join('')
+    +'</div><svg class="m2-stat-ex-svg" viewBox="0 0 '+PW+' '+PH+'" role="img" aria-label="'+nm+' 시간 추이"><line class="m2-stat-ex-grid" x1="0" x2="'+PW+'" y1="'+(PH-PB)+'" y2="'+(PH-PB)+'"/>'+b+'</svg>'
+    +'<div class="mob-stat-ex-labels"><span class="mob-stat-ex-lbl">'+lbl(dates[0])+'</span><span class="mob-stat-ex-lbl">'+lbl(dates[mid])+'</span><span class="mob-stat-ex-lbl">'+lbl(dates[N-1])+'</span></div>';
 }
 
 // ── How are you feeling? (최근 5일 집계 + 오늘 기분 탭 기록) ──
@@ -10250,6 +10318,9 @@ window.addEventListener('focus',()=>{mobAutoPullIfDue();});
 'use strict';
 var NF_KEY='do_news_seen'; // 이 기기에서 마지막으로 본 안내 id (Drive 동기화 대상 아님)
 var NF_NEWS=[
+  {id:'2026-12-16a',date:'12월 16일',items:[
+    {ic:'cal',t:'모바일 통계에 운동 추이',d:'모바일 통계에서 체중 추이 아래에 선택한 기간의 하루 운동시간이 막대 그래프로 나와요. 합계, 기록한 날, 하루 평균, 최장 시간도 함께 봐요.'},
+    {ic:'book',t:'PC 사이드바에 데일리노트',d:'PC 사이드바의 주간 스케줄러 아래에 “데일리노트” 메뉴가 생겼어요. 눌러서 남겨 둔 문장을 바로 모아 볼 수 있어요.'}]},
   {id:'2026-12-14a',date:'12월 14일',items:[
     {ic:'cal',t:'통계에 운동 추이',d:'체중 추이 옆에 최근 30일 하루 운동시간이 막대 그래프로 나와요. 합계, 운동한 날, 하루 평균, 최장 시간도 함께 봐요.'}]},
   {id:'2026-12-08a',date:'12월 8일',items:[
@@ -10285,7 +10356,7 @@ var NF_GUIDE_M=[
   {t:'스케줄',s:['오른쪽 위 + 로 일정을 추가해요.','일정 오른쪽 원을 눌러 완료로 표시해요.','일정을 눌러 수정하고, 완료·미룸·취소 상태를 바꿔요.','위쪽 스위치로 스케줄과 타임라인을 전환해요.','할 일은 아래 카드에서 추가해요.']},
   {t:'기록',s:['달력에서 날짜를 눌러 그날 기록한 내용을 확인해요.']},
   {t:'일기',s:['오른쪽 위 버튼으로 새 일기를 써요.','화살표로 달을 넘겨 한 달 단위 목록을 봐요.','검색 창에서 일기와 메모를 한 번에 찾아요.']},
-  {t:'통계',s:['위쪽에서 30일, 3개월, 전체 기간을 골라요.','습관 달성률에서 습관별 달성률을 봐요.']},
+  {t:'통계',s:['위쪽에서 30일, 3개월, 전체 기간을 골라요.','습관 달성률에서 습관별 달성률을 봐요.','체중 추이 아래 운동 추이에서 하루 운동시간을 막대 그래프로 봐요.']},
   {t:'설정',s:['오늘 화면 오른쪽 위 버튼으로 열어요.','테마 컬러, 화면 모드, 습관 관리를 바꿔요.','계정·동기화에서 Google Drive를 연결하고, 데이터는 내보내거나 가져와요.']}
 ];
 var NF_GUIDE_PC=[
