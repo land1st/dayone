@@ -3134,6 +3134,94 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
 }
 @media(max-width:680px){#dm-mood{display:none;}}
 </style>
+<style id="sched-pc-style">
+@media(min-width:681px){
+#page-schedule{--sc-line:#F0F0F3;--sc-hr:#E3E3E8;--sc-today:#F7F7F9;--sc-ev:#CFCFD8;--sc-hi:#E5484D;--sc-md:#F59E0B;--sc-lo:#3B82F6;padding:12px 16px 28px;}
+body.dark #page-schedule{--sc-line:#222327;--sc-hr:#303136;--sc-today:#1B1C1F;--sc-ev:#44454B;--sc-hi:#FF6B6F;--sc-md:#FBBF24;--sc-lo:#6AA3FF;}
+#page-schedule .sched-header{margin:6px 0 18px;align-items:flex-end;}
+#page-schedule .sched-title{font-size:30px;font-weight:800;letter-spacing:-.045em;line-height:1.15;}
+#page-schedule .sched-range{font-size:14px;font-weight:600;color:var(--text2);margin-top:4px;letter-spacing:-.01em;}
+#page-schedule .sched-controls{gap:8px;}
+#page-schedule .sched-nav-btn{width:32px;height:32px;border-radius:50%;background:var(--card);font-size:16px;line-height:1;}
+#page-schedule .sched-nav-btn:hover{background:var(--surface2);border-color:var(--border2);color:var(--text);}
+#page-schedule .sched-today-btn{height:32px;padding:0 14px;border-radius:16px;background:var(--card);font-size:13px;font-weight:600;color:var(--text2);}
+#page-schedule .sched-today-btn:hover{background:var(--surface2);border-color:var(--border2);color:var(--text);}
+#page-schedule .sched-add-btn{height:36px;padding:0 16px 0 12px;border-radius:18px;background:var(--text);color:var(--card);font-size:13px;font-weight:700;gap:6px;margin-left:6px;}
+#page-schedule .sched-add-btn:hover{background:var(--text);opacity:.86;}
+#page-schedule .sched-card{border-radius:16px;box-shadow:none;}
+#page-schedule .sched-legend{gap:18px;padding:12px 20px;border-bottom:1px solid var(--sc-hr);}
+#page-schedule .sched-legend-lbl{font-size:12px;font-weight:600;letter-spacing:0;color:var(--text3);}
+#page-schedule .sched-legend-item{font-size:13px;font-weight:600;color:var(--text);gap:7px;}
+#page-schedule .sched-legend-dot{width:9px;height:9px;}
+#page-schedule .sched-legend-item.high .sched-legend-dot{background:var(--sc-hi);}
+#page-schedule .sched-legend-item.medium .sched-legend-dot{background:var(--sc-md);}
+#page-schedule .sched-legend-item.low .sched-legend-dot{background:var(--sc-lo);}
+#page-schedule .sched-legend-item.high,#page-schedule .sched-legend-item.medium,#page-schedule .sched-legend-item.low{color:var(--text);}
+#page-schedule .sched-grid{grid-template-columns:56px repeat(7,minmax(0,1fr));}
+#page-schedule .sched-corner{background:var(--card);border:none;border-bottom:1px solid var(--sc-hr);}
+#page-schedule .sched-col-head{background:var(--card);border-bottom:1px solid var(--sc-hr);border-left:1px solid var(--sc-line);padding:6px 0 7px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--text3);}
+#page-schedule .sch-dow{font-size:12px;font-weight:600;letter-spacing:0;}
+#page-schedule .sch-date{font-size:16px;font-weight:700;letter-spacing:-.03em;color:var(--text);min-width:28px;height:24px;line-height:24px;border-radius:12px;padding:0 4px;box-sizing:border-box;}
+#page-schedule .sched-col-head.sat .sch-dow{color:var(--blue);}
+#page-schedule .sched-col-head.sun .sch-dow{color:#E5484D;}
+#page-schedule .sched-col-head.today{background:var(--card);color:var(--text);}
+#page-schedule .sched-col-head.today .sch-dow{color:var(--text);font-weight:700;}
+#page-schedule .sched-col-head.today .sch-date{background:var(--text);color:var(--card);}
+#page-schedule .sched-time-lbl{border:none;padding:0;position:relative;overflow:visible;}
+#page-schedule .sched-time-lbl span{position:absolute;right:10px;top:-7px;font-size:11px;font-weight:600;color:var(--text3);font-variant-numeric:tabular-nums;}
+#page-schedule .sched-cell{border-bottom:none;border-left:1px solid var(--sc-line);}
+#page-schedule .sched-cell.hf{border-bottom:1px dashed var(--sc-line);}
+#page-schedule .sched-cell.hr{border-bottom:1px solid var(--sc-hr);}
+#page-schedule .sched-cell.tdy{background:var(--sc-today);}
+#page-schedule .sched-cell:hover{background:var(--surface2);}
+#page-schedule .sched-event{position:relative;display:flex;align-items:flex-start;justify-content:flex-start;gap:8px;text-align:left;margin:1px 3px;padding:4px 8px;border-radius:10px;background:var(--card);border:1.5px solid var(--sc-ev);color:var(--text);box-sizing:border-box;cursor:grab;touch-action:none;user-select:none;transition:border-color .12s,box-shadow .12s,opacity .12s;min-width:0;}
+#page-schedule .sched-event.high,#page-schedule .sched-event.medium,#page-schedule .sched-event.low{background:var(--card);color:var(--text);}
+#page-schedule .sched-event:hover,#page-schedule .sched-event:focus-visible{border-color:var(--text2);box-shadow:0 4px 14px rgba(20,20,30,.10);outline:none;z-index:4;}
+#page-schedule .sched-event:focus-visible{outline:2px solid #2D4BE0;outline-offset:1px;}
+body.dark #page-schedule .sched-event:focus-visible{outline-color:#8EA2FF;}
+#page-schedule .sched-event:active{cursor:grabbing;}
+#page-schedule .sched-event.dragging{opacity:.4;}
+#page-schedule .sched-grid.dragging-any,#page-schedule .sched-grid.dragging-any .sched-event{cursor:grabbing;}
+#page-schedule .se-dot{flex:none;width:8px;height:8px;border-radius:50%;margin-top:4px;}
+#page-schedule .sched-event.high .se-dot{background:var(--sc-hi);}
+#page-schedule .sched-event.medium .se-dot{background:var(--sc-md);}
+#page-schedule .sched-event.low .se-dot{background:var(--sc-lo);}
+#page-schedule .se-body{display:flex;flex-direction:column;min-width:0;flex:1;gap:1px;}
+#page-schedule .se-t{font-size:13px;font-weight:700;letter-spacing:-.02em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#page-schedule .se-time{font-size:11px;font-weight:600;color:var(--text3);font-variant-numeric:tabular-nums;white-space:nowrap;display:none;}
+#page-schedule .sched-event.lg .se-time{display:block;}
+#page-schedule .sched-event.sm{padding:0 8px;align-items:center;}
+#page-schedule .sched-event.sm .se-dot{margin-top:0;}
+#page-schedule .sched-event.sm .se-t{font-size:12px;line-height:1.2;}
+#page-schedule .sched-event.md{padding:3px 8px;align-items:center;}
+#page-schedule .sched-event.md .se-dot{margin-top:0;}
+#page-schedule .sched-event.md .se-body{flex-direction:row;align-items:baseline;gap:8px;}
+#page-schedule .sched-event.md .se-time{display:block;}
+#page-schedule .se-x{position:absolute;top:50%;right:5px;transform:translateY(-50%) scale(.8);width:20px;height:20px;border-radius:50%;border:none;background:var(--surface2);color:var(--text2);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;opacity:0;transition:opacity .12s,transform .12s,background .12s,color .12s;}
+#page-schedule .sched-event.lg .se-x{top:6px;transform:scale(.8);}
+#page-schedule .sched-event:hover .se-x,#page-schedule .sched-event:focus-within .se-x{opacity:1;transform:translateY(-50%) scale(1);}
+#page-schedule .sched-event.lg:hover .se-x,#page-schedule .sched-event.lg:focus-within .se-x{transform:scale(1);}
+#page-schedule .se-x:hover{background:#E5484D;color:#fff;}
+#page-schedule .se-x:focus-visible{opacity:1;outline:2px solid #E5484D;outline-offset:1px;}
+#page-schedule .sched-event.sm .se-x{width:16px;height:16px;right:3px;}
+#page-schedule .sched-ghost{margin:1px 3px;border-radius:10px;border:1.5px dashed #2D4BE0;background:rgba(45,75,224,.06);pointer-events:none;z-index:5;display:flex;align-items:flex-start;padding:4px 8px;box-sizing:border-box;}
+body.dark #page-schedule .sched-ghost{border-color:#8EA2FF;background:rgba(142,162,255,.10);}
+#page-schedule .sched-ghost span{font-size:12px;font-weight:700;color:#2D4BE0;font-variant-numeric:tabular-nums;}
+body.dark #page-schedule .sched-ghost span{color:#8EA2FF;}
+.sched-snack{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);z-index:2100;display:flex;align-items:center;gap:16px;background:var(--text);color:var(--card);padding:11px 12px 11px 18px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.34,1.4,.64,1);box-shadow:0 10px 30px rgba(20,20,30,.22);}
+.sched-snack.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
+.sched-snack button{border:none;background:rgba(255,255,255,.16);color:inherit;font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:9px;cursor:pointer;}
+body.dark .sched-snack button{background:rgba(0,0,0,.12);}
+.sched-snack button:hover{background:rgba(255,255,255,.28);}
+.sched-snack button:focus-visible{outline:2px solid currentColor;outline-offset:2px;}
+.sched-prio-btn{display:flex;align-items:center;justify-content:center;gap:7px;}
+.sched-prio-btn::before{content:'';width:8px;height:8px;border-radius:50%;background:#E5484D;}
+#sched-prio-medium::before{background:#F59E0B;}
+#sched-prio-low::before{background:#3B82F6;}
+#sched-prio-high.active,#sched-prio-medium.active,#sched-prio-low.active{background:var(--card);border-color:var(--text);color:var(--text);font-weight:700;}
+@media(prefers-reduced-motion:reduce){.sched-snack{transition:opacity .01s;}#page-schedule .sched-event,#page-schedule .se-x{transition:none;}}
+}
+</style>
 </head>
 <body>
 
@@ -3746,9 +3834,9 @@ body.dark .nf-chk input:checked+.bx::after{filter:invert(1) brightness(.2)}
           <div class="sched-range" id="sched-range-lbl"></div>
         </div>
         <div class="sched-controls">
-          <button class="sched-nav-btn" onclick="schedMove(-1)">‹</button>
+          <button class="sched-nav-btn" onclick="schedMove(-1)" aria-label="이전 주">‹</button>
           <button class="sched-today-btn" onclick="schedGoToday()">오늘</button>
-          <button class="sched-nav-btn" onclick="schedMove(1)">›</button>
+          <button class="sched-nav-btn" onclick="schedMove(1)" aria-label="다음 주">›</button>
           <button class="sched-add-btn" onclick="openScheduleModal()">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
             일정 추가
@@ -9420,6 +9508,7 @@ const SCHED_END_HOUR=24;    // 24:00 까지
 let schedWeekStart=null;    // 현재 표시중인 주의 월요일 (Date)
 let schedEditingId=null;    // 수정중인 일정 id (null이면 신규 추가)
 let schedCurrentPriority='medium';
+let schedScrolled=false;
 
 function getScheduleEvents(){try{return JSON.parse(localStorage.getItem('do_schedule')||'[]');}catch(e){return [];}}
 function saveScheduleEvents(arr){localStorage.setItem('do_schedule',JSON.stringify(arr));if(!gApplyingRemote){markDirty('__misc');schedulePush(true);}}
@@ -9493,21 +9582,24 @@ function renderSchedule(){
     if(ds===todayKey)cls+=' today';
     else if(i===5)cls+=' sat';
     else if(i===6)cls+=' sun';
-    html+='<div class="'+cls+'">'+dowNames[i]+'<br><span style="font-weight:400;font-size:9.5px;opacity:.75;">'+pad(d.getMonth()+1)+'/'+pad(d.getDate())+'</span></div>';
+    html+='<div class="'+cls+'" style="grid-column:'+(i+2)+';grid-row:1;"><span class="sch-dow">'+dowNames[i]+'</span><span class="sch-date">'+d.getDate()+'</span></div>';
   });
 
   slots.forEach((t,si)=>{
-    html+='<div class="sched-time-lbl" style="grid-column:1;grid-row:'+(si+2)+';">'+(t.endsWith(':00')?t:'')+'</div>';
+    const hr=t.endsWith(':00');
+    html+='<div class="sched-time-lbl" style="grid-column:1;grid-row:'+(si+2)+';">'+(hr&&si>0?'<span>'+t+'</span>':'')+'</div>';
   });
 
   days.forEach((d,di)=>{
     const ds=localDateStr(d);
     slots.forEach((t,si)=>{
-      html+='<div class="sched-cell'+(si%3===2?' hl':'')+'" style="grid-column:'+(di+2)+';grid-row:'+(si+2)+';" onclick="openScheduleModal(\''+ds+'\',\''+t+'\')"></div>';
+      const k=si%6;
+      html+='<div class="sched-cell'+(k===5?' hr':(k===2?' hf':''))+(ds===todayKey?' tdy':'')+'" style="grid-column:'+(di+2)+';grid-row:'+(si+2)+';" onclick="openScheduleModal(\''+ds+'\',\''+t+'\')"></div>';
     });
   });
 
   const events=getScheduleEvents();
+  const prioLbl={high:'높음',medium:'보통',low:'낮음'};
   days.forEach((d,di)=>{
     const ds=localDateStr(d);
     events.filter(e=>e.date===ds).forEach(e=>{
@@ -9515,12 +9607,24 @@ function renderSchedule(){
       let endIdx=schedTimeToSlotIdx(e.end,true);
       if(endIdx<=startIdx)endIdx=startIdx+1;
       const span=endIdx-startIdx;
-      html+='<div class="sched-event '+e.priority+(span<3?' sm':'')+'" title="'+e.start+'-'+e.end+'" style="grid-column:'+(di+2)+';grid-row:'+(startIdx+2)+' / span '+span+';" onclick="event.stopPropagation();editScheduleEvent(\''+e.id+'\')">'+e.title+'</div>';
+      const size=span<3?' sm':(span<5?' md':' lg');
+      const pr=prioLbl[e.priority]?e.priority:'medium';
+      html+='<div class="sched-event '+pr+size+'" data-id="'+e.id+'" tabindex="0" role="button" aria-label="'+mgEsc(e.title)+' '+e.start+'-'+e.end+', 우선순위 '+prioLbl[pr]+'" title="'+mgEsc(e.title)+' · '+e.start+'-'+e.end+'" style="grid-column:'+(di+2)+';grid-row:'+(startIdx+2)+' / span '+span+';">'
+        +'<span class="se-dot" aria-hidden="true"></span>'
+        +'<span class="se-body"><span class="se-t">'+mgEsc(e.title)+'</span><span class="se-time">'+e.start+' – '+e.end+'</span></span>'
+        +'<button type="button" class="se-x" data-del="'+e.id+'" aria-label="일정 삭제"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
+        +'</div>';
     });
   });
 
+  const sc=grid.parentElement;const st=sc?sc.scrollTop:0;
   grid.innerHTML=html;
   grid.style.gridTemplateRows='34px repeat('+slots.length+',10px)';
+  if(sc){
+    if(!schedScrolled){schedScrolled=true;sc.scrollTop=(7-SCHED_START_HOUR)*60;}
+    else sc.scrollTop=st;
+  }
+  schedInitDrag();
 }
 
 function schedSetPriority(p){
@@ -9588,12 +9692,123 @@ function schedSave(){
 
 function schedDeleteCurrent(){
   if(!schedEditingId)return;
-  const ev=getScheduleEvents().find(e=>e.id===schedEditingId)||null;
-  saveScheduleEvents(getScheduleEvents().filter(e=>e.id!==schedEditingId));
-  removeScheduleTodo(ev);
+  const id=schedEditingId;
   closeModal('modal-schedule');
+  schedQuickDelete(id);
+}
+
+// ── 되돌리기 알림 ──
+let schedSnackTimer=null;
+function schedSnack(msg,undoFn){
+  let el=document.getElementById('sched-snack');
+  if(!el){el=document.createElement('div');el.id='sched-snack';el.className='sched-snack';el.setAttribute('role','status');document.body.appendChild(el);}
+  el.innerHTML='';
+  const sp=document.createElement('span');sp.textContent=msg;el.appendChild(sp);
+  if(undoFn){
+    const b=document.createElement('button');b.type='button';b.textContent='되돌리기';
+    b.onclick=()=>{el.classList.remove('show');if(schedSnackTimer)clearTimeout(schedSnackTimer);undoFn();};
+    el.appendChild(b);
+  }
+  void el.offsetWidth;el.classList.add('show');
+  if(schedSnackTimer)clearTimeout(schedSnackTimer);
+  schedSnackTimer=setTimeout(()=>el.classList.remove('show'),6000);
+}
+
+function schedQuickDelete(id){
+  const ev=getScheduleEvents().find(e=>e.id===id);
+  if(!ev)return;
+  saveScheduleEvents(getScheduleEvents().filter(e=>e.id!==id));
+  removeScheduleTodo(ev);
   renderSchedule();
-  toast('일정이 삭제됐습니다');
+  schedSnack('일정을 삭제했어요',()=>{
+    const a=getScheduleEvents();a.push(ev);saveScheduleEvents(a);
+    syncScheduleTodo(ev,null);renderSchedule();
+  });
+}
+
+// ── 끌어서 옮기기 ──
+let schedDrag=null;
+function schedToMin(t){const p=t.split(':');return parseInt(p[0])*60+parseInt(p[1]);}
+function schedFromMin(m){m=Math.max(0,Math.min(m,23*60+59));return pad(Math.floor(m/60))+':'+pad(m%60);}
+function schedDragTarget(e){
+  const grid=document.getElementById('sched-grid');
+  const gr=grid.getBoundingClientRect();
+  const colW=(gr.width-54)/7;
+  const slotsN=(SCHED_END_HOUR-SCHED_START_HOUR)*6;
+  const col=Math.max(0,Math.min(6,Math.floor((e.clientX-gr.left-54)/colW)));
+  let row=Math.floor((e.clientY-gr.top-34)/10)-schedDrag.grabRows;
+  row=Math.max(0,Math.min(slotsN-schedDrag.span,row));
+  const startMin=SCHED_START_HOUR*60+row*10;
+  const d=new Date(schedWeekStart);d.setDate(d.getDate()+col);
+  return {col,row,date:localDateStr(d),start:schedFromMin(startMin),end:schedFromMin(startMin+schedDrag.dur)};
+}
+function schedDragCleanup(){
+  if(!schedDrag)return;
+  const g=document.getElementById('sched-ghost');if(g)g.remove();
+  schedDrag.el.classList.remove('dragging');
+  document.getElementById('sched-grid').classList.remove('dragging-any');
+  schedDrag=null;
+}
+function schedInitDrag(){
+  const grid=document.getElementById('sched-grid');
+  if(!grid||grid._dragInit)return;
+  grid._dragInit=true;
+  grid.addEventListener('click',e=>{
+    const del=e.target.closest('[data-del]');
+    if(del){e.stopPropagation();schedQuickDelete(del.dataset.del);}
+  });
+  grid.addEventListener('keydown',e=>{
+    const el=e.target.closest&&e.target.closest('.sched-event');
+    if(!el||e.target!==el)return;
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();editScheduleEvent(el.dataset.id);}
+    else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();schedQuickDelete(el.dataset.id);}
+  });
+  grid.addEventListener('pointerdown',e=>{
+    if(e.button!==0||e.target.closest('[data-del]'))return;
+    const el=e.target.closest('.sched-event');if(!el)return;
+    const ev=getScheduleEvents().find(x=>x.id===el.dataset.id);if(!ev)return;
+    const r=el.getBoundingClientRect();
+    let si=schedTimeToSlotIdx(ev.start),ei=schedTimeToSlotIdx(ev.end,true);if(ei<=si)ei=si+1;
+    schedDrag={id:ev.id,ev,el,sx:e.clientX,sy:e.clientY,moved:false,span:ei-si,dur:Math.max(10,schedToMin(ev.end)-schedToMin(ev.start)),grabRows:Math.max(0,Math.min(ei-si-1,Math.floor((e.clientY-r.top)/10))),pid:e.pointerId};
+    try{el.setPointerCapture(e.pointerId);}catch(_){}
+  });
+  grid.addEventListener('pointermove',e=>{
+    if(!schedDrag||e.pointerId!==schedDrag.pid)return;
+    if(!schedDrag.moved){
+      if(Math.abs(e.clientX-schedDrag.sx)<5&&Math.abs(e.clientY-schedDrag.sy)<5)return;
+      schedDrag.moved=true;
+      schedDrag.el.classList.add('dragging');grid.classList.add('dragging-any');
+      const g=document.createElement('div');g.id='sched-ghost';g.className='sched-ghost';grid.appendChild(g);
+    }
+    const sc=grid.parentElement,sr=sc.getBoundingClientRect();
+    if(e.clientY<sr.top+48)sc.scrollTop-=14;else if(e.clientY>sr.bottom-48)sc.scrollTop+=14;
+    const t=schedDragTarget(e);schedDrag.t=t;
+    const g=document.getElementById('sched-ghost');
+    if(g){g.style.gridColumn=(t.col+2);g.style.gridRow=(t.row+2)+' / span '+schedDrag.span;g.innerHTML='<span>'+t.start+' – '+t.end+'</span>';}
+  });
+  const finish=(e,cancel)=>{
+    if(!schedDrag||e.pointerId!==schedDrag.pid)return;
+    const d=schedDrag,t=d.t;
+    schedDragCleanup();
+    if(!d.moved){if(!cancel)editScheduleEvent(d.id);return;}
+    if(cancel||!t)return;
+    if(t.date===d.ev.date&&t.start===d.ev.start)return;
+    const events=getScheduleEvents();
+    const idx=events.findIndex(x=>x.id===d.id);if(idx<0)return;
+    const old=events[idx];
+    const moved=Object.assign({},old,{date:t.date,start:t.start,end:t.end});
+    events[idx]=moved;
+    saveScheduleEvents(events);
+    syncScheduleTodo(moved,old);
+    renderSchedule();
+    schedSnack('일정을 옮겼어요 · '+t.start+' – '+t.end,()=>{
+      const a=getScheduleEvents();const i=a.findIndex(x=>x.id===old.id);
+      if(i>-1){a[i]=old;saveScheduleEvents(a);syncScheduleTodo(old,moved);renderSchedule();}
+    });
+  };
+  grid.addEventListener('pointerup',e=>finish(e,false));
+  grid.addEventListener('pointercancel',e=>finish(e,true));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&schedDrag&&schedDrag.moved){const d=schedDrag;schedDragCleanup();}});
 }
 
 // ── 일정 → 할 일 자동 연동 ──
@@ -10422,6 +10637,10 @@ window.addEventListener('focus',()=>{mobAutoPullIfDue();});
 'use strict';
 var NF_KEY='do_news_seen'; // 이 기기에서 마지막으로 본 안내 id (Drive 동기화 대상 아님)
 var NF_NEWS=[
+  {id:'2026-12-21b',date:'12월 21일',items:[
+    {ic:'cal',t:'주간 스케줄러 새 디자인',d:'일정이 배경색 없이 테두리만 보이고, 우선순위는 왼쪽 색 점(높음 빨강·보통 노랑·낮음 파랑)으로 알려줘요. 대시보드와 같은 분위기로 정리했어요.'},
+    {ic:'spark',t:'일정을 끌어서 옮기기',d:'일정을 잡고 끌면 다른 시간이나 다른 요일로 옮겨져요. 10분 단위로 맞춰지고, 놓기 전에 들어갈 자리가 점선으로 미리 보여요.'},
+    {ic:'bell',t:'일정 삭제와 되돌리기',d:'일정에 마우스를 올리면 나타나는 × 로 바로 지워요. 삭제하거나 옮긴 직후에는 아래에 나오는 “되돌리기”로 돌려놓을 수 있어요.'}]},
   {id:'2026-12-21a',date:'12월 21일',items:[
     {ic:'face',t:'기분 체크가 인사말 옆으로',d:'PC 대시보드 인사말 옆의 “오늘 기분은 어때요?”를 누르면 기분 고르는 창이 톡 튀어나와요. 고른 뒤에는 오늘 기분 아이콘만 남고, 마우스를 올리면 통통 튀어요.'},
     {ic:'spark',t:'다크 모드 스위치 위치',d:'PC 사이드바의 다크 모드 스위치를 시간·날씨 바로 아래로 옮겼어요. 화면이 작아도 잘 보여요.'}]},
