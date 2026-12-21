@@ -5500,6 +5500,18 @@ function getTomorrowStr(base){
   return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 }
 function renderTodayWidget(){}
+// 할 일 정렬: 문장 앞의 시작 시간(예: 13:30-15:30)이 빠른 순, 시간이 없는 항목은 입력 순서대로 맨 아래
+function todoTimeKey(t){
+  const m=String((t&&t.text)||'').match(/^\s*(\d{1,2})\s*[:：시]\s*(\d{2})?/);
+  if(!m)return null;
+  const h=+m[1],mi=+(m[2]||0);
+  return (h<24&&mi<60)?h*60+mi:null;
+}
+function todoOrder(todos){
+  return todos.map((t,i)=>({i,k:todoTimeKey(t)}))
+    .sort((a,b)=>(a.k===null)-(b.k===null)||(a.k!==null&&a.k-b.k)||a.i-b.i)
+    .map(x=>x.i);
+}
 function renderTodoTodayCard(){
   const todos=(getDayData(curDateStr).todos)||[];
   const dEl=document.getElementById('todo-today-date');
@@ -5510,12 +5522,12 @@ function renderTodoTodayCard(){
   if(lEl){
     if(!todos.length){lEl.innerHTML='<div class="empty">할 일이 없습니다</div>';}
     else{
-      lEl.innerHTML=todos.map((t,i)=>`
+      lEl.innerHTML=todoOrder(todos).map(i=>{const t=todos[i];return `
         <div class="todo-row">
           <div class="todo-chk ${t.done?'on':''}" onclick="toggleTodoToday(${i})">${t.done?'✓':''}</div>
           <span class="todo-text ${t.done?'done':''}">${t.text}</span>
           <button class="todo-del" onclick="delTodoToday(${i})">×</button>
-        </div>`).join('');
+        </div>`;}).join('');
     }
   }
   renderTodoTomorrowCard();
@@ -5530,12 +5542,12 @@ function renderTodoTomorrowCard(){
   if(bEl)bEl.textContent=todos.length?todos.length:'\u00A0';
   if(lEl){
     if(!todos.length){lEl.innerHTML='<div class="empty">할 일이 없습니다</div>';return;}
-    lEl.innerHTML=todos.map((t,i)=>`
+    lEl.innerHTML=todoOrder(todos).map(i=>{const t=todos[i];return `
       <div class="todo-row">
         <div class="todo-chk ${t.done?'on':''}" onclick="toggleTodoTomorrow(${i})">${t.done?'✓':''}</div>
         <span class="todo-text ${t.done?'done':''}">${t.text}</span>
         <button class="todo-del" onclick="delTodoTomorrow(${i})">×</button>
-      </div>`).join('');
+      </div>`;}).join('');
   }
 }
 function toggleTodoToday(i){
@@ -10757,6 +10769,7 @@ window.addEventListener('focus',()=>{mobAutoPullIfDue();});
 var NF_KEY='do_news_seen'; // 이 기기에서 마지막으로 본 안내 id (Drive 동기화 대상 아님)
 var NF_NEWS=[
   {id:'2026-12-21d',date:'12월 21일',items:[
+    {ic:'bell',t:'할 일이 시간순으로 정렬돼요',d:'PC 대시보드의 오늘·내일 할 일이 앞에 적은 시간(예: 13:30-15:30) 순서로 보여요. 시간이 없는 할 일은 입력한 순서대로 아래에 있어요.'},
     {ic:'face',t:'오늘 화면이 더 가벼워졌어요',d:'큰 기분 카드가 인사말 아래 작은 “오늘 기분 기록하기” 버튼으로 바뀌었어요. 누르면 기분 고르는 창이 펼쳐지고, 고른 뒤에는 오늘 기분이 버튼에 남아요.'},
     {ic:'spark',t:'공부·운동 카드가 한 줄로',d:'공부와 운동 카드가 낮아지고, 이번 주 막대 그래프는 오른쪽에 작게 보여요. 설정 아이콘도 톱니바퀴로 바꿨어요.'}]},
   {id:'2026-12-21c',date:'12월 21일',items:[
