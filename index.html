@@ -3304,6 +3304,31 @@ body.dark #page-schedule .sched-gevent:hover{background:#262D52;}
 body.dark #page-schedule .gcal-st.ok{color:#5FD39A;}
 body.dark #page-schedule .gcal-btn.warn{color:#FBBF24;}
 </style>
+<style id="gcal-dash-style">
+#page-dashboard .gcal-row .gcal-chk{width:24px;height:24px;border-radius:50%;border:1.5px dashed #9FB0F5;background:#F3F5FF;color:#3B4FB8;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-decoration:none;}
+#page-dashboard .gcal-row .gcal-chk:hover{background:#E4E9FF;}
+#page-dashboard .gcal-row .todo-text{color:#3B4FB8;}
+#page-dashboard .gcal-tag{font-style:normal;font-size:11px;font-weight:700;padding:2px 7px;border-radius:7px;background:#F3F5FF;border:1px dashed #9FB0F5;margin-right:6px;}
+body.dark #page-dashboard .gcal-row .gcal-chk,body.dark #page-dashboard .gcal-tag{background:#1E2340;border-color:#4C5BA8;color:#A9B8FF;}
+body.dark #page-dashboard .gcal-row .todo-text{color:#A9B8FF;}
+</style>
+<style id="gcal-mob-style">
+#mob-root .gcal-m{display:flex;justify-content:flex-end;align-items:center;gap:6px;min-height:36px;margin:0 0 6px;}
+#mob-root .gcal-m:empty{display:none;}
+#mob-root .gcal-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--n-div,#E5E5EA);background:var(--n-card);color:var(--n-text);font:600 13px/1 inherit;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+#mob-root .gcal-btn.warn{border-color:#F59E0B;color:#B45309;}
+#mob-root .gcal-st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--n-t2);}
+#mob-root .gcal-st.ok{color:#1A7F4B;}
+#mob-root .gcal-st.bad{color:#C0392B;}
+#mob-root .gcal-ic{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:18px;border:none;background:transparent;color:var(--n-t2);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+#mob-root .n3-gev{text-decoration:none;}
+#mob-root .n3-gev .n3-ev-b{background:transparent;border-left:2px dashed #7C8FE8;border-radius:0;}
+#mob-root .n3-gev .n3-ev-p{color:#5468D4;font-size:11px;}
+#mob-root .n3-gev .n3-ev-n{color:var(--n-ind);}
+body.dark #mob-root .gcal-st.ok{color:#5FD39A;}
+body.dark #mob-root .gcal-btn.warn{color:#FBBF24;}
+body.dark #mob-root .n3-gev .n3-ev-p{color:#A9B8FF;}
+</style>
 </head>
 <body>
 
@@ -5545,6 +5570,16 @@ function todoOrder(todos){
     .sort((a,b)=>(a.k===null)-(b.k===null)||(a.k!==null&&a.k-b.k)||a.i-b.i)
     .map(x=>x.i);
 }
+function todoGcalRow(g){
+  return `<div class="todo-row gcal-row" title="Google 캘린더 일정 (보기 전용)"><a class="gcal-chk" href="${mgEsc(g.url||'https://calendar.google.com/')}" target="_blank" rel="noopener" aria-label="구글 캘린더에서 열기"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></a><span class="todo-text">${g.lbl==='종일'?'<em class="gcal-tag">종일</em>':g.lbl+' '}${mgEsc(g.t)}</span></div>`;
+}
+// 앱 할 일 + 구글 캘린더 일정을 시간순으로 합쳐서 보여준다
+function todoMergedHtml(todos,ds,rowFn){
+  const items=todos.map((t,i)=>({k:todoTimeKey(t),i,t}))
+    .concat(gcalDashRows(ds).map((g,n)=>({k:g.k<0?-1:g.k,i:1000+n,g})));
+  items.sort((a,b)=>(a.k===null)-(b.k===null)||(a.k!==null&&a.k-b.k)||a.i-b.i);
+  return items.map(x=>x.g?todoGcalRow(x.g):rowFn(x.t,x.i)).join('');
+}
 function renderTodoTodayCard(){
   const todos=(getDayData(curDateStr).todos)||[];
   const dEl=document.getElementById('todo-today-date');
@@ -5553,17 +5588,16 @@ function renderTodoTodayCard(){
   if(dEl)dEl.textContent=formatDate(curDateStr);
   if(bEl){const done=todos.filter(t=>t.done).length;bEl.textContent=todos.length?done+'/'+todos.length:'\u00A0';}
   if(lEl){
-    if(!todos.length){lEl.innerHTML='<div class="empty">할 일이 없습니다</div>';}
-    else{
-      lEl.innerHTML=todoOrder(todos).map(i=>{const t=todos[i];return `
+    const h=todoMergedHtml(todos,curDateStr,(t,i)=>`
         <div class="todo-row">
           <div class="todo-chk ${t.done?'on':''}" onclick="toggleTodoToday(${i})">${t.done?'✓':''}</div>
           <span class="todo-text ${t.done?'done':''}">${t.text}</span>
           <button class="todo-del" onclick="delTodoToday(${i})">×</button>
-        </div>`;}).join('');
-    }
+        </div>`);
+    lEl.innerHTML=h||'<div class="empty">할 일이 없습니다</div>';
   }
   renderTodoTomorrowCard();
+  gcalDashEnsure();
 }
 function renderTodoTomorrowCard(){
   const ts=getTomorrowStr(curDateStr);
@@ -5574,13 +5608,13 @@ function renderTodoTomorrowCard(){
   if(dEl)dEl.textContent=formatDate(ts);
   if(bEl)bEl.textContent=todos.length?todos.length:'\u00A0';
   if(lEl){
-    if(!todos.length){lEl.innerHTML='<div class="empty">할 일이 없습니다</div>';return;}
-    lEl.innerHTML=todoOrder(todos).map(i=>{const t=todos[i];return `
+    const h=todoMergedHtml(todos,ts,(t,i)=>`
       <div class="todo-row">
         <div class="todo-chk ${t.done?'on':''}" onclick="toggleTodoTomorrow(${i})">${t.done?'✓':''}</div>
         <span class="todo-text ${t.done?'done':''}">${t.text}</span>
         <button class="todo-del" onclick="delTodoTomorrow(${i})">×</button>
-      </div>`;}).join('');
+      </div>`);
+    lEl.innerHTML=h||'<div class="empty">할 일이 없습니다</div>';
   }
 }
 function toggleTodoToday(i){
@@ -5884,11 +5918,13 @@ function n3SchedRender(){
   const mon=schedGetMonday(n3SchedDate(sel));
   const evAll=getScheduleEvents();
   const CH='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  const wdays=[];for(let i=0;i<7;i++){const dt=new Date(mon);dt.setDate(mon.getDate()+i);wdays.push(dt);}
+  const gW=(gcalOn()&&gcalMob.key===localDateStr(mon))?gcalByDay(wdays,gcalMob.items):wdays.map(()=>({all:[],timed:[]}));
   let cells='',first=null,last=null;
   for(let i=0;i<7;i++){
     const dt=new Date(mon);dt.setDate(mon.getDate()+i);
     const ds=localDateStr(dt);if(i===0)first=dt;if(i===6)last=dt;
-    const n=evAll.filter(e=>e.date===ds).length;
+    const n=evAll.filter(e=>e.date===ds).length+gW[i].all.length+gW[i].timed.length;
     const cls='n3-wd'+(dt.getDay()===0?' sun':'')+(ds===today?' tod':'')+(ds===sel?' sel':'');
     cells+=`<button class="${cls}" onclick="n3SchedPick('${ds}')" aria-label="${dt.getMonth()+1}월 ${dt.getDate()}일 ${N3_DN[dt.getDay()]}요일${n?', 일정 '+n+'건':''}"><small>${N3_DN[dt.getDay()]}</small><b>${dt.getDate()}</b><i class="${n?'':'no'}">${n?'<u></u>'.repeat(Math.min(n,3)):'<u></u>'}</i></button>`;
   }
@@ -5896,13 +5932,23 @@ function n3SchedRender(){
   const sd=n3SchedDate(sel);
   const nowHM_=nowHM();
   const evs=evAll.filter(e=>e.date===sel).sort((a,b)=>(a.start||'').localeCompare(b.start||''));
-  const evHtml=evs.length?evs.map(e=>{
+  const evRowsL=evs.map(e=>{
     const p=N3_PRI[e.priority]||N3_PRI.medium;
     const st=e.status||'';
     const past=sel<today||(sel===today&&e.end<=nowHM_);
     const lab=st?n3EvStLabel(e):p.l;
-    return `<div class="n3-ev${past&&!st?' past':''}${st?' '+st:''}" style="--c:${st==='done'?'var(--n-ok)':p.c}" role="button" tabindex="0" onclick="n3SchedOpen('${e.id}')" aria-label="${mgEsc(e.title)}, ${e.start}부터 ${e.end}까지, ${lab}"><div class="n3-ev-t">${e.start}<small>${e.end}</small></div><div class="n3-ev-b"></div><div class="n3-ev-n">${mgEsc(e.title)}</div><div class="n3-ev-p">${lab}</div>${n3EvCk(e)}</div>`;
-  }).join(''):`<div class="n3-ev-empty">이 날의 일정이 없어요<small>오른쪽 위 + 버튼으로 추가할 수 있어요</small></div>`;
+    return {k:e.start||'',h:`<div class="n3-ev${past&&!st?' past':''}${st?' '+st:''}" style="--c:${st==='done'?'var(--n-ok)':p.c}" role="button" tabindex="0" onclick="n3SchedOpen('${e.id}')" aria-label="${mgEsc(e.title)}, ${e.start}부터 ${e.end}까지, ${lab}"><div class="n3-ev-t">${e.start}<small>${e.end}</small></div><div class="n3-ev-b"></div><div class="n3-ev-n">${mgEsc(e.title)}</div><div class="n3-ev-p">${lab}</div>${n3EvCk(e)}</div>`};
+  });
+  // 구글 캘린더 일정(보기 전용): 같은 날 일정과 시간순으로 합친다
+  const gIdx=wdays.findIndex(x=>localDateStr(x)===sel);
+  const evRowsG=[];
+  if(gIdx>-1){
+    const gg=(u)=>mgEsc(u||'https://calendar.google.com/');
+    gW[gIdx].all.forEach(g=>evRowsG.push({k:'',h:`<a class="n3-ev n3-gev" href="${gg(g.url)}" target="_blank" rel="noopener" aria-label="${mgEsc(g.t)}, 종일, 구글 캘린더 일정"><div class="n3-ev-t">종일</div><div class="n3-ev-b"></div><div class="n3-ev-n">${mgEsc(g.t)}</div><div class="n3-ev-p">Google</div></a>`}));
+    gW[gIdx].timed.forEach(g=>evRowsG.push({k:g.s,h:`<a class="n3-ev n3-gev" href="${gg(g.url)}" target="_blank" rel="noopener" aria-label="${mgEsc(g.t)}, ${g.s}부터 ${g.e}까지, 구글 캘린더 일정"><div class="n3-ev-t">${g.s}<small>${g.e}</small></div><div class="n3-ev-b"></div><div class="n3-ev-n">${mgEsc(g.t)}</div><div class="n3-ev-p">Google</div></a>`}));
+  }
+  const evRows=evRowsL.concat(evRowsG).sort((a,b)=>a.k.localeCompare(b.k));
+  const evHtml=evRows.length?evRows.map(x=>x.h).join(''):`<div class="n3-ev-empty">이 날의 일정이 없어요<small>오른쪽 위 + 버튼으로 추가할 수 있어요</small></div>`;
   // 할 일 (일정에서 자동으로 만들어진 항목은 위 일정 목록과 겹치므로 제외)
   const d=getDayData(sel);
   const todos=(d.todos||[]).map((t,i)=>({t,i})).filter(x=>!x.t.schedId);
@@ -5910,13 +5956,14 @@ function n3SchedRender(){
   const CK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const tdHtml=todos.map(x=>`<div class="n3-td-r${x.t.done?' done':''}"><button class="n3-td-ck${x.t.done?' on':''}" onclick="n3SchedTodoToggle(${x.i})" role="checkbox" aria-checked="${x.t.done?'true':'false'}" aria-label="${mgEsc(x.t.text)}">${x.t.done?CK:''}</button><span onclick="n3SchedTodoToggle(${x.i})">${mgEsc(x.t.text)}</span><button class="n3-td-x" onclick="n3SchedTodoDel(${x.i})" aria-label="삭제"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('');
   body.innerHTML=
-   `<div class="n3-wkn"><button class="n3-wkn-b" onclick="n3SchedShift(-1)" aria-label="이전 주">${CH}<path d="M15 6l-6 6 6 6"/></svg></button><button class="n3-wkn-t" onclick="n3SchedToday()" aria-label="이번 주로 이동">${wl}</button><button class="n3-wkn-b" onclick="n3SchedShift(1)" aria-label="다음 주">${CH}<path d="M9 6l6 6-6 6"/></svg></button></div>
+   `<div class="gcal-box gcal-m"></div><div class="n3-wkn"><button class="n3-wkn-b" onclick="n3SchedShift(-1)" aria-label="이전 주">${CH}<path d="M15 6l-6 6 6 6"/></svg></button><button class="n3-wkn-t" onclick="n3SchedToday()" aria-label="이번 주로 이동">${wl}</button><button class="n3-wkn-b" onclick="n3SchedShift(1)" aria-label="다음 주">${CH}<path d="M9 6l6 6-6 6"/></svg></button></div>
     <div class="n3-wk7">${cells}</div>
     <div class="n3-dh"><div class="n3-dh-d">${sd.getMonth()+1}월 ${sd.getDate()}일 ${N3_DN[sd.getDay()]}요일${sel===today?'<span class="n3-chip">오늘</span>':''}</div><div class="n3-dh-s">일정 ${evs.filter(e=>e.status!=='postponed'&&e.status!=='canceled').length}</div></div>
     ${evHtml}
     <div class="n3-card n3-td"><div class="n3-card-h"><span class="n3-card-t">할 일</span><span class="n3-card-s">${todos.length?doneN+'/'+todos.length:''}</span></div>${tdHtml}
       <form class="n3-td-in" onsubmit="return n3SchedTodoAdd(event)"><input id="n3-td-inp" type="text" placeholder="할 일 추가" aria-label="할 일 추가" maxlength="100" autocomplete="off"><button type="submit" class="n3-td-add" aria-label="추가"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></form>
     </div>`;
+  gcalMobEnsure();
 }
 // ── 할 일 ──
 function n3SchedTodoSave(d){saveDayData(n3SchedSel,d);try{mobRender();}catch(e){}mobSyncNow();n3SchedRender();}
@@ -9700,8 +9747,8 @@ function gcalInit(){
       if(r.error){gcalErr='auth';gcalUI();toast('구글 캘린더 연결에 실패했어요');return;}
       gcalToken=r.access_token;gcalExp=Date.now()+((r.expires_in||3600)-60)*1000;
       try{localStorage.setItem('g_cal_token',gcalToken);localStorage.setItem('g_cal_exp',String(gcalExp));localStorage.setItem('do_gcal_on','1');}catch(e){}
-      gcalErr='';gcalRange='';
-      gcalEnsure(true);
+      gcalErr='';gcalRange='';gcalMob.key='';
+      gcalEnsure(true);gcalMobEnsure(true);
     },
     error_callback:()=>{gcalUI();}
   });
@@ -9715,16 +9762,18 @@ function gcalDisconnect(){
   try{if(gcalToken&&window.google&&google.accounts&&google.accounts.oauth2)google.accounts.oauth2.revoke(gcalToken,()=>{});}catch(e){}
   gcalToken='';gcalExp=0;gcalItems=[];gcalRange='';gcalErr='';
   ['g_cal_token','g_cal_exp','do_gcal_on'].forEach(k=>localStorage.removeItem(k));
-  gcalUI();renderSchedule();
+  gcalMob.key='';gcalMob.items=[];gcalDash.key='';gcalDash.items=[];
+  gcalUI();renderSchedule();try{n3SchedRender();}catch(e){}try{renderTodoTodayCard();}catch(e){}
   toast('구글 캘린더 연결을 해제했어요');
 }
 function gcalUI(){
-  const el=document.getElementById('gcal-box');
-  if(!el)return;
+  const html=gcalBoxHtml();
+  document.querySelectorAll('.gcal-box').forEach(el=>{el.innerHTML=html;});
+}
+function gcalBoxHtml(){
   const cal='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>';
   if(!gcalOn()){
-    el.innerHTML='<button type="button" class="gcal-btn" onclick="gcalConnect()">'+cal+'구글 캘린더 연결</button>';
-    return;
+    return '<button type="button" class="gcal-btn" onclick="gcalConnect()">'+cal+'구글 캘린더 연결</button>';
   }
   let st;
   if(gcalBusy)st='<span class="gcal-st">불러오는 중…</span>';
@@ -9732,8 +9781,57 @@ function gcalUI(){
   else if(gcalErr==='fail')st='<span class="gcal-st bad">불러오지 못했어요</span>';
   else if(!gcalValid()||gcalErr==='expired'||gcalErr==='auth')st='<button type="button" class="gcal-btn warn" onclick="gcalConnect()">'+cal+'다시 연결</button>';
   else st='<span class="gcal-st ok">'+cal+'구글 캘린더 연결됨</span>';
-  el.innerHTML=st+(gcalValid()&&!gcalBusy?'<button type="button" class="gcal-ic" onclick="gcalEnsure(true)" aria-label="구글 캘린더 새로고침" title="새로고침"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>':'')+
+  return st+(gcalValid()&&!gcalBusy?'<button type="button" class="gcal-ic" onclick="gcalEnsure(true)" aria-label="구글 캘린더 새로고침" title="새로고침"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>':'')+
     '<button type="button" class="gcal-ic" onclick="gcalDisconnect()" aria-label="구글 캘린더 연결 해제" title="연결 해제"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>';
+}
+async function gcalRequest(from,to){
+  const u='https://www.googleapis.com/calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&maxResults=250'
+    +'&timeMin='+encodeURIComponent(from.toISOString())+'&timeMax='+encodeURIComponent(to.toISOString())
+    +'&fields='+encodeURIComponent('items(id,summary,status,htmlLink,start,end,attendees(self,responseStatus))');
+  try{
+    const res=await fetch(u,{headers:{Authorization:'Bearer '+gcalToken}});
+    if(res.status===401){gcalExp=0;return {err:'expired'};}
+    if(res.status===403||res.status===404)return {err:'denied'};
+    if(!res.ok)return {err:'fail'};
+    const j=await res.json();
+    return {items:(j.items||[]).filter(e=>e.status!=='cancelled'&&!(e.attendees||[]).some(a=>a.self&&a.responseStatus==='declined'))};
+  }catch(e){return {err:'fail'};}
+}
+// 대시보드 할 일 카드용: 보고 있는 날짜와 다음 날의 구글 일정
+let gcalDash={key:'',items:[],busy:false};
+async function gcalDashEnsure(force){
+  if(!gcalOn()||!gcalValid()||gcalDash.busy)return;
+  const key=curDateStr;
+  if(!force&&gcalDash.key===key)return;
+  gcalDash.busy=true;
+  const from=new Date(key+'T00:00:00'),to=new Date(from);to.setDate(to.getDate()+2);
+  const r=await gcalRequest(from,to);
+  gcalDash.items=r.items||[];gcalDash.key=key;gcalDash.busy=false;
+  try{renderTodoTodayCard();}catch(e){}
+}
+function gcalDashRows(ds){
+  if(!gcalOn()||gcalDash.key!==curDateStr)return [];
+  const g=gcalByDay([new Date(ds+'T00:00:00')],gcalDash.items)[0];
+  const rows=[];
+  g.all.forEach(x=>rows.push({k:-1,lbl:'종일',t:x.t,url:x.url}));
+  g.timed.forEach(x=>rows.push({k:(x.si*10)+SCHED_START_HOUR*60,lbl:x.s+'-'+x.e,t:x.t,url:x.url}));
+  return rows;
+}
+// 모바일 스케줄 탭: 선택한 날이 속한 주의 구글 일정
+let gcalMob={key:'',items:[],busy:false};
+async function gcalMobEnsure(force){
+  gcalUI();
+  if(!gcalOn()||!gcalValid()||gcalMob.busy)return;
+  const mon=schedGetMonday(n3SchedDate(n3SchedSel||todayStr()));mon.setHours(0,0,0,0);
+  const key=localDateStr(mon);
+  if(!force&&gcalMob.key===key)return;
+  gcalMob.busy=true;
+  const to=new Date(mon);to.setDate(to.getDate()+7);
+  const r=await gcalRequest(mon,to);
+  gcalMob.items=r.items||[];gcalMob.key=key;gcalMob.busy=false;
+  gcalErr=r.err||'';
+  gcalUI();
+  try{n3SchedRender();}catch(e){}
 }
 async function gcalEnsure(force){
   if(!gcalOn()||!schedWeekStart){gcalUI();return;}
@@ -9744,29 +9842,19 @@ async function gcalEnsure(force){
   if(!gcalValid()){gcalErr='expired';gcalUI();return;}
   if(gcalBusy)return;
   gcalBusy=true;gcalUI();
-  try{
-    const u='https://www.googleapis.com/calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&maxResults=250'
-      +'&timeMin='+encodeURIComponent(from.toISOString())+'&timeMax='+encodeURIComponent(to.toISOString())
-      +'&fields='+encodeURIComponent('items(id,summary,status,htmlLink,start,end,attendees(self,responseStatus))');
-    const res=await fetch(u,{headers:{Authorization:'Bearer '+gcalToken}});
-    if(res.status===401){gcalExp=0;gcalErr='expired';gcalItems=[];}
-    else if(res.status===403||res.status===404){gcalErr='denied';gcalItems=[];}
-    else if(!res.ok){gcalErr='fail';gcalItems=[];}
-    else{
-      const j=await res.json();
-      gcalItems=(j.items||[]).filter(e=>e.status!=='cancelled'&&!(e.attendees||[]).some(a=>a.self&&a.responseStatus==='declined'));
-      gcalErr='';
-    }
-  }catch(e){gcalErr='fail';gcalItems=[];}
+  const r=await gcalRequest(from,to);
+  if(r.err){gcalErr=r.err;gcalItems=[];}else{gcalItems=r.items;gcalErr='';}
   gcalRange=key; // 실패해도 같은 주를 계속 다시 부르지 않는다(새로고침 버튼으로 재시도)
   gcalBusy=false;gcalUI();renderSchedule();
+  if(force){gcalDashEnsure(true);gcalMobEnsure(true);}
 }
 // 한 주 안의 날짜별 구글 일정: {종일:[...], 시간:[{si,ei,t,s,e,url}]} (si/ei = 10분 칸 번호)
-function gcalByDay(days){
+function gcalByDay(days,items){
+  items=items||gcalItems;
   const out=days.map(()=>({all:[],timed:[]}));
-  if(!gcalOn()||!gcalItems.length)return out;
+  if(!gcalOn()||!items.length)return out;
   const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
-  gcalItems.forEach(it=>{
+  items.forEach(it=>{
     const t=it.summary||'(제목 없음)';
     if(it.start&&it.start.date){
       days.forEach((d,i)=>{const ds=localDateStr(d);if(ds>=it.start.date&&ds<(it.end&&it.end.date||it.start.date+'~'))out[i].all.push({t,url:it.htmlLink});});
@@ -10945,7 +11033,8 @@ window.addEventListener('focus',()=>{mobAutoPullIfDue();});
 var NF_KEY='do_news_seen'; // 이 기기에서 마지막으로 본 안내 id (Drive 동기화 대상 아님)
 var NF_NEWS=[
   {id:'2026-12-21d',date:'12월 21일',items:[
-    {ic:'cal',t:'구글 캘린더 일정 가져오기 (PC 주간 스케줄러)',d:'스케줄러 위쪽의 “구글 캘린더 연결”을 누르면 기본 캘린더 일정이 점선 테두리로 함께 보여요. 보기만 가능하고 수정·삭제는 구글 캘린더에서 해요. 종일 일정은 날짜 아래에 표시돼요.'},
+    {ic:'cal',t:'구글 캘린더 일정이 대시보드 할 일에도 보여요',d:'연결한 구글 캘린더의 오늘·내일 일정이 할 일 목록에 시간순으로 함께 표시돼요. 점선 달력 아이콘이 붙고, 체크·삭제는 없고 누르면 구글 캘린더에서 열려요.'},
+    {ic:'cal',t:'구글 캘린더 일정 가져오기 (PC 주간 스케줄러)',d:'스케줄러 위쪽의 “구글 캘린더 연결”을 누르면 기본 캘린더 일정이 점선 테두리로 함께 보여요. 모바일 스케줄 탭에서도 같은 방법으로 연결하면 날짜별 일정 목록에 Google 표시와 함께 나와요. 보기만 가능하고 수정·삭제는 구글 캘린더에서 해요. 종일 일정은 날짜 아래에 표시돼요.'},
     {ic:'cal',t:'완료한 일정은 회색으로',d:'PC 주간 스케줄러에서 완료 처리한 일정이 회색 배경과 흐린 글자로 보여요.'},
     {ic:'sync',t:'삭제한 일정이 모바일에 남던 문제',d:'PC 주간 스케줄러에서 지운 일정이 다른 기기에서 다시 살아나지 않도록 고쳤어요.'},
     {ic:'bell',t:'할 일이 시간순으로 정렬돼요',d:'PC 대시보드의 오늘·내일 할 일이 앞에 적은 시간(예: 13:30-15:30) 순서로 보여요. 시간이 없는 할 일은 입력한 순서대로 아래에 있어요.'},
