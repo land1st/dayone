@@ -3229,6 +3229,11 @@ body.dark #page-schedule{--sc-vac:rgba(142,162,255,.16);--sc-vacbg:rgba(142,162,
 #page-schedule .sched-col-head{border-top:none;border-right:none;font-family:inherit;cursor:pointer;margin:0;transition:background .12s;justify-content:flex-start;}
 #page-schedule .sched-col-head:hover{background:var(--surface2);}
 #page-schedule .sched-col-head:focus-visible{outline:2px solid var(--sc-vtx);outline-offset:-2px;}
+#page-schedule .sched-col-head::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 8px);transform:translate(-50%,-4px);background:var(--text);color:var(--card);font-size:12px;font-weight:600;letter-spacing:-.01em;line-height:1;white-space:nowrap;padding:9px 12px;border-radius:9px;box-shadow:0 8px 22px rgba(20,20,30,.2);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:8;}
+#page-schedule .sched-col-head::before{content:'';position:absolute;left:50%;top:calc(100% + 3px);width:10px;height:10px;background:var(--text);transform:translate(-50%,-4px) rotate(45deg);border-radius:2px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:8;}
+#page-schedule .sched-col-head:hover::after,#page-schedule .sched-col-head:focus-visible::after{opacity:1;transform:translate(-50%,0);transition-delay:.25s;}
+#page-schedule .sched-col-head:hover::before,#page-schedule .sched-col-head:focus-visible::before{opacity:1;transform:translate(-50%,0) rotate(45deg);transition-delay:.25s;}
+@media(prefers-reduced-motion:reduce){#page-schedule .sched-col-head::after,#page-schedule .sched-col-head::before{transition:none;}}
 #page-schedule .sch-daterow{display:flex;align-items:center;justify-content:center;gap:6px;}
 #page-schedule .sch-vac-tag{font-size:11px;font-weight:700;letter-spacing:-.01em;line-height:18px;padding:0 7px;border-radius:9px;background:var(--sc-vbg);color:var(--sc-vtx);}
 #page-schedule .sched-cell.vac,#page-schedule .sched-cell.vac.tdy{background:repeating-linear-gradient(135deg,transparent 0 7px,var(--sc-vac) 7px 8px),var(--sc-vacbg);}
@@ -3238,6 +3243,34 @@ body.dark #page-schedule{--sc-vac:rgba(142,162,255,.16);--sc-vacbg:rgba(142,162,
 .sched-kind-seg button.on{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(20,20,30,.12);}
 .sched-kind-seg button:focus-visible{outline:2px solid #2D4BE0;outline-offset:1px;}
 }
+</style>
+<style id="n3-chip-style">
+#mob-root .n3-mc{margin-top:12px;}
+#mob-root .n3-mc-pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 12px;border-radius:22px;border:1.4px dashed var(--n-ring,#C7C7CC);background:var(--n-card);color:var(--n-t2);font-family:inherit;font-size:15px;font-weight:600;letter-spacing:-.2px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s;}
+#mob-root .n3-mc-pill:active{background:var(--n-track);}
+#mob-root .n3-mc-pill.done{border:1.4px solid transparent;background:var(--n-indbg);color:var(--n-ind);font-weight:700;}
+#mob-root .n3-mc-pill.open{border-color:var(--n-ind);}
+#mob-root .n3-mc-ic{display:flex;align-items:center;justify-content:center;width:24px;height:24px;}
+#mob-root .n3-mc-pick{margin-top:10px;background:var(--n-card);border-radius:18px;padding:14px 12px 10px;}
+#mob-root .n3-mc-pick[hidden]{display:none;}
+#mob-root .n3-mc-pick.pop{animation:n3-mc-pop .4s cubic-bezier(.34,1.5,.64,1) both;transform-origin:24px 0;}
+@keyframes n3-mc-pop{0%{opacity:0;transform:translateY(-8px) scale(.94);}100%{opacity:1;transform:none;}}
+#mob-root .n3-mc-pick .n3-pick-t{margin:0 4px 10px;}
+@media(prefers-reduced-motion:reduce){#mob-root .n3-mc-pick.pop{animation:none;}}
+/* 공부 · 운동: 한 줄로 작게 */
+#mob-root .n3-two{gap:10px;}
+#mob-root .n3-two .n3-mini{display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:64px;}
+#mob-root .n3-mini-i{display:flex;color:var(--n-ind);flex-shrink:0;}
+#mob-root .n3-mini-i svg{width:22px;height:22px;}
+#mob-root .n3-mini-t{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1;}
+#mob-root .n3-mini-l{display:flex;align-items:baseline;gap:5px;font-size:12px;min-width:0;}
+#mob-root .n3-mini-l b{font-weight:600;color:var(--n-t2);white-space:nowrap;}
+#mob-root .n3-mini-l .n3-mini-sub{margin:0;font-size:12px;min-width:0;}
+#mob-root .n3-mini-l .n3-mini-sub::before{content:'· ';}
+#mob-root .n3-mini-l .n3-mini-sub:empty{display:none;}
+#mob-root .n3-two .n3-big{font-size:21px;letter-spacing:-.6px;line-height:1.2;}
+#mob-root .n3-two .n3-big small{font-size:12px;margin-left:2px;}
+#mob-root .n3-two .n3-mini-g{height:32px;width:34px;margin:0;gap:2px;flex:none;}
 </style>
 </head>
 <body>
@@ -4083,17 +4116,16 @@ body.dark #page-schedule{--sc-vac:rgba(142,162,255,.16);--sc-vacbg:rgba(142,162,
 <div class="n3-head" id="mob-header">
   <div class="n3-avatar" id="mob-avatar" onclick="mobOpenDrawer()" role="button" tabindex="0" aria-label="프로필 열기">🙂</div>
   <div><div class="n3-head-d" id="n3-date"></div><div class="n3-head-g" id="m2-greet">안녕하세요</div></div>
-  <button class="n3-gear" onclick="mobGoPage('settings')" aria-label="설정"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+  <button class="n3-gear" onclick="mobGoPage('settings')" aria-label="설정"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </div>
 
 <!-- ── 스크롤 영역 ── -->
 <div class="mob-scroll" id="mob-scroll">
 
-  <!-- 주간 기분 -->
-  <div class="n3-card n3-hl" id="n3-mood-card">
-    <div class="n3-card-h"><span class="n3-card-t">이번 주 기분</span><span class="n3-card-s">탭해서 기록</span></div>
-    <div class="n3-week" id="n3-week"></div>
-    <div class="n3-pick" id="n3-pick" style="display:none;"></div>
+  <!-- 기분 칩 (눌러서 펼치기) -->
+  <div class="n3-mc" id="n3-mc">
+    <button type="button" class="n3-mc-pill" id="n3-mc-pill" onclick="mobMoodChipToggle()" aria-expanded="false" aria-controls="n3-mc-pick"><span class="n3-mc-ic" id="n3-mc-ic"></span><span id="n3-mc-tx">오늘 기분 기록하기</span></button>
+    <div class="n3-mc-pick" id="n3-mc-pick" role="group" aria-label="기분 고르기" hidden></div>
   </div>
 
   <!-- 오늘의 현황 (한 줄) -->
@@ -4105,19 +4137,17 @@ body.dark #page-schedule{--sc-vac:rgba(142,162,255,.16);--sc-vacbg:rgba(142,162,
     </button>
   </div>
 
-  <!-- 공부 · 운동 -->
+  <!-- 공부 · 운동 (한 줄로 작게, 이번 주 막대는 오른쪽) -->
   <div class="n3-two">
     <button class="n3-card n3-mini n3-btn" id="mob-tile-study" onclick="mobTileStudyTap()" aria-label="공부 기록 보기">
-      <div class="n3-card-h" style="margin-bottom:0;"><span class="n3-card-t">공부</span><span class="n3-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5v-15z"/><path d="M4 20.5A2.5 2.5 0 016.5 18H20v3H6.5"/></svg></span></div>
-      <div class="n3-mini-g" id="n3-study-bars" aria-hidden="true"></div>
-      <div class="n3-big"><span id="mob-tile-study-val">0</span><small>분</small></div>
-      <div class="n3-mini-sub" id="m2-study-sub">기록 없음</div>
+      <span class="n3-mini-i" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5v-15z"/><path d="M4 20.5A2.5 2.5 0 016.5 18H20v3H6.5"/></svg></span>
+      <span class="n3-mini-t"><span class="n3-mini-l"><b>공부</b><span class="n3-mini-sub" id="m2-study-sub"></span></span><span class="n3-big"><span id="mob-tile-study-val">0</span><small>분</small></span></span>
+      <span class="n3-mini-g" id="n3-study-bars" aria-hidden="true"></span>
     </button>
     <button class="n3-card n3-mini n3-btn" id="mob-tile-ex" onclick="mobTileExTap()" aria-label="운동 기록 보기">
-      <div class="n3-card-h" style="margin-bottom:0;"><span class="n3-card-t">운동</span><span class="n3-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2M19 12h2M5 8v8M19 8v8M8 6v12M16 6v12M8 12h8"/></svg></span></div>
-      <div class="n3-mini-g" id="n3-ex-bars" aria-hidden="true"></div>
-      <div class="n3-big"><span id="mob-tile-ex-val">0</span><small>분</small></div>
-      <div class="n3-mini-sub" id="m2-ex-sub">기록 없음</div>
+      <span class="n3-mini-i" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2M19 12h2M5 8v8M19 8v8M8 6v12M16 6v12M8 12h8"/></svg></span>
+      <span class="n3-mini-t"><span class="n3-mini-l"><b>운동</b><span class="n3-mini-sub" id="m2-ex-sub"></span></span><span class="n3-big"><span id="mob-tile-ex-val">0</span><small>분</small></span></span>
+      <span class="n3-mini-g" id="n3-ex-bars" aria-hidden="true"></span>
     </button>
   </div>
 
@@ -7944,7 +7974,7 @@ function mobRenderHero(d,habits){
   const exEl=document.getElementById('mob-tile-ex-val');
   if(exEl)exEl.textContent=exMin||0;
   const exSubEl=document.getElementById('m2-ex-sub');
-  if(exSubEl)exSubEl.textContent=exSessions.length?(exSessions[0].type||'운동')+(exSessions[0].place?(' · '+exSessions[0].place):''):'기록 없음';
+  if(exSubEl)exSubEl.textContent=exSessions.length?(exSessions[0].type||'운동')+(exSessions[0].place?(' · '+exSessions[0].place):''):'';
 
   // 공부 타일
   const studySessions=d.study||[];
@@ -7952,7 +7982,7 @@ function mobRenderHero(d,habits){
   const studyEl=document.getElementById('mob-tile-study-val');
   if(studyEl)studyEl.textContent=studyMin||0;
   const studySubEl=document.getElementById('m2-study-sub');
-  if(studySubEl)studySubEl.textContent=studySessions.length?(studySessions[0].subject||studySessions[0].content||'공부'):'기록 없음';
+  if(studySubEl)studySubEl.textContent=studySessions.length?(studySessions[0].subject||studySessions[0].content||'공부'):'';
   n3RenderMiniBars();
 }
 
@@ -8938,36 +8968,46 @@ function n3DateLbl(ds){
   return (d.getMonth()+1)+'월 '+d.getDate()+'일 '+N3_DAYS[d.getDay()]+'요일';
 }
 
-// ── 주간 기분 ──
-let n3PickDs=null;
+// ── 기분 칩 (인사말 아래) ──
+let n3MoodOpen=false;
+const N3_MC_LINE='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5h7"/><path d="M8.5 9.5h.01M15.5 9.5h.01"/></svg>';
 function mobRenderWeekMood(){
-  const wrap=document.getElementById('n3-week');
   const dateEl=document.getElementById('n3-date');
   if(dateEl)dateEl.textContent=n3DateLbl(curDateStr);
-  if(!wrap)return;
-  const all=getAllData(),today=todayStr();
-  wrap.innerHTML=n3WeekDates().map((ds,i)=>{
-    const dd=all[ds]||{};
-    const v=dd.mood||dd.diaryMood||0;
-    const lab=`<span class="n3-wk-d${ds===curDateStr?' cur':''}">${N3_DAYS[i]}</span>`;
-    if(ds>today)return `<div class="n3-wk"><span class="n3-wk-e"></span>${lab}</div>`;
-    const face=v?n3Face(v,34):'<span class="n3-wk-n"></span>';
-    return `<div class="n3-wk"><button class="n3-wk-b${n3PickDs===ds?' sel':''}" onclick="mobMoodPick('${ds}')" aria-label="${N3_DAYS[i]}요일 기분 ${v?N3_MOOD_LABEL[v]:'기록 없음'}, 눌러서 변경">${face}</button>${lab}</div>`;
-  }).join('');
-  const pk=document.getElementById('n3-pick');
+  const pill=document.getElementById('n3-mc-pill');
+  if(!pill)return;
+  const dd=getAllData()[curDateStr]||{};
+  const v=dd.mood||dd.diaryMood||0;
+  const isToday=curDateStr===todayStr();
+  const who=isToday?'오늘':'이날';
+  const ic=document.getElementById('n3-mc-ic'),tx=document.getElementById('n3-mc-tx');
+  pill.classList.toggle('done',v>0);
+  pill.classList.toggle('open',n3MoodOpen);
+  pill.setAttribute('aria-expanded',n3MoodOpen?'true':'false');
+  if(v){
+    if(ic)ic.innerHTML=n3Face(v,24);
+    if(tx)tx.textContent=who+'은 '+N3_MOOD_LABEL[v];
+    pill.setAttribute('aria-label',who+' 기분 '+N3_MOOD_LABEL[v]+', 눌러서 바꾸기');
+  }else{
+    if(ic)ic.innerHTML=N3_MC_LINE;
+    if(tx)tx.textContent=who+' 기분 기록하기';
+    pill.setAttribute('aria-label',who+' 기분 기록하기');
+  }
+  const pk=document.getElementById('n3-mc-pick');
   if(!pk)return;
-  if(!n3PickDs){pk.style.display='none';pk.innerHTML='';return;}
-  const cur=(all[n3PickDs]||{}).mood||(all[n3PickDs]||{}).diaryMood||0;
-  pk.style.display='block';
-  pk.innerHTML=`<div class="n3-pick-t">${n3DateLbl(n3PickDs)} 기분</div><div class="n3-pick-r">`+
-    [5,4,3,2,1].map(v=>`<button class="n3-pick-b${cur===v?' sel':''}" onclick="mobMoodSet('${n3PickDs}',${v})" aria-label="${N3_MOOD_LABEL[v]}"><i>${n3Face(v,40)}</i><span>${N3_MOOD_LABEL[v]}</span></button>`).join('')+'</div>';
+  if(!n3MoodOpen){pk.hidden=true;pk.innerHTML='';return;}
+  const wasHidden=pk.hidden;
+  pk.hidden=false;
+  pk.innerHTML='<div class="n3-pick-t">'+n3DateLbl(curDateStr)+' 기분은 어때요?</div><div class="n3-pick-r">'+
+    [5,4,3,2,1].map(x=>`<button class="n3-pick-b${v===x?' sel':''}" onclick="mobMoodSet('${curDateStr}',${x})" aria-label="${N3_MOOD_LABEL[x]}"><i>${n3Face(x,40)}</i><span>${N3_MOOD_LABEL[x]}</span></button>`).join('')+'</div>';
+  if(wasHidden){pk.classList.remove('pop');void pk.offsetWidth;pk.classList.add('pop');}
 }
-function mobMoodPick(ds){n3PickDs=(n3PickDs===ds)?null:ds;mobRenderWeekMood();}
+function mobMoodChipToggle(){n3MoodOpen=!n3MoodOpen;mobRenderWeekMood();}
 function mobMoodSet(ds,v){
   const d=getDayData(ds);
   d.mood=(d.mood===v)?0:v; // 같은 기분을 다시 누르면 해제 (PC 사이드바 기분과 같은 동작)
   saveDayData(ds,d);
-  n3PickDs=null;
+  n3MoodOpen=false;
   mobRenderWeekMood();
   try{if(ds===curDateStr)renderSidebarMood(d.mood||0);}catch(e){}
   try{mobRenderMoodTiles();}catch(e){}
@@ -8989,7 +9029,7 @@ function n3RenderMiniBars(){
     const mx=Math.max(1,...vals.map(v=>v||0));
     el.innerHTML=vals.map((v,i)=>{
       if(v==null)return '<i class="fut"></i>';
-      const h=v?Math.max(8,Math.round(v/mx*46)):4;
+      const h=v?Math.max(6,Math.round(v/mx*32)):4;
       const cls=dates[i]===curDateStr?'cur':(v?'dim':'zero');
       return `<i class="${cls}" style="height:${h}px"></i>`;
     }).join('');
@@ -9616,7 +9656,7 @@ function renderSchedule(){
     else if(i===6)cls+=' sun';
     const isVac=vac.has(ds);
     if(isVac)cls+=' vac';
-    html+='<button type="button" class="'+cls+'" data-date="'+ds+'" aria-pressed="'+isVac+'" aria-label="'+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+dowNames[i]+'요일, '+(isVac?'휴가 해제하기':'휴가로 표시하기')+'" title="'+(isVac?'눌러서 휴가 해제':'눌러서 휴가로 표시')+'" style="grid-column:'+(i+2)+';grid-row:1;"><span class="sch-dow">'+dowNames[i]+'</span><span class="sch-daterow"><span class="sch-date">'+d.getDate()+'</span>'+(isVac?'<span class="sch-vac-tag">휴가</span>':'')+'</span></button>';
+    html+='<button type="button" class="'+cls+'" data-date="'+ds+'" aria-pressed="'+isVac+'" aria-label="'+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+dowNames[i]+'요일, '+(isVac?'휴가 해제하기':'휴가로 표시하기')+'" data-tip="'+(isVac?'클릭하면 휴가가 해제돼요':'클릭하면 이 날이 휴가로 표시돼요')+'" style="grid-column:'+(i+2)+';grid-row:1;"><span class="sch-dow">'+dowNames[i]+'</span><span class="sch-daterow"><span class="sch-date">'+d.getDate()+'</span>'+(isVac?'<span class="sch-vac-tag">휴가</span>':'')+'</span></button>';
   });
 
   slots.forEach((t,si)=>{
@@ -10716,8 +10756,11 @@ window.addEventListener('focus',()=>{mobAutoPullIfDue();});
 'use strict';
 var NF_KEY='do_news_seen'; // 이 기기에서 마지막으로 본 안내 id (Drive 동기화 대상 아님)
 var NF_NEWS=[
+  {id:'2026-12-21d',date:'12월 21일',items:[
+    {ic:'face',t:'오늘 화면이 더 가벼워졌어요',d:'큰 기분 카드가 인사말 아래 작은 “오늘 기분 기록하기” 버튼으로 바뀌었어요. 누르면 기분 고르는 창이 펼쳐지고, 고른 뒤에는 오늘 기분이 버튼에 남아요.'},
+    {ic:'spark',t:'공부·운동 카드가 한 줄로',d:'공부와 운동 카드가 낮아지고, 이번 주 막대 그래프는 오른쪽에 작게 보여요. 설정 아이콘도 톱니바퀴로 바꿨어요.'}]},
   {id:'2026-12-21c',date:'12월 21일',items:[
-    {ic:'cal',t:'주간 스케줄러에 휴가 표시',d:'날짜 머리를 누르면 그날이 “휴가”로 표시되고 시간표 전체에 연한 빗금이 생겨요. 다시 누르면 해제돼요. 일정 추가 창에서 “휴가(종일)”를 고르면 시작일과 종료일로 여러 날을 한 번에 지정할 수 있어요.'}]},
+    {ic:'cal',t:'주간 스케줄러에 휴가 표시',d:'날짜 머리에 마우스를 올리면 안내가 나오고, 누르면 그날이 “휴가”로 표시되고 시간표 전체에 연한 빗금이 생겨요. 다시 누르면 해제돼요. 일정 추가 창에서 “휴가(종일)”를 고르면 시작일과 종료일로 여러 날을 한 번에 지정할 수 있어요.'}]},
   {id:'2026-12-21b',date:'12월 21일',items:[
     {ic:'cal',t:'주간 스케줄러 새 디자인',d:'일정이 배경색 없이 테두리만 보이고, 우선순위는 왼쪽 색 점(높음 빨강·보통 노랑·낮음 파랑)으로 알려줘요. 대시보드와 같은 분위기로 정리했어요.'},
     {ic:'spark',t:'일정을 끌어서 옮기기',d:'일정을 잡고 끌면 다른 시간이나 다른 요일로 옮겨져요. 10분 단위로 맞춰지고, 놓기 전에 들어갈 자리가 점선으로 미리 보여요.'},
@@ -10762,7 +10805,7 @@ var NF_NEWS=[
     {ic:'face',t:'이번 주 기분',d:'오늘 화면에서 한 주의 기분을 아이콘으로 기록해요.'}]}
 ];
 var NF_GUIDE_M=[
-  {t:'오늘',s:['이번 주 기분에서 날짜를 눌러 그날 기분을 기록해요.','습관은 이름 옆 원을 눌러 완료로 표시해요.','공부·운동 카드를 누르면 기록을 보고 추가할 수 있어요.','메모는 입력창에 적고 + 를 눌러 저장해요.','데일리노트 카드의 + 로 문장을 남기고, 전체 기록 보기에서 날짜별로 모아 봐요.']},
+  {t:'오늘',s:['인사말 아래 “오늘 기분 기록하기”를 눌러 기분을 기록해요. 지난 날 기분은 일기를 쓸 때 날짜를 골라 남겨요.','습관은 이름 옆 원을 눌러 완료로 표시해요.','공부·운동 카드를 누르면 기록을 보고 추가할 수 있어요.','메모는 입력창에 적고 + 를 눌러 저장해요.','데일리노트 카드의 + 로 문장을 남기고, 전체 기록 보기에서 날짜별로 모아 봐요.']},
   {t:'스케줄',s:['오른쪽 위 + 로 일정을 추가해요.','일정 오른쪽 원을 눌러 완료로 표시해요.','일정을 눌러 수정하고, 완료·미룸·취소 상태를 바꿔요.','위쪽 스위치로 스케줄과 타임라인을 전환해요.','할 일은 아래 카드에서 추가해요.']},
   {t:'기록',s:['달력에서 날짜를 눌러 그날 기록한 내용을 확인해요.']},
   {t:'일기',s:['오른쪽 위 버튼으로 새 일기를 써요.','화살표로 달을 넘겨 한 달 단위 목록을 봐요.','검색 창에서 일기와 메모를 한 번에 찾아요.']},
