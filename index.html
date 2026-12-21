@@ -3222,6 +3222,23 @@ body.dark .sched-snack button{background:rgba(0,0,0,.12);}
 @media(prefers-reduced-motion:reduce){.sched-snack{transition:opacity .01s;}#page-schedule .sched-event,#page-schedule .se-x{transition:none;}}
 }
 </style>
+<style id="sched-vac-style">
+@media(min-width:681px){
+#page-schedule{--sc-vac:rgba(45,75,224,.14);--sc-vacbg:rgba(45,75,224,.035);--sc-vtx:#2D4BE0;--sc-vbg:#E8ECFC;}
+body.dark #page-schedule{--sc-vac:rgba(142,162,255,.16);--sc-vacbg:rgba(142,162,255,.05);--sc-vtx:#8EA2FF;--sc-vbg:rgba(142,162,255,.16);}
+#page-schedule .sched-col-head{border-top:none;border-right:none;font-family:inherit;cursor:pointer;margin:0;transition:background .12s;justify-content:flex-start;}
+#page-schedule .sched-col-head:hover{background:var(--surface2);}
+#page-schedule .sched-col-head:focus-visible{outline:2px solid var(--sc-vtx);outline-offset:-2px;}
+#page-schedule .sch-daterow{display:flex;align-items:center;justify-content:center;gap:6px;}
+#page-schedule .sch-vac-tag{font-size:11px;font-weight:700;letter-spacing:-.01em;line-height:18px;padding:0 7px;border-radius:9px;background:var(--sc-vbg);color:var(--sc-vtx);}
+#page-schedule .sched-cell.vac,#page-schedule .sched-cell.vac.tdy{background:repeating-linear-gradient(135deg,transparent 0 7px,var(--sc-vac) 7px 8px),var(--sc-vacbg);}
+#page-schedule .sched-cell.vac:hover{background:repeating-linear-gradient(135deg,transparent 0 7px,var(--sc-vac) 7px 8px),var(--surface2);}
+.sched-kind-seg{display:flex;gap:4px;padding:3px;border-radius:11px;background:var(--surface2);}
+.sched-kind-seg button{flex:1;height:32px;border:none;border-radius:8px;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--text2);cursor:pointer;transition:background .12s,color .12s;}
+.sched-kind-seg button.on{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(20,20,30,.12);}
+.sched-kind-seg button:focus-visible{outline:2px solid #2D4BE0;outline-offset:1px;}
+}
+</style>
 </head>
 <body>
 
@@ -4849,15 +4866,25 @@ body.dark .sched-snack button{background:rgba(0,0,0,.12);}
   <div class="modal" style="width:380px;" onclick="event.stopPropagation()">
     <button class="modal-close" onclick="closeModal('modal-schedule')">×</button>
     <div class="modal-title" id="sched-modal-title">일정 추가</div>
-    <div class="form-row">
+    <div class="form-row" id="sched-kind-row">
+      <div class="sched-kind-seg" role="group" aria-label="추가할 종류">
+        <button type="button" id="sched-kind-ev" class="on" onclick="schedSetKind('event')">일정</button>
+        <button type="button" id="sched-kind-vac" onclick="schedSetKind('vacation')">휴가 (종일)</button>
+      </div>
+    </div>
+    <div class="form-row sk-ev">
       <label class="form-lbl">제목</label>
       <input class="form-input" id="sched-inp-title" type="text" maxlength="30" placeholder="예: 생물학 수업">
     </div>
     <div class="form-row">
-      <label class="form-lbl">날짜</label>
-      <input class="form-input" id="sched-inp-date" type="date">
+      <label class="form-lbl" id="sched-date-lbl">날짜</label>
+      <input class="form-input" id="sched-inp-date" type="date" onchange="if(schedKind==='vacation'){const e=document.getElementById('sched-inp-date2');if(!e.value||e.value<this.value)e.value=this.value;}">
     </div>
-    <div class="form-row" style="display:flex;gap:10px;">
+    <div class="form-row sk-vac" style="display:none;">
+      <label class="form-lbl">종료일</label>
+      <input class="form-input" id="sched-inp-date2" type="date">
+    </div>
+    <div class="form-row sk-ev" style="display:flex;gap:10px;">
       <div style="flex:1;">
         <label class="form-lbl">시작 시간</label>
         <input class="form-input" id="sched-inp-start" type="time" step="600">
@@ -4867,7 +4894,7 @@ body.dark .sched-snack button{background:rgba(0,0,0,.12);}
         <input class="form-input" id="sched-inp-end" type="time" step="600">
       </div>
     </div>
-    <div class="form-row">
+    <div class="form-row sk-ev">
       <label class="form-lbl">우선순위</label>
       <div style="display:flex;gap:8px;">
         <button class="sched-prio-btn" id="sched-prio-high" onclick="schedSetPriority('high')">높음</button>
@@ -7637,7 +7664,7 @@ function closeDrawerOnDim(e){if(e.target===document.getElementById('drawer-overl
 
 // ── DATA OPS ──
 function exportData(){
-  const data={habits:getHabits(),records:getAllData(),schedule:getScheduleEvents()};
+  const data={habits:getHabits(),records:getAllData(),schedule:getScheduleEvents(),vacation:getVacationDays()};
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);const a=document.createElement('a');
   a.href=url;a.download='dayone_backup.json';a.click();URL.revokeObjectURL(url);toast('내보내기 완료');
@@ -8487,6 +8514,7 @@ function mobDoImport(e){
       if(parsed.habits)saveHabits(parsed.habits);
       if(parsed.records){saveAllData(parsed.records);Object.keys(parsed.records).forEach(markDirty);schedulePush(true);}
       if(Array.isArray(parsed.schedule))saveScheduleEvents(parsed.schedule);
+      if(Array.isArray(parsed.vacation))saveVacationDays(parsed.vacation);
       loadDay(curDateStr);
       if(window.innerWidth<=680)mobRender();
       else{
@@ -9503,6 +9531,7 @@ function deleteDday(idx){
 }
 
 // ── 주간 스케줄러 (PC 전용) ──
+const SCHED_HEAD_H=56;
 const SCHED_START_HOUR=4;   // 04:00 부터
 const SCHED_END_HOUR=24;    // 24:00 까지
 let schedWeekStart=null;    // 현재 표시중인 주의 월요일 (Date)
@@ -9511,6 +9540,8 @@ let schedCurrentPriority='medium';
 let schedScrolled=false;
 
 function getScheduleEvents(){try{return JSON.parse(localStorage.getItem('do_schedule')||'[]');}catch(e){return [];}}
+function getVacationDays(){try{const a=JSON.parse(localStorage.getItem('do_vacation')||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
+function saveVacationDays(arr){localStorage.setItem('do_vacation',JSON.stringify(Array.from(new Set(arr)).sort()));if(!gApplyingRemote){markDirty('__misc');schedulePush(true);}}
 function saveScheduleEvents(arr){localStorage.setItem('do_schedule',JSON.stringify(arr));if(!gApplyingRemote){markDirty('__misc');schedulePush(true);}}
 
 function schedGetMonday(d){
@@ -9568,6 +9599,7 @@ function renderSchedule(){
     days.push(d);
   }
   const todayKey=localDateStr(new Date());
+  const vac=new Set(getVacationDays());
 
   const rangeLbl=document.getElementById('sched-range-lbl');
   if(rangeLbl){
@@ -9582,7 +9614,9 @@ function renderSchedule(){
     if(ds===todayKey)cls+=' today';
     else if(i===5)cls+=' sat';
     else if(i===6)cls+=' sun';
-    html+='<div class="'+cls+'" style="grid-column:'+(i+2)+';grid-row:1;"><span class="sch-dow">'+dowNames[i]+'</span><span class="sch-date">'+d.getDate()+'</span></div>';
+    const isVac=vac.has(ds);
+    if(isVac)cls+=' vac';
+    html+='<button type="button" class="'+cls+'" data-date="'+ds+'" aria-pressed="'+isVac+'" aria-label="'+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+dowNames[i]+'요일, '+(isVac?'휴가 해제하기':'휴가로 표시하기')+'" title="'+(isVac?'눌러서 휴가 해제':'눌러서 휴가로 표시')+'" style="grid-column:'+(i+2)+';grid-row:1;"><span class="sch-dow">'+dowNames[i]+'</span><span class="sch-daterow"><span class="sch-date">'+d.getDate()+'</span>'+(isVac?'<span class="sch-vac-tag">휴가</span>':'')+'</span></button>';
   });
 
   slots.forEach((t,si)=>{
@@ -9594,7 +9628,7 @@ function renderSchedule(){
     const ds=localDateStr(d);
     slots.forEach((t,si)=>{
       const k=si%6;
-      html+='<div class="sched-cell'+(k===5?' hr':(k===2?' hf':''))+(ds===todayKey?' tdy':'')+'" style="grid-column:'+(di+2)+';grid-row:'+(si+2)+';" onclick="openScheduleModal(\''+ds+'\',\''+t+'\')"></div>';
+      html+='<div class="sched-cell'+(k===5?' hr':(k===2?' hf':''))+(ds===todayKey?' tdy':'')+(vac.has(ds)?' vac':'')+'" style="grid-column:'+(di+2)+';grid-row:'+(si+2)+';" onclick="openScheduleModal(\''+ds+'\',\''+t+'\')"></div>';
     });
   });
 
@@ -9619,7 +9653,7 @@ function renderSchedule(){
 
   const sc=grid.parentElement;const st=sc?sc.scrollTop:0;
   grid.innerHTML=html;
-  grid.style.gridTemplateRows='34px repeat('+slots.length+',10px)';
+  grid.style.gridTemplateRows=SCHED_HEAD_H+'px repeat('+slots.length+',10px)';
   if(sc){
     if(!schedScrolled){schedScrolled=true;sc.scrollTop=(7-SCHED_START_HOUR)*60;}
     else sc.scrollTop=st;
@@ -9637,6 +9671,7 @@ function schedSetPriority(p){
 
 function openScheduleModal(dateStr,timeStr){
   schedEditingId=null;
+  document.getElementById('sched-kind-row').style.display='';
   document.getElementById('sched-modal-title').textContent='일정 추가';
   document.getElementById('sched-inp-title').value='';
   document.getElementById('sched-inp-date').value=dateStr||localDateStr(new Date());
@@ -9645,6 +9680,8 @@ function openScheduleModal(dateStr,timeStr){
   document.getElementById('sched-inp-end').value=schedAddMinutes(startVal,30);
   schedSetPriority('medium');
   document.getElementById('sched-btn-delete').style.display='none';
+  document.getElementById('sched-inp-date2').value='';
+  schedSetKind('event');
   document.getElementById('modal-schedule').classList.add('open');
 }
 
@@ -9652,6 +9689,8 @@ function editScheduleEvent(id){
   const ev=getScheduleEvents().find(e=>e.id===id);
   if(!ev)return;
   schedEditingId=id;
+  document.getElementById('sched-kind-row').style.display='none';
+  schedSetKind('event');
   document.getElementById('sched-modal-title').textContent='일정 수정';
   document.getElementById('sched-inp-title').value=ev.title;
   document.getElementById('sched-inp-date').value=ev.date;
@@ -9663,6 +9702,7 @@ function editScheduleEvent(id){
 }
 
 function schedSave(){
+  if(schedKind==='vacation'&&!schedEditingId){schedSaveVacation();return;}
   const title=document.getElementById('sched-inp-title').value.trim();
   const date=document.getElementById('sched-inp-date').value;
   const start=document.getElementById('sched-inp-start').value;
@@ -9695,6 +9735,41 @@ function schedDeleteCurrent(){
   const id=schedEditingId;
   closeModal('modal-schedule');
   schedQuickDelete(id);
+}
+
+// ── 휴가(종일) ──
+function schedDayLabel(ds){const d=new Date(ds+'T00:00:00');return (d.getMonth()+1)+'월 '+d.getDate()+'일';}
+function schedToggleVacation(ds){
+  const before=getVacationDays();
+  const on=before.indexOf(ds)<0;
+  saveVacationDays(on?before.concat([ds]):before.filter(x=>x!==ds));
+  renderSchedule();
+  schedSnack(schedDayLabel(ds)+(on?'을 휴가로 표시했어요':' 휴가를 해제했어요'),()=>{saveVacationDays(before);renderSchedule();});
+}
+let schedKind='event';
+function schedSetKind(k){
+  schedKind=k;
+  document.querySelectorAll('#modal-schedule .sk-ev').forEach(el=>el.style.display=(k==='event')?'':'none');
+  document.querySelectorAll('#modal-schedule .sk-vac').forEach(el=>el.style.display=(k==='vacation')?'':'none');
+  document.getElementById('sched-kind-ev').classList.toggle('on',k==='event');
+  document.getElementById('sched-kind-vac').classList.toggle('on',k==='vacation');
+  document.getElementById('sched-date-lbl').textContent=(k==='vacation')?'시작일':'날짜';
+  document.getElementById('sched-modal-title').textContent=schedEditingId?'일정 수정':(k==='vacation'?'휴가 추가':'일정 추가');
+  const d1=document.getElementById('sched-inp-date'),d2=document.getElementById('sched-inp-date2');
+  if(k==='vacation'&&d2&&(!d2.value||d2.value<d1.value))d2.value=d1.value;
+}
+function schedSaveVacation(){
+  const a=document.getElementById('sched-inp-date').value,b=document.getElementById('sched-inp-date2').value||a;
+  if(!a){toast('시작일을 선택하세요');return;}
+  if(b<a){toast('종료일은 시작일보다 빠를 수 없습니다');return;}
+  const days=[];
+  const cur=new Date(a+'T00:00:00'),end=new Date(b+'T00:00:00');
+  while(cur<=end&&days.length<92){days.push(localDateStr(cur));cur.setDate(cur.getDate()+1);}
+  const before=getVacationDays();
+  saveVacationDays(before.concat(days));
+  closeModal('modal-schedule');
+  renderSchedule();
+  schedSnack((days.length>1?schedDayLabel(a)+' – '+schedDayLabel(days[days.length-1]):schedDayLabel(a))+' 휴가를 추가했어요',()=>{saveVacationDays(before);renderSchedule();});
 }
 
 // ── 되돌리기 알림 ──
@@ -9736,7 +9811,7 @@ function schedDragTarget(e){
   const colW=(gr.width-54)/7;
   const slotsN=(SCHED_END_HOUR-SCHED_START_HOUR)*6;
   const col=Math.max(0,Math.min(6,Math.floor((e.clientX-gr.left-54)/colW)));
-  let row=Math.floor((e.clientY-gr.top-34)/10)-schedDrag.grabRows;
+  let row=Math.floor((e.clientY-gr.top-SCHED_HEAD_H)/10)-schedDrag.grabRows;
   row=Math.max(0,Math.min(slotsN-schedDrag.span,row));
   const startMin=SCHED_START_HOUR*60+row*10;
   const d=new Date(schedWeekStart);d.setDate(d.getDate()+col);
@@ -9754,6 +9829,8 @@ function schedInitDrag(){
   if(!grid||grid._dragInit)return;
   grid._dragInit=true;
   grid.addEventListener('click',e=>{
+    const head=e.target.closest('.sched-col-head[data-date]');
+    if(head){schedToggleVacation(head.dataset.date);return;}
     const del=e.target.closest('[data-del]');
     if(del){e.stopPropagation();schedQuickDelete(del.dataset.del);}
   });
@@ -10446,6 +10523,7 @@ function applyRemoteData(remote){
       localSched.forEach(e=>{if(!remoteIds.has(e.id))mergedSched.push(e);});
       saveScheduleEvents(mergedSched);
     }
+    if(Array.isArray(remote.vacation)&&!dirty.misc){try{localStorage.setItem('do_vacation',JSON.stringify(remote.vacation));}catch(e){}}
     if(remote.dark)localStorage.setItem('do_dark',remote.dark);
     if(remote.theme&&remote.theme.k&&(remote.theme.t||0)>(n3GetTheme().t||0)){localStorage.setItem('do_theme',JSON.stringify(remote.theme));n3ApplyTheme();}
   }finally{gApplyingRemote=false;}
@@ -10484,7 +10562,7 @@ async function syncToDrive(silent){
     });
     const files=list.result.files;
     if(files&&files.length>0){
-      const fp=()=>(localStorage.getItem('do_data')||'')+(localStorage.getItem('do_habits')||'')+(localStorage.getItem('do_schedule')||'');
+      const fp=()=>(localStorage.getItem('do_data')||'')+(localStorage.getItem('do_habits')||'')+(localStorage.getItem('do_schedule')||'')+(localStorage.getItem('do_vacation')||'');
       const before=fp();
       applyRemoteData(await driveDownload(files[0].id));
       const ae=document.activeElement;
@@ -10496,6 +10574,7 @@ async function syncToDrive(silent){
       habits:getHabits(),
       records:getAllData(),
       schedule:getScheduleEvents(),
+      vacation:getVacationDays(),
       profile:{
         name:localStorage.getItem('do_pf_name')||'',
         bio:localStorage.getItem('do_pf_bio')||'',
@@ -10637,6 +10716,8 @@ window.addEventListener('focus',()=>{mobAutoPullIfDue();});
 'use strict';
 var NF_KEY='do_news_seen'; // 이 기기에서 마지막으로 본 안내 id (Drive 동기화 대상 아님)
 var NF_NEWS=[
+  {id:'2026-12-21c',date:'12월 21일',items:[
+    {ic:'cal',t:'주간 스케줄러에 휴가 표시',d:'날짜 머리를 누르면 그날이 “휴가”로 표시되고 시간표 전체에 연한 빗금이 생겨요. 다시 누르면 해제돼요. 일정 추가 창에서 “휴가(종일)”를 고르면 시작일과 종료일로 여러 날을 한 번에 지정할 수 있어요.'}]},
   {id:'2026-12-21b',date:'12월 21일',items:[
     {ic:'cal',t:'주간 스케줄러 새 디자인',d:'일정이 배경색 없이 테두리만 보이고, 우선순위는 왼쪽 색 점(높음 빨강·보통 노랑·낮음 파랑)으로 알려줘요. 대시보드와 같은 분위기로 정리했어요.'},
     {ic:'spark',t:'일정을 끌어서 옮기기',d:'일정을 잡고 끌면 다른 시간이나 다른 요일로 옮겨져요. 10분 단위로 맞춰지고, 놓기 전에 들어갈 자리가 점선으로 미리 보여요.'},
