@@ -3321,6 +3321,8 @@ body.dark #page-dashboard .gcal-row .todo-text{color:#A9B8FF;}
 #mob-root .gcal-st.ok{color:#1A7F4B;}
 #mob-root .gcal-st.bad{color:#C0392B;}
 #mob-root .gcal-ic{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:18px;border:none;background:transparent;color:var(--n-t2);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+#mob-root{--n-k-gcal:#7C8FE8;}
+body.dark #mob-root{--n-k-gcal:#8EA2FF;}
 #mob-root .n3-gev{text-decoration:none;}
 #mob-root .n3-gev .n3-ev-b{background:transparent;border-left:2px dashed #7C8FE8;border-radius:0;}
 #mob-root .n3-gev .n3-ev-p{color:#5468D4;font-size:11px;}
@@ -5913,7 +5915,7 @@ function n3SchedRender(){
     const e=document.getElementById('n3-seg-'+k);
     if(e){e.classList.toggle('on',k===n3SchedView);e.setAttribute('aria-pressed',k===n3SchedView?'true':'false');}
   });
-  if(n3SchedView==='t'){body.innerHTML=(typeof n3TlHtml==='function')?n3TlHtml(n3SchedSel):'';return;}
+  if(n3SchedView==='t'){body.innerHTML=(typeof n3TlHtml==='function')?n3TlHtml(n3SchedSel):'';gcalMobEnsure();return;}
   const today=todayStr(),sel=n3SchedSel;
   const mon=schedGetMonday(n3SchedDate(sel));
   const evAll=getScheduleEvents();
@@ -6141,13 +6143,23 @@ function n3TlItems(ds){
     const sub=st==='postponed'||st==='canceled'?e.start+'–'+e.end+' · '+n3EvStLabel(e):e.start+'–'+e.end;
     items.push({k:st==='done'?'ok':'plan',tag:'일정'+(st==='done'?' · 완료':''),title:e.title,sub,t:n3TlMin(e.start)||0,at:e.start,endAt:e.end,plan:true,st,ev:e,ed:{type:'plan',id:e.id}});
   });
+  // 구글 캘린더 일정(보기 전용)
+  if(gcalOn()){
+    const mon=schedGetMonday(n3SchedDate(ds));mon.setHours(0,0,0,0);
+    if(gcalMob.key===localDateStr(mon)){
+      const g=gcalByDay([n3SchedDate(ds)],gcalMob.items)[0];
+      const url=u=>u||'https://calendar.google.com/';
+      g.all.forEach(x=>items.push({k:'gcal',tag:'Google 캘린더',title:x.t,sub:'종일',t:-1,at:'종일',endAt:'',plan:true,gurl:url(x.url),ed:{type:'gcal'}}));
+      g.timed.forEach(x=>items.push({k:'gcal',tag:'Google 캘린더',title:x.t,sub:x.s+'–'+x.e,t:n3TlMin(x.s)||0,at:x.s,endAt:x.e,plan:true,gurl:url(x.url),ed:{type:'gcal'}}));
+    }
+  }
   items.sort((a,b)=>a.t-b.t);
   return {items,un,d};
 }
 function n3TlRow(o){
-  const on=o.ed.type==='plan'?`n3SchedOpen('${o.ed.id}')`:`n3TsOpen(${JSON.stringify(o.ed).replace(/"/g,'&quot;')})`;
+  const on=o.gurl?`window.open('${o.gurl.replace(/'/g,'%27')}','_blank','noopener')`:o.ed.type==='plan'?`n3SchedOpen('${o.ed.id}')`:`n3TsOpen(${JSON.stringify(o.ed).replace(/"/g,'&quot;')})`;
   const mark=o.bar?'<i class="n3-tl-bar"></i>':`<i class="n3-tl-dot${o.plan?' h':''}${o.st==='done'?' f':''}"></i>`;
-  return `<div class="n3-tl-row" style="--c:var(--n-k-${o.k})" role="button" tabindex="0" onclick="${on}"><div class="n3-tl-tm">${o.at}${o.endAt&&o.bar?'<small>~'+o.endAt+'</small>':(o.plan?'<small>~'+o.endAt+'</small>':'')}</div><div class="n3-tl-rail">${mark}</div><div class="n3-tl-it${o.plan?' plan':''}${o.st?' '+o.st:''}"><div class="n3-tl-tag">${mgEsc(o.tag)}</div><div class="n3-tl-t">${mgEsc(o.title)}</div>${o.sub?'<div class="n3-tl-s">'+mgEsc(o.sub)+'</div>':''}${o.ev?n3EvCk(o.ev):''}</div></div>`;
+  return `<div class="n3-tl-row" style="--c:var(--n-k-${o.k})" role="button" tabindex="0" onclick="${on}"><div class="n3-tl-tm">${o.at}${o.gurl&&o.endAt?'<small>~'+o.endAt+'</small>':o.endAt&&o.bar?'<small>~'+o.endAt+'</small>':(o.plan&&o.endAt?'<small>~'+o.endAt+'</small>':'')}</div><div class="n3-tl-rail">${mark}</div><div class="n3-tl-it${o.plan?' plan':''}${o.st?' '+o.st:''}"><div class="n3-tl-tag">${mgEsc(o.tag)}</div><div class="n3-tl-t">${mgEsc(o.title)}</div>${o.sub?'<div class="n3-tl-s">'+mgEsc(o.sub)+'</div>':''}${o.ev?n3EvCk(o.ev):''}</div></div>`;
 }
 function n3TlHtml(ds){
   const today=todayStr(),r=n3TlItems(ds),d=r.d;
@@ -6175,7 +6187,7 @@ function n3TlHtml(ds){
   if(ds===today&&!placed)rows+=nowRow;
   const tl=r.items.length||ds===today?`<div class="n3-tl">${rows}</div>`:'<div class="n3-ev-empty">이 날은 시간이 기록된 항목이 없어요</div>';
   const unHtml=r.un.length?`<div class="n3-un"><div class="n3-un-h">시간 미정 ${r.un.length}</div>${r.un.map(o=>`<button class="n3-un-it" style="--c:var(--n-k-${o.k})" onclick="n3TsOpen(${JSON.stringify(o.ed).replace(/"/g,'&quot;')})"><div><span class="k">${mgEsc(o.tag)}</span><div class="t">${mgEsc(o.title)}</div></div><span class="e">시간 넣기</span></button>`).join('')}</div>`:'';
-  const leg=[['h','습관'],['meal','식사'],['ex','운동'],['study','공부'],['memo','메모'],['plan','일정(계획)'],['ok','완료한 일정']].map(x=>`<span style="--c:var(--n-k-${x[0]})"><i></i>${x[1]}</span>`).join('');
+  const leg=[['h','습관'],['meal','식사'],['ex','운동'],['study','공부'],['memo','메모'],['plan','일정(계획)'],['ok','완료한 일정']].concat(gcalOn()?[['gcal','Google 캘린더']]:[]).map(x=>`<span style="--c:var(--n-k-${x[0]})"><i></i>${x[1]}</span>`).join('');
   return `<div class="n3-wkn"><button class="n3-wkn-b" onclick="n3TlShift(-1)" aria-label="전날">${CH}<path d="M15 6l-6 6 6 6"/></svg></button><button class="n3-wkn-t" onclick="n3SchedToday()" aria-label="오늘로 이동">${dt.getMonth()+1}월 ${dt.getDate()}일 ${N3_DN[dt.getDay()]}요일${ds===today?' · 오늘':''}</button><button class="n3-wkn-b" onclick="n3TlShift(1)" aria-label="다음 날">${CH}<path d="M9 6l6 6-6 6"/></svg></button></div>
   <div class="n3-card n3-tl-sum"><div class="n3-card-h"><span class="n3-card-t">한 줄 요약</span><span class="n3-card-s">자동</span></div><div class="n3-chips">${chipHtml}</div>
     <label class="n3-one"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><input id="n3-one-inp" type="text" value="${mgEsc(d.dayNote||'')}" placeholder="오늘을 한 줄로 남겨보세요" maxlength="60" aria-label="오늘 한 줄 메모" onchange="n3TlNote(this.value)" onkeydown="if(event.key==='Enter')this.blur()"></label></div>
