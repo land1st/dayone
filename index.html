@@ -3186,6 +3186,12 @@ body.dark #page-schedule .sched-event:focus-visible{outline-color:#8EA2FF;}
 #page-schedule .sched-event.high .se-dot{background:var(--sc-hi);}
 #page-schedule .sched-event.medium .se-dot{background:var(--sc-md);}
 #page-schedule .sched-event.low .se-dot{background:var(--sc-lo);}
+/* 완료된 일정: 회색 배경 + 흐린 글자 */
+#page-schedule .sched-event.done,#page-schedule .sched-event.done.high,#page-schedule .sched-event.done.medium,#page-schedule .sched-event.done.low{background:#EDEDF0;border-color:#E2E2E7;color:#A1A1A8;box-shadow:none;}
+#page-schedule .sched-event.done .se-t,#page-schedule .sched-event.done .se-time{color:#A1A1A8;}
+#page-schedule .sched-event.done .se-dot{opacity:.35;}
+body.dark #page-schedule .sched-event.done,body.dark #page-schedule .sched-event.done.high,body.dark #page-schedule .sched-event.done.medium,body.dark #page-schedule .sched-event.done.low{background:#26262B;border-color:#303036;color:#6E6E76;}
+body.dark #page-schedule .sched-event.done .se-t,body.dark #page-schedule .sched-event.done .se-time{color:#6E6E76;}
 #page-schedule .se-body{display:flex;flex-direction:column;min-width:0;flex:1;gap:1px;}
 #page-schedule .se-t{font-size:13px;font-weight:700;letter-spacing:-.02em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 #page-schedule .se-time{font-size:11px;font-weight:600;color:var(--text3);font-variant-numeric:tabular-nums;white-space:nowrap;display:none;}
@@ -9709,7 +9715,7 @@ function renderSchedule(){
       const span=endIdx-startIdx;
       const size=span<3?' sm':(span<5?' md':' lg');
       const pr=prioLbl[e.priority]?e.priority:'medium';
-      html+='<div class="sched-event '+pr+size+'" data-id="'+e.id+'" tabindex="0" role="button" aria-label="'+mgEsc(e.title)+' '+e.start+'-'+e.end+', 우선순위 '+prioLbl[pr]+'" title="'+mgEsc(e.title)+' · '+e.start+'-'+e.end+'" style="grid-column:'+(di+2)+';grid-row:'+(startIdx+2)+' / span '+span+';">'
+      html+='<div class="sched-event '+pr+size+(e.status==='done'?' done':'')+'" data-id="'+e.id+'" tabindex="0" role="button" aria-label="'+mgEsc(e.title)+' '+e.start+'-'+e.end+', 우선순위 '+prioLbl[pr]+'" title="'+mgEsc(e.title)+' · '+e.start+'-'+e.end+'" style="grid-column:'+(di+2)+';grid-row:'+(startIdx+2)+' / span '+span+';">'
         +'<span class="se-dot" aria-hidden="true"></span>'
         +'<span class="se-body"><span class="se-t">'+mgEsc(e.title)+'</span><span class="se-time">'+e.start+' – '+e.end+'</span></span>'
         +'<button type="button" class="se-x" data-del="'+e.id+'" aria-label="일정 삭제"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
@@ -10789,6 +10795,7 @@ window.addEventListener('focus',()=>{mobAutoPullIfDue();});
 var NF_KEY='do_news_seen'; // 이 기기에서 마지막으로 본 안내 id (Drive 동기화 대상 아님)
 var NF_NEWS=[
   {id:'2026-12-21d',date:'12월 21일',items:[
+    {ic:'cal',t:'완료한 일정은 회색으로',d:'PC 주간 스케줄러에서 완료 처리한 일정이 회색 배경과 흐린 글자로 보여요.'},
     {ic:'sync',t:'삭제한 일정이 모바일에 남던 문제',d:'PC 주간 스케줄러에서 지운 일정이 다른 기기에서 다시 살아나지 않도록 고쳤어요.'},
     {ic:'bell',t:'할 일이 시간순으로 정렬돼요',d:'PC 대시보드의 오늘·내일 할 일이 앞에 적은 시간(예: 13:30-15:30) 순서로 보여요. 시간이 없는 할 일은 입력한 순서대로 아래에 있어요.'},
     {ic:'face',t:'오늘 화면이 더 가벼워졌어요',d:'큰 기분 카드가 인사말 아래 작은 “오늘 기분 기록하기” 버튼으로 바뀌었어요. 누르면 기분 고르는 창이 펼쳐지고, 고른 뒤에는 오늘 기분이 버튼에 남아요.'},
