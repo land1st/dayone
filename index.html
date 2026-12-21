@@ -9594,7 +9594,21 @@ let schedScrolled=false;
 function getScheduleEvents(){try{return JSON.parse(localStorage.getItem('do_schedule')||'[]');}catch(e){return [];}}
 function getVacationDays(){try{const a=JSON.parse(localStorage.getItem('do_vacation')||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
 function saveVacationDays(arr){localStorage.setItem('do_vacation',JSON.stringify(Array.from(new Set(arr)).sort()));if(!gApplyingRemote){markDirty('__misc');schedulePush(true);}}
-function saveScheduleEvents(arr){localStorage.setItem('do_schedule',JSON.stringify(arr));if(!gApplyingRemote){markDirty('__misc');schedulePush(true);}}
+// 삭제한 일정의 흔적(id→삭제 시각). 이게 없으면 다른 기기가 '아직 있는 일정'으로 보고 되살린다
+function getSchedTomb(){try{const t=JSON.parse(localStorage.getItem('do_sched_del')||'{}');return (t&&typeof t==='object'&&!Array.isArray(t))?t:{};}catch(e){return {};}}
+function saveScheduleEvents(arr){
+  if(!gApplyingRemote){
+    try{
+      const tomb=getSchedTomb(),keep=new Set(arr.map(e=>e.id)),now=Date.now();
+      getScheduleEvents().forEach(e=>{if(e&&e.id&&!keep.has(e.id))tomb[e.id]=now;});
+      arr.forEach(e=>{delete tomb[e.id];});
+      Object.keys(tomb).forEach(k=>{if(now-tomb[k]>90*864e5)delete tomb[k];});
+      localStorage.setItem('do_sched_del',JSON.stringify(tomb));
+    }catch(e){}
+  }
+  localStorage.setItem('do_schedule',JSON.stringify(arr));
+  if(!gApplyingRemote){markDirty('__misc');schedulePush(true);}
+}
 
 function schedGetMonday(d){
   const day=d.getDay();
@@ -10570,10 +10584,15 @@ function applyRemoteData(remote){
     }
     if(remote.schedule&&!dirty.misc){
       const localSched=getScheduleEvents();
-      const mergedSched=remote.schedule.slice();
+      const rTomb=(remote.schedDel&&typeof remote.schedDel==='object')?remote.schedDel:{};
+      const mergedSched=remote.schedule.filter(e=>!rTomb[e.id]);
       const remoteIds=new Set(remote.schedule.map(e=>e.id));
-      localSched.forEach(e=>{if(!remoteIds.has(e.id))mergedSched.push(e);});
+      // 이 기기에만 있는 일정은 유지하되, 다른 기기에서 삭제한 일정은 되살리지 않는다
+      localSched.forEach(e=>{if(!remoteIds.has(e.id)&&!rTomb[e.id])mergedSched.push(e);});
+      const gone=localSched.filter(e=>rTomb[e.id]);
+      try{localStorage.setItem('do_sched_del',JSON.stringify(rTomb));}catch(e){}
       saveScheduleEvents(mergedSched);
+      gone.forEach(e=>{try{removeScheduleTodo(e);}catch(_){}});
     }
     if(Array.isArray(remote.vacation)&&!dirty.misc){try{localStorage.setItem('do_vacation',JSON.stringify(remote.vacation));}catch(e){}}
     if(remote.dark)localStorage.setItem('do_dark',remote.dark);
@@ -10626,6 +10645,7 @@ async function syncToDrive(silent){
       habits:getHabits(),
       records:getAllData(),
       schedule:getScheduleEvents(),
+      schedDel:getSchedTomb(),
       vacation:getVacationDays(),
       profile:{
         name:localStorage.getItem('do_pf_name')||'',
@@ -10769,6 +10789,7 @@ window.addEventListener('focus',()=>{mobAutoPullIfDue();});
 var NF_KEY='do_news_seen'; // 이 기기에서 마지막으로 본 안내 id (Drive 동기화 대상 아님)
 var NF_NEWS=[
   {id:'2026-12-21d',date:'12월 21일',items:[
+    {ic:'sync',t:'삭제한 일정이 모바일에 남던 문제',d:'PC 주간 스케줄러에서 지운 일정이 다른 기기에서 다시 살아나지 않도록 고쳤어요.'},
     {ic:'bell',t:'할 일이 시간순으로 정렬돼요',d:'PC 대시보드의 오늘·내일 할 일이 앞에 적은 시간(예: 13:30-15:30) 순서로 보여요. 시간이 없는 할 일은 입력한 순서대로 아래에 있어요.'},
     {ic:'face',t:'오늘 화면이 더 가벼워졌어요',d:'큰 기분 카드가 인사말 아래 작은 “오늘 기분 기록하기” 버튼으로 바뀌었어요. 누르면 기분 고르는 창이 펼쳐지고, 고른 뒤에는 오늘 기분이 버튼에 남아요.'},
     {ic:'spark',t:'공부·운동 카드가 한 줄로',d:'공부와 운동 카드가 낮아지고, 이번 주 막대 그래프는 오른쪽에 작게 보여요. 설정 아이콘도 톱니바퀴로 바꿨어요.'}]},
