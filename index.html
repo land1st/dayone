@@ -3446,7 +3446,24 @@ body.dark #page-schedule{--sc-vac:rgba(142,162,255,.16);--sc-vacbg:rgba(142,162,
 #page-dashboard .pcx-side{grid-column:2;grid-row:2;}
 #page-dashboard #card-todo .todo-list>:first-child,#page-dashboard #card-habit .habit-list>:first-child,#page-dashboard #card-meal #meal-list-pc>:first-child{border-top:none;}
 #page-dashboard #card-todo .todo-list>.empty,#page-dashboard #card-habit .habit-list>.empty{border-top:none;}
+/* 행 구분선: 1px 점선, 카드 끝까지 채우지 않고 안쪽만 */
+#page-dashboard .habit-row{min-height:44px;}
+#page-dashboard .habit-row,#page-dashboard .todo-row,#page-dashboard .memo-row,#page-dashboard .pc-meal-row,#page-dashboard #card-notes .dn-it,#page-dashboard #card-notes .dn-foot,#page-dashboard .memo-empty,#page-dashboard #card-notes .dn-empty{border-top:none !important;position:relative;}
+#page-dashboard .habit-row::before,#page-dashboard .todo-row::before,#page-dashboard .memo-row::before,#page-dashboard .pc-meal-row::before,#page-dashboard #card-notes .dn-it::before,#page-dashboard #card-notes .dn-foot::before,#page-dashboard .memo-empty::before,#page-dashboard #card-notes .dn-empty::before{content:'';position:absolute;left:22px;right:22px;top:0;border-top:1px dotted var(--pcd-dot);pointer-events:none;}
+#page-dashboard .todo-list>:first-child::before,#page-dashboard .habit-list>:first-child::before,#page-dashboard #meal-list-pc>:first-child::before,#page-dashboard #note-list-pc>:first-child::before,#page-dashboard .memo-list>:first-child::before{display:none;}
+#page-dashboard .habit-list>.empty,#page-dashboard .todo-list>.empty{border-top:none;}
+#page-dashboard .pcx-goals{padding:6px 22px;}
+#page-dashboard .pcx-gi{border-top:1px dotted var(--pcd-dot);}
+#page-dashboard .pcx-gi:first-child{border-top:none;}
+.pcx-sw{border-top:1px dotted var(--pcd-dot);}
+.pcx-tw{display:flex;align-items:center;justify-content:space-between;height:48px;border-top:1px dotted var(--pcd-dot);font-size:13px;font-weight:600;color:var(--text);}
+.pcx-tw span{display:flex;align-items:center;gap:6px;color:var(--text3);font-weight:500;}
+.pcx-tw input{width:70px;height:32px;border:1px solid var(--border);border-radius:8px;background:var(--surface2);padding:0 8px;font-size:13px;font-weight:600;font-family:inherit;color:var(--text);text-align:right;}
+.pcx-tw input:focus{outline:none;border-color:var(--pcd-ac);}
+
 }
+:root{--pcd-dot:#CBCBD2;}
+body.dark{--pcd-dot:#46464A;}
 </style>
 </head>
 <body>
@@ -3841,6 +3858,7 @@ body.dark #page-schedule{--sc-vac:rgba(142,162,255,.16);--sc-vacbg:rgba(142,162,
               <label class="pcx-sw"><span>체중</span><input type="checkbox" id="pcx-sw-w" onchange="pxChartSet('w',this.checked)"><i></i></label>
               <label class="pcx-sw"><span>운동</span><input type="checkbox" id="pcx-sw-e" onchange="pxChartSet('e',this.checked)"><i></i></label>
               <label class="pcx-sw"><span>공부</span><input type="checkbox" id="pcx-sw-s" onchange="pxChartSet('s',this.checked)"><i></i></label>
+              <div class="pcx-tw"><label for="pcx-tw">목표 체중</label><span><input type="number" id="pcx-tw" step="0.1" min="0" inputmode="decimal" placeholder="미정" onchange="pxTargetW(this.value)"> kg</span></div>
             </div>
           </div>
         </div>
@@ -11072,6 +11090,7 @@ function pxRender(){
   var box=document.getElementById('pcx-charts');if(!box)return;
   var c=pxCfg();
   ['w','e','s'].forEach(function(k){var el=document.getElementById('pcx-sw-'+k);if(el)el.checked=!!c.charts[k];});
+  var tw=document.getElementById('pcx-tw');if(tw&&document.activeElement!==tw)tw.value=c.goals.wt>0?c.goals.wt:'';
   var on=['w','e','s'].filter(function(k){return c.charts[k];});
   box.className='pcx-charts'+(on.length===2?' c2':on.length===3?' c3':'');
   box.innerHTML=on.map(function(k){return'<div class="pcx-cc '+k+'" data-k="'+k+'"></div>';}).join('');
@@ -11083,6 +11102,7 @@ function pxRender(){
   });
   try{pxGoalsRender();}catch(e){}
 }
+function pxTargetW(v){var c=pxCfg();c.goals.wt=Math.max(0,parseFloat(v)||0);pxCfgSave(c);pxRender();toast(c.goals.wt>0?'목표 체중 '+c.goals.wt+'kg 저장 ✓':'목표 체중을 지웠어요');}
 function pxRange(k,v){var c=pxCfg();if(k==='w')c.wr=v;else if(k==='e')c.er=v;else c.sr=v;pxCfgSave(c);pxRender();}
 function pxChartSet(k,on){var c=pxCfg();c.charts[k]=on?1:0;pxCfgSave(c);pxRender();}
 function pxChartMenu(ev){
@@ -11252,7 +11272,9 @@ var NF_NEWS=[
     {ic:'spark',t:'PC 대시보드 새 배치',d:'숫자 카드가 한 줄로 줄고, 옆에 이번 주 습관 완료율이 나란히 보여요. 오른쪽에는 프로필·먼슬리 목표·습관·식사가, 가운데 아래에는 데일리노트·메모·할 일이 가로 3단으로 모였어요. 날짜 이동은 제목 오른쪽으로 옮겼고, 카드 제목은 흰 카드 밖으로 나왔어요.'},
     {ic:'cal',t:'체중·운동 추이 차트',d:'체중은 점(매일)과 7일 평균선, 목표선으로, 운동과 공부는 막대로 보여요. 차트 줄 오른쪽 위 톱니바퀴에서 보고 싶은 차트만 켜고 끌 수 있어요.'},
     {ic:'habit',t:'먼슬리 목표 체크리스트',d:'“먼슬리 목표”의 설정에서 이번 달에 이루고 싶은 것을 이름만 적어 추가하세요. 달성하면 눌러서 체크하고, 새 달이 되면 체크만 비워져요.'},
-    {ic:'spark',t:'습관 카드 정리',d:'습관 카드 맨 위의 진행률 막대를 없앴어요. 완료 개수는 제목 옆 숫자로 볼 수 있어요.'},
+    {ic:'spark',t:'습관 카드 정리',d:'습관 카드 맨 위의 진행률 막대를 없애고 목록 높이를 줄였어요. 완료 개수는 제목 옆 숫자로 볼 수 있어요.'},
+    {ic:'cal',t:'목표 체중',d:'체중 차트 오른쪽 위 톱니바퀴 메뉴 맨 아래에서 목표 체중을 입력하면 차트에 목표선이 그려져요.'},
+    {ic:'spark',t:'구분선을 점선으로',d:'습관·할 일·식사·메모·데일리노트·먼슬리 목표의 줄이 카드 끝까지 닿지 않는 1px 점선으로 바뀌었어요.'},
     {ic:'face',t:'일기에 비밀번호',d:'왼쪽 메뉴의 “일기”에 자물쇠가 생겼어요. 숫자 4자리 비밀번호를 정하면 일기 모아보기를 열 때마다 물어봐요.'}]},
   {id:'2026-12-19a',date:'12월 19일',items:[
     {ic:'spark',t:'모바일 화면이 더 iOS답게',d:'아래 탭바가 iPhone 기본처럼 화면 아래에 붙고, 아이콘 밑에 이름이 보여요. 스크롤하면 위쪽 바가 흐리게 비치고 가는 선이 생겨요.'},
