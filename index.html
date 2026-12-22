@@ -3443,7 +3443,7 @@ body.dark #page-schedule{--sc-vac:rgba(142,162,255,.16);--sc-vacbg:rgba(142,162,
 #page-dashboard .pcx>.dash-header .date-lbl{font-size:15px;font-weight:700;color:var(--text);min-width:0;padding:0 4px;}
 #page-dashboard .pcx>.dash-header .today-btn{height:34px;padding:0 14px;font-size:13px;font-weight:600;border-radius:10px;background:var(--card);color:var(--text2);}
 #page-dashboard .pcx-main{grid-column:1;grid-row:2;}
-#page-dashboard .pcx-side{grid-column:2;grid-row:2;}
+#page-dashboard .pcx-side{grid-column:2;grid-row:2;margin-top:-76px;}
 #page-dashboard #card-todo .todo-list>:first-child,#page-dashboard #card-habit .habit-list>:first-child,#page-dashboard #card-meal #meal-list-pc>:first-child{border-top:none;}
 #page-dashboard #card-todo .todo-list>.empty,#page-dashboard #card-habit .habit-list>.empty{border-top:none;}
 /* 행 구분선: 1px 점선, 카드 끝까지 채우지 않고 안쪽만 */
@@ -11269,7 +11269,7 @@ var NF_KEY='do_news_seen'; // 이 기기에서 마지막으로 본 안내 id (Dr
 try{['g_cal_token','g_cal_exp','do_gcal_on','g_cal_tasks'].forEach(function(k){localStorage.removeItem(k);});}catch(e){}
 var NF_NEWS=[
   {id:'2026-12-22a',date:'12월 22일',items:[
-    {ic:'spark',t:'PC 대시보드 새 배치',d:'숫자 카드가 한 줄로 줄고, 옆에 이번 주 습관 완료율이 나란히 보여요. 오른쪽에는 프로필·먼슬리 목표·습관·식사가, 가운데 아래에는 데일리노트·메모·할 일이 가로 3단으로 모였어요. 날짜 이동은 제목 오른쪽으로 옮겼고, 카드 제목은 흰 카드 밖으로 나왔어요.'},
+    {ic:'spark',t:'PC 대시보드 새 배치',d:'숫자 카드가 한 줄로 줄고, 옆에 이번 주 습관 완료율이 나란히 보여요. 오른쪽에는 프로필·먼슬리 목표·습관·식사가, 가운데 아래에는 데일리노트·메모·할 일이 가로 3단으로 모였어요. 날짜 이동은 제목 오른쪽으로 옮겼고 오른쪽 사이드바가 같은 높이에서 시작해요. 카드 제목은 흰 카드 밖으로 나왔어요.'},
     {ic:'cal',t:'체중·운동 추이 차트',d:'체중은 점(매일)과 7일 평균선, 목표선으로, 운동과 공부는 막대로 보여요. 차트 줄 오른쪽 위 톱니바퀴에서 보고 싶은 차트만 켜고 끌 수 있어요.'},
     {ic:'habit',t:'먼슬리 목표 체크리스트',d:'“먼슬리 목표”의 설정에서 이번 달에 이루고 싶은 것을 이름만 적어 추가하세요. 달성하면 눌러서 체크하고, 새 달이 되면 체크만 비워져요.'},
     {ic:'spark',t:'습관 카드 정리',d:'습관 카드 맨 위의 진행률 막대를 없애고 목록 높이를 줄였어요. 완료 개수는 제목 옆 숫자로 볼 수 있어요.'},
