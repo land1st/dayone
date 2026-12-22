@@ -3377,7 +3377,7 @@ body.dark #page-schedule{--sc-vac:rgba(142,162,255,.16);--sc-vacbg:rgba(142,162,
 .pcx-sum span{display:block;font-size:11px;color:var(--text3);margin-bottom:3px;}
 .pcx-sum b{font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;}
 .pcx-link{border:none;background:none;color:var(--pcd-ac);font-size:12px;font-weight:700;cursor:pointer;padding:4px 2px;font-family:inherit;}
-.pcx-goals{padding:16px 18px;}
+.pcx-goals{padding:6px 18px;}
 .pcx-g{margin-bottom:13px;}
 .pcx-g:last-child{margin-bottom:0;}
 .pcx-g-h{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--text);margin-bottom:5px;}
@@ -3412,22 +3412,20 @@ body.dark #page-schedule{--sc-vac:rgba(142,162,255,.16);--sc-vacbg:rgba(142,162,
 .pxpw-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
 .pxpw-pad button{height:44px;border-radius:12px;border:1px solid var(--border);background:var(--card);font-size:18px;font-weight:600;color:var(--text);cursor:pointer;font-family:inherit;}
 .pxpw-pad button:hover{background:var(--surface2);}
-#modal-pxgoal .modal{width:480px;max-width:calc(100vw - 32px);}
+#modal-pxgoal .modal{width:400px;max-width:calc(100vw - 32px);}
 .pxg-sub{font-size:12px;color:var(--text3);margin:-4px 0 14px;}
-.pxg-head,.pxg-r{display:grid;grid-template-columns:minmax(0,1fr) 64px 48px 104px 28px;gap:6px;align-items:center;}
-.pxg-head{font-size:11px;font-weight:600;color:var(--text3);margin-bottom:6px;}
-.pxg-head span:nth-child(4){grid-column:4/6;}
-.pxg-r{margin-bottom:8px;}
-.pxg-r .form-input{height:36px;padding:0 8px;font-size:13px;min-width:0;}
+.pxg-r{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:6px;align-items:center;margin-bottom:8px;}
+.pxg-r .form-input{height:38px;padding:0 10px;font-size:14px;min-width:0;}
 .pxg-x{border:none;background:none;color:var(--text3);font-size:18px;cursor:pointer;height:36px;}
 .pxg-x:hover{color:var(--text);}
-.pxg-add{width:100%;height:38px;border:1.5px dashed var(--border2,#C9C9D0);border-radius:10px;background:none;color:var(--text3);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin:4px 0 12px;}
+.pxg-add{width:100%;height:38px;border:1.5px dashed var(--border2,#C9C9D0);border-radius:10px;background:none;color:var(--text3);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin:4px 0 16px;}
 .pxg-add:hover{color:var(--text);}
-.pxg-note{font-size:11px;line-height:1.6;color:var(--text3);margin-bottom:14px;}
-.pcx-gv{display:inline-flex;align-items:center;gap:4px;}
-.pcx-gb{width:22px;height:22px;border-radius:7px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:14px;line-height:1;cursor:pointer;font-family:inherit;padding:0;}
-.pcx-gb:hover{background:var(--surface2);}
-.pcx-gv .pcx-gb:first-of-type{margin-left:8px;}
+.pcx-gi{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 2px;border:none;border-top:1px solid var(--pcd-line,#EFEFF2);background:none;font-family:inherit;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;text-align:left;}
+.pcx-gi:first-child{border-top:none;}
+.pcx-gi i{width:20px;height:20px;border-radius:50%;border:1.6px solid var(--border2,#B8B8C0);box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:transparent;}
+.pcx-gi.on i{background:var(--pcd-ac);border-color:var(--pcd-ac);color:#fff;}
+.pcx-gi.on span{color:var(--text3);text-decoration:line-through;}
+.pcx-g-empty{font-size:12px;color:var(--text3);padding:6px 0;line-height:1.6;}
 .pxg-row{margin-bottom:12px;}
 .pxg-row label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:5px;}
 @media(max-width:1280px){#page-dashboard .pcx{grid-template-columns:minmax(0,1fr) 260px;}#page-dashboard .pcx-top{grid-template-columns:1fr;}#page-dashboard .dash-cols{grid-template-columns:repeat(2,minmax(0,1fr));}.pcx-charts.c2{grid-template-columns:minmax(0,1fr);}}
@@ -5191,11 +5189,9 @@ body.dark #page-schedule{--sc-vac:rgba(142,162,255,.16);--sc-vacbg:rgba(142,162,
   <div class="modal" onclick="event.stopPropagation()">
     <button class="modal-close" onclick="closeModal('modal-pxgoal')" aria-label="닫기">×</button>
     <div class="modal-title">먼슬리 목표</div>
-    <div class="pxg-sub">이번 달에 이루고 싶은 것을 직접 정해 보세요</div>
-    <div class="pxg-head"><span>이름</span><span>목표</span><span>단위</span><span>기록 방식</span></div>
+    <div class="pxg-sub">이번 달에 이루고 싶은 것을 적어 두면, 달성했을 때 체크할 수 있어요</div>
     <div id="pxg-rows"></div>
     <button type="button" class="pxg-add" id="pxg-add" onclick="pxGoalAdd()">+ 목표 추가</button>
-    <div class="pxg-note">체중·운동 시간·공부 시간은 기록에서 자동으로 채워져요. 직접 입력은 카드의 + − 버튼으로 숫자를 바꿔요. 목표는 매달 이어지고 직접 입력 숫자는 새 달에 0부터 시작해요.</div>
     <div class="modal-btns"><button class="btn-cancel" onclick="closeModal('modal-pxgoal')">취소</button><button class="btn-save" onclick="pxGoalSave()">저장</button></div>
   </div>
 </div>
@@ -10986,23 +10982,17 @@ window.addEventListener('focus',()=>{mobAutoPullIfDue();});
 var _pxDiaryOk=false;
 function pxEsc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function pxCfg(){
-  var c={charts:{w:1,e:1,s:0},wr:30,er:7,sr:7,goals:{wt:0,ex:0,st:0},gl:null,gp:{}};
+  var c={charts:{w:1,e:1,s:0},wr:30,er:7,sr:7,goals:{wt:0,ex:0,st:0},gl:[],gd:{}};
   try{
     var r=JSON.parse(localStorage.getItem('do_pcx')||'null');
     if(r){
       if(r.charts){for(var k in c.charts){if(k in r.charts)c.charts[k]=r.charts[k]?1:0;}}
       if(r.wr)c.wr=+r.wr;if(r.er)c.er=+r.er;if(r.sr)c.sr=+r.sr;
       if(r.goals){for(var g in c.goals){c.goals[g]=Number(r.goals[g])||0;}}
-      if(Array.isArray(r.gl)){c.gl=r.gl.filter(function(x){return x&&x.id;}).slice(0,8).map(function(x){return{id:String(x.id),name:String(x.name||'').slice(0,12),target:Number(x.target)||0,unit:String(x.unit||'').slice(0,4),kind:['wt','ex','st','man'].indexOf(x.kind)>=0?x.kind:'man'};});}
-      if(r.gp&&typeof r.gp==='object'){c.gp=r.gp;}
+      if(Array.isArray(r.gl)){c.gl=r.gl.filter(function(x){return x&&x.id&&String(x.name||'').trim();}).slice(0,12).map(function(x){return{id:String(x.id),name:String(x.name).slice(0,30)};});}
+      if(r.gd&&typeof r.gd==='object'){c.gd=r.gd;}
     }
   }catch(e){}
-  if(!c.gl){ // 예전 설정(체중·운동·공부 고정)을 목록으로 옮김
-    c.gl=[];
-    if(c.goals.wt>0)c.gl.push({id:'wt',name:'체중',target:c.goals.wt,unit:'kg',kind:'wt'});
-    if(c.goals.ex>0)c.gl.push({id:'ex',name:'운동',target:c.goals.ex,unit:'분',kind:'ex'});
-    if(c.goals.st>0)c.gl.push({id:'st',name:'공부',target:c.goals.st,unit:'분',kind:'st'});
-  }
   return c;
 }
 function pxCfgSave(c){
@@ -11061,7 +11051,7 @@ function pxBarCard(k,W,c){
   var head='<div class="pcx-cc-h"><div class="pcx-cc-t"><b>'+name+'</b><span>최근 '+(mode===7?'7일':'4주')+' · 분</span></div><div class="pcx-seg">'+[[7,'7일'],[4,'4주']].map(function(a){return'<button type="button" class="'+(a[0]===mode?'on':'')+'" onclick="pxRange(\''+k+'\','+a[0]+')">'+a[1]+'</button>';}).join('')+'</div></div>';
   var t=todayStr(),ym=t.slice(0,7),mt=0;
   Object.keys(all).forEach(function(d){if(d.slice(0,7)===ym&&d<=t)mt+=fn(all[d]||{});});
-  var gb=goal>0?'<div class="pcx-gbar">이번 달 목표 '+goal.toLocaleString()+'분<i><b style="width:'+Math.min(100,Math.round(mt/goal*100))+'%"></b></i></div>':'<div class="pcx-gbar">월 목표를 정하면 진행률이 보여요</div>';
+  var gb=goal>0?'<div class="pcx-gbar">이번 달 목표 '+goal.toLocaleString()+'분<i><b style="width:'+Math.min(100,Math.round(mt/goal*100))+'%"></b></i></div>':'';
   var big='<div class="pcx-big"><div class="n">'+total.toLocaleString()+'<small>분</small></div>'+gb+'</div>';
   var H=170,pb=26,pt=22,n=items.length,bw=Math.min(34,Math.floor((W-24)/n*0.55)),gap=(W-n*bw)/(n+1);
   var mx=Math.max.apply(null,items.map(function(x){return x.v;}).concat([30])),base=H-pb,hh=base-pt;
@@ -11105,78 +11095,43 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=docum
 (function(){var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){try{if(curPage==='dashboard')pxRender();}catch(e){}},200);});})();
 
 // ── 먼슬리 목표 ──
-var PX_GK={wt:'체중 기록',ex:'운동 시간',st:'공부 시간',man:'직접 입력'};
 function pxGoalsRender(){
   var el=document.getElementById('pcx-goals');if(!el)return;
-  var c=pxCfg(),all=getAllData(),t=todayStr(),ym=t.slice(0,7);
-  var mEl=document.getElementById('goal-month');if(mEl)mEl.textContent=(+t.slice(5,7))+'월';
-  var ex=0,st=0,wBefore=null,wFirst=null,wCur=null;
-  Object.keys(all).filter(function(k){return/^\d{4}-\d{2}-\d{2}$/.test(k)&&k<=t;}).sort().forEach(function(k){
-    var d=all[k]||{};
-    if(k.slice(0,7)===ym){ex+=pxExMin(d);st+=pxStMin(d);}
-    if(d.weight!=null&&d.weight!==''){var w=Number(d.weight);if(k.slice(0,7)<ym)wBefore=w;else if(wFirst===null)wFirst=w;wCur=w;}
-  });
-  var wStart=wBefore!=null?wBefore:wFirst;
-  function bar(p){return'<div class="pcx-g-b"><b style="width:'+Math.round(Math.max(0,Math.min(1,p))*100)+'%"></b></div>';}
-  var h='';
-  c.gl.forEach(function(g){
-    var nm=pxEsc(g.name||'목표'),u=pxEsc(g.unit||''),tg=g.target,tgs=tg.toLocaleString();
-    if(g.kind==='wt'){
-      if(tg>0&&wCur!=null){var tot=tg-wStart,p=tot===0?(wCur===tg?1:0):(wCur-wStart)/tot;h+='<div class="pcx-g"><div class="pcx-g-h"><span>'+nm+' '+tgs+u+'</span><span>'+wCur.toFixed(1)+' / '+tgs+'</span></div>'+bar(p)+'</div>';}
-      else h+='<div class="pcx-g none"><div class="pcx-g-h"><span>'+nm+'</span><span>기록 없음</span></div>'+bar(0)+'</div>';
-    }else if(g.kind==='ex'||g.kind==='st'){
-      var v=g.kind==='ex'?ex:st;
-      h+='<div class="pcx-g"><div class="pcx-g-h"><span>'+nm+' '+tgs+u+'</span><span>'+v.toLocaleString()+u+'</span></div>'+bar(tg>0?v/tg:0)+'</div>';
-    }else{
-      var cur=Number((c.gp[ym]||{})[g.id])||0;
-      h+='<div class="pcx-g"><div class="pcx-g-h"><span>'+nm+' '+tgs+u+'</span><span class="pcx-gv">'+(Math.round(cur*100)/100).toLocaleString()+u+'<button type="button" class="pcx-gb" onclick="pxGoalStep(\''+g.id+'\',-1)" aria-label="'+nm+' 1 줄이기">−</button><button type="button" class="pcx-gb" onclick="pxGoalStep(\''+g.id+'\',1)" aria-label="'+nm+' 1 늘리기">+</button></span></div>'+bar(tg>0?cur/tg:0)+'</div>';
-    }
-  });
-  if(!c.gl.length)h='<div class="pcx-g none"><div class="pcx-g-h"><span>이번 달 목표를 추가해 보세요</span><span></span></div></div>';
-  el.innerHTML=h;
+  var c=pxCfg(),ym=todayStr().slice(0,7),done=c.gd[ym]||{};
+  var mEl=document.getElementById('goal-month');
+  var n=0;c.gl.forEach(function(g){if(done[g.id])n++;});
+  if(mEl)mEl.textContent=(+ym.slice(5,7))+'월'+(c.gl.length?' · '+n+'/'+c.gl.length:'');
+  if(!c.gl.length){el.innerHTML='<div class="pcx-g-empty">이번 달에 이루고 싶은 것을 “설정”에서 추가해 보세요</div>';return;}
+  el.innerHTML=c.gl.map(function(g){var on=!!done[g.id];
+    return'<button type="button" class="pcx-gi'+(on?' on':'')+'" onclick="pxGoalToggle(\''+g.id+'\')" aria-pressed="'+on+'"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i><span>'+pxEsc(g.name)+'</span></button>';
+  }).join('');
 }
-function pxGoalStep(id,dir){
+function pxGoalToggle(id){
   var c=pxCfg(),ym=todayStr().slice(0,7);
-  if(!c.gp[ym])c.gp[ym]={};
-  var v=Number(c.gp[ym][id])||0;v=Math.max(0,Math.round((v+dir)*100)/100);
-  c.gp[ym][id]=v;
-  var keep=Object.keys(c.gp).sort().slice(-12),o={};keep.forEach(function(k){o[k]=c.gp[k];});c.gp=o;
+  if(!c.gd[ym])c.gd[ym]={};
+  if(c.gd[ym][id])delete c.gd[ym][id];else c.gd[ym][id]=1;
+  var keep=Object.keys(c.gd).sort().slice(-12),o={};keep.forEach(function(k){o[k]=c.gd[k];});c.gd=o;
   pxCfgSave(c);pxGoalsRender();
 }
 var _pxgRows=[];
 function pxGoalOpen(){
-  _pxgRows=pxCfg().gl.map(function(g){return{id:g.id,name:g.name,target:g.target,unit:g.unit,kind:g.kind};});
-  if(!_pxgRows.length)_pxgRows.push({id:'g'+Date.now().toString(36),name:'',target:'',unit:'',kind:'man'});
+  _pxgRows=pxCfg().gl.map(function(g){return{id:g.id,name:g.name};});
+  if(!_pxgRows.length)_pxgRows.push({id:'g'+Date.now().toString(36),name:''});
   pxGoalRows();openModal('pxgoal');
 }
 function pxGoalRows(){
   var box=document.getElementById('pxg-rows');if(!box)return;
   box.innerHTML=_pxgRows.map(function(r,i){
-    var auto=r.kind!=='man';
-    return'<div class="pxg-r">'
-      +'<input class="form-input pxg-n" type="text" maxlength="12" placeholder="이름" value="'+pxEsc(r.name)+'" oninput="_pxgRows['+i+'].name=this.value" aria-label="목표 이름">'
-      +'<input class="form-input pxg-t" type="number" step="any" min="0" inputmode="decimal" placeholder="목표" value="'+(r.target||'')+'" oninput="_pxgRows['+i+'].target=this.value" aria-label="목표 숫자">'
-      +'<input class="form-input pxg-u" type="text" maxlength="4" placeholder="단위" value="'+pxEsc(r.unit)+'" oninput="_pxgRows['+i+'].unit=this.value" aria-label="단위">'
-      +'<select class="form-input pxg-k" onchange="pxGoalKind('+i+',this.value)" aria-label="기록 방식">'+['man','wt','ex','st'].map(function(k){return'<option value="'+k+'"'+(r.kind===k?' selected':'')+'>'+PX_GK[k]+'</option>';}).join('')+'</select>'
-      +'<button type="button" class="pxg-x" onclick="pxGoalDel('+i+')" aria-label="목표 삭제">×</button></div>';
+    return'<div class="pxg-r"><input class="form-input" type="text" maxlength="30" placeholder="예: 책 한 권 읽기" value="'+pxEsc(r.name)+'" oninput="_pxgRows['+i+'].name=this.value" onkeydown="if(event.key===\'Enter\'&&!event.isComposing){event.preventDefault();pxGoalAdd();}" aria-label="목표 이름"><button type="button" class="pxg-x" onclick="pxGoalDel('+i+')" aria-label="목표 삭제">×</button></div>';
   }).join('');
-  var add=document.getElementById('pxg-add');if(add)add.style.display=_pxgRows.length>=8?'none':'';
+  var add=document.getElementById('pxg-add');if(add)add.style.display=_pxgRows.length>=12?'none':'';
+  var ins=box.querySelectorAll('input');if(ins.length&&box.dataset.focus==='1'){ins[ins.length-1].focus();}box.dataset.focus='';
 }
-function pxGoalKind(i,k){
-  var r=_pxgRows[i];r.kind=k;
-  if(k==='wt'){if(!r.unit)r.unit='kg';if(!r.name)r.name='체중';}
-  if(k==='ex'){if(!r.unit)r.unit='분';if(!r.name)r.name='운동';}
-  if(k==='st'){if(!r.unit)r.unit='분';if(!r.name)r.name='공부';}
-  pxGoalRows();
-}
-function pxGoalAdd(){if(_pxgRows.length>=8)return;_pxgRows.push({id:'g'+Date.now().toString(36)+_pxgRows.length,name:'',target:'',unit:'',kind:'man'});pxGoalRows();}
+function pxGoalAdd(){if(_pxgRows.length>=12)return;_pxgRows.push({id:'g'+Date.now().toString(36)+_pxgRows.length,name:''});document.getElementById('pxg-rows').dataset.focus='1';pxGoalRows();}
 function pxGoalDel(i){_pxgRows.splice(i,1);pxGoalRows();}
 function pxGoalSave(){
-  var c=pxCfg(),seen={};
-  c.gl=_pxgRows.filter(function(r){return(r.name||'').trim()&&Number(r.target)>0;}).map(function(r){
-    var id=r.id;if(seen[id])id=id+'x'+Object.keys(seen).length;seen[id]=1;
-    return{id:id,name:String(r.name).trim().slice(0,12),target:Number(r.target),unit:String(r.unit||'').trim().slice(0,4),kind:r.kind};
-  });
+  var c=pxCfg();
+  c.gl=_pxgRows.filter(function(r){return(r.name||'').trim();}).map(function(r){return{id:r.id,name:String(r.name).trim().slice(0,30)};});
   pxCfgSave(c);closeModal('modal-pxgoal');pxRender();toast('먼슬리 목표 저장 ✓');
 }
 
@@ -11296,7 +11251,7 @@ var NF_NEWS=[
   {id:'2026-12-22a',date:'12월 22일',items:[
     {ic:'spark',t:'PC 대시보드 새 배치',d:'숫자 카드가 한 줄로 줄고, 옆에 이번 주 습관 완료율이 나란히 보여요. 오른쪽에는 프로필·먼슬리 목표·습관·식사가, 가운데 아래에는 데일리노트·메모·할 일이 가로 3단으로 모였어요. 날짜 이동은 제목 오른쪽으로 옮겼고, 카드 제목은 흰 카드 밖으로 나왔어요.'},
     {ic:'cal',t:'체중·운동 추이 차트',d:'체중은 점(매일)과 7일 평균선, 목표선으로, 운동과 공부는 막대로 보여요. 차트 줄 오른쪽 위 톱니바퀴에서 보고 싶은 차트만 켜고 끌 수 있어요.'},
-    {ic:'habit',t:'먼슬리 목표를 내 마음대로',d:'“먼슬리 목표”의 설정에서 항목을 직접 추가하고 지울 수 있어요. 이름·목표 숫자·단위를 정하고, 체중·운동·공부는 기록에서 자동으로, 독서나 러닝 거리 같은 항목은 + − 버튼으로 채워요.'},
+    {ic:'habit',t:'먼슬리 목표 체크리스트',d:'“먼슬리 목표”의 설정에서 이번 달에 이루고 싶은 것을 이름만 적어 추가하세요. 달성하면 눌러서 체크하고, 새 달이 되면 체크만 비워져요.'},
     {ic:'spark',t:'습관 카드 정리',d:'습관 카드 맨 위의 진행률 막대를 없앴어요. 완료 개수는 제목 옆 숫자로 볼 수 있어요.'},
     {ic:'face',t:'일기에 비밀번호',d:'왼쪽 메뉴의 “일기”에 자물쇠가 생겼어요. 숫자 4자리 비밀번호를 정하면 일기 모아보기를 열 때마다 물어봐요.'}]},
   {id:'2026-12-19a',date:'12월 19일',items:[
