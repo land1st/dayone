@@ -3388,11 +3388,13 @@ body.dark #page-schedule{--sc-vac:rgba(142,162,255,.16);--sc-vacbg:rgba(142,162,
 .nav-item .nav-lock{margin-left:auto;color:var(--text3);flex-shrink:0;}
 .sidebar .nav-item#nav-diary{display:flex;align-items:center;}
 /* 일기 페이지 */
-#page-diary .pxd-head{display:flex;align-items:flex-end;justify-content:space-between;margin:6px 0 16px;gap:12px;flex-wrap:wrap;}
+#page-diary .pxd-head{max-width:760px;display:flex;align-items:flex-end;justify-content:space-between;margin:6px 0 16px;gap:12px;flex-wrap:wrap;}
 #page-diary .pxd-t{font-size:32px;font-weight:800;letter-spacing:-.04em;color:var(--text);}
 #page-diary .pxd-s{font-size:13px;color:var(--text3);margin-top:2px;}
 .pxd-btn{height:34px;padding:0 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;margin-left:6px;}
 .pxd-btn:hover{background:var(--surface2);}
+.pxd-btn.pxd-primary{background:var(--text);color:var(--card);border-color:var(--text);}
+.pxd-btn.pxd-primary:hover{opacity:.88;background:var(--text);}
 .pxd-list{display:flex;flex-direction:column;gap:10px;max-width:760px;}
 .pxd-item{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 20px;cursor:pointer;text-align:left;font-family:inherit;color:inherit;width:100%;}
 .pxd-item:hover{background:var(--surface2);}
@@ -3428,7 +3430,6 @@ body.dark #page-schedule{--sc-vac:rgba(142,162,255,.16);--sc-vacbg:rgba(142,162,
 .pcx-g-empty{font-size:12px;color:var(--text3);padding:6px 0;line-height:1.6;}
 .pxg-row{margin-bottom:12px;}
 .pxg-row label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:5px;}
-@media(max-width:1280px){#page-dashboard .pcx{grid-template-columns:minmax(0,1fr) 260px;}#page-dashboard .pcx-top{grid-template-columns:1fr;}#page-dashboard .dash-cols{grid-template-columns:repeat(2,minmax(0,1fr));}.pcx-charts.c2{grid-template-columns:minmax(0,1fr);}}
 @media(prefers-reduced-motion:reduce){.pcx-g-b b,.pcx-sw i,.pcx-sw i::after{transition:none;}}
 }
 @media(max-width:680px){.pcx-side,.pcx-trend{display:none !important;}.nav-item#nav-diary{display:none;}}
@@ -3484,6 +3485,23 @@ body.dark #page-schedule{--sc-vac:rgba(142,162,255,.16);--sc-vacbg:rgba(142,162,
 .mr-gi.on i{background:var(--pcd-ac,#2D4BE0);border-color:var(--pcd-ac,#2D4BE0);color:#fff;}
 .mr-gi.on span{color:var(--text3);text-decoration:line-through;}
 .mr-gi-empty{font-size:13px;color:var(--text3);padding:6px 0;}
+
+/* 태블릿·좁은 화면 배치 (뒤쪽 규칙에 덮이지 않도록 맨 끝에 둠) */
+@media(max-width:1280px){
+#page-dashboard .pcx{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;}
+#page-dashboard .pcx-top{grid-template-columns:1fr;}
+#page-dashboard .pcx-side{grid-column:1;grid-row:3;margin-top:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;}
+}
+@media(max-width:1000px){
+#page-dashboard .dash-cols{grid-template-columns:repeat(2,minmax(0,1fr));}
+#page-dashboard .dash-cols .dash-col-right{grid-column:1/-1;}
+.pcx-charts.c2{grid-template-columns:minmax(0,1fr);}
+}
+@media(max-width:1000px){
+#page-dashboard .pcx>.dash-header{grid-template-columns:minmax(0,1fr);}
+#page-dashboard .pcx>.dash-header>#date-nav-wrap{grid-column:1;grid-row:auto;justify-self:start;margin-top:12px;}
+#page-dashboard .pcx-side{grid-template-columns:minmax(0,1fr);}
+}
 
 }
 :root{--pcd-dot:#CBCBD2;}
@@ -4161,7 +4179,7 @@ body.dark{--pcd-dot:#46464A;}
     <div class="page" id="page-diary">
       <div class="pxd-head">
         <div><div class="pxd-t">일기</div><div class="pxd-s" id="pxd-count"></div></div>
-        <div><button type="button" class="pxd-btn" onclick="pxPwChange()">비밀번호 변경</button><button type="button" class="pxd-btn" onclick="pxDiaryLock()">잠그기</button></div>
+        <div><button type="button" class="pxd-btn pxd-primary" onclick="pxDiaryWrite()">일기 쓰기</button><button type="button" class="pxd-btn" onclick="pxPwChange()">비밀번호 변경</button><button type="button" class="pxd-btn" onclick="pxDiaryLock()">잠그기</button></div>
       </div>
       <div class="pxd-list" id="pxd-list"></div>
     </div>
@@ -5507,7 +5525,7 @@ function runSearch(){
   const items=buildSearchItems();
   if(!q){ // 빈 검색어: 사용 중인 태그 목록 + 사용법
     const cnt={};
-    items.forEach(it=>[...new Set(it.tags)].forEach(t=>{cnt[t]=(cnt[t]||0)+1;}));
+    items.filter(it=>!(it.type==='일기'&&!pxDiaryUnlocked())).forEach(it=>[...new Set(it.tags)].forEach(t=>{cnt[t]=(cnt[t]||0)+1;}));
     const tags=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b)).slice(0,40);
     body.innerHTML=`<div class="srch-hint">단어를 입력하면 일기·메모·할 일·식사·운동·공부 본문에서 찾습니다.<br>메모나 일기에 <b>#골프장영업</b>처럼 띄어쓰기 없이 쓰면 태그로 모아 볼 수 있어요.</div>`+
       (tags.length?`<div class="srch-chips">${tags.map(t=>`<button class="srch-chip" data-tag="${escAttr(t)}" onclick="setSearchQuery('#'+this.dataset.tag)">#${escMemo(t)}<span>${cnt[t]}</span></button>`).join('')}</div>`:'<div class="srch-empty">아직 사용한 #태그가 없습니다</div>');
@@ -5527,10 +5545,10 @@ function runSearch(){
   if(!results.length){body.innerHTML='<div class="srch-empty">검색 결과가 없습니다</div>';return;}
   const shown=results.slice(0,80);
   body.innerHTML=`<div class="srch-hint">${results.length}건${results.length>shown.length?' (최근 80건만 표시 — 검색어를 좁혀 보세요)':''}</div>`+
-    shown.map(it=>`<div class="srch-row" onclick="goToDate('${it.ds}')">
+    shown.map(it=>{const lk=it.type==='일기'&&!pxDiaryUnlocked();return`<div class="srch-row" onclick="${lk?'if(pxDiaryGuard(function(){runSearch();}))runSearch();':`goToDate('${it.ds}')`}">
       <div class="srch-meta"><span class="srch-type">${it.type}</span>${it.pinned?'<span style="color:var(--accent);display:flex;">'+PIN_SVG_ON.replace('width="14" height="14"','width="11" height="11"')+'</span>':''}<span>${fmtDateKo(it.ds)}${it.time?' · '+escMemo(it.time):''}</span></div>
-      <div class="srch-snip">${hlText(snippetOf(it.text,terms),terms)}</div>
-    </div>`).join('');
+      <div class="srch-snip">${lk?'🔒 일기 내용은 비밀번호를 입력하면 볼 수 있어요':hlText(snippetOf(it.text,terms),terms)}</div>
+    </div>`;}).join('');
 }
 document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch();}
@@ -5851,8 +5869,7 @@ function addTodayTodo(){}
 
 // ── PAGE NAV ──
 function goPage(page){
-  if(page==='diary'&&!_pxDiaryOk){pxDiaryOpen();return;}
-  if(curPage==='diary'&&page!=='diary')_pxDiaryOk=false;
+  if(page==='diary'&&!(pxPwStored()&&_pxDiaryOk&&Date.now()<_pxDiaryUntil)){pxDiaryOpen();return;}
   curPage=page;
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   const pe=document.getElementById('page-'+page);
@@ -6676,6 +6693,7 @@ function openReader(id){document.getElementById(id)?.classList.add('open');}
 function closeReader(id){document.getElementById(id)?.classList.remove('open');}
 
 function openDiaryReader(){
+  if(!pxDiaryGuard(openDiaryReader))return;
   const d=getDayData(curDateStr);
   const MOOD_LABELS=['','울적함','보통','차분함','아주 좋음','활기참'];
   // 날짜
@@ -6806,6 +6824,7 @@ function delStudyFromReader(i){
 
 // ── DIARY EDITOR ──
 function openDiaryEditor(){
+  {const _g=getDayData(curDateStr);if((_g.diary||_g.diaryTitle)&&!pxDiaryGuard(openDiaryEditor))return;}
   const d=getDayData(curDateStr);
   const titleInp=document.getElementById('diary-title');
   const bodyInp=document.getElementById('diary-body');
@@ -6828,6 +6847,7 @@ function saveDiaryEditor(){
   d.diaryTags=[..._diaryTags];
   saveDayData(curDateStr,d);
   renderDiaryPreview(d);
+  try{if(typeof pxDiaryRender==='function'&&document.getElementById('page-diary').classList.contains('active'))pxDiaryRender();}catch(e){}
   closeModal('modal-diary-editor');
   toast('일기 저장 ✓');
   mobSyncNow();
@@ -7460,6 +7480,7 @@ function calSelectDay(str){
 // PC 캘린더 날짜별 일기 모달 열기
 let _calDiaryStr=null;
 function calOpenDiary(str){
+  if(!pxDiaryGuard(function(){calOpenDiary(str);}))return;
   _calDiaryStr=str;
   const d=getDayData(str);
   const MOOD_LABELS=['','울적함','보통','차분함','아주 좋음','활기참'];
@@ -8365,6 +8386,7 @@ function mobRenderDiary(d){
     el.onclick=null;
     return;
   }
+  if(!pxDiaryUnlocked()){el.onclick=openDiaryReader;el.innerHTML='<div class="mob-diary-head"><div class="mob-diary-emoji-chip">🔒</div><div class="mob-diary-meta"><div class="mob-diary-title-txt">잠긴 일기</div><div class="mob-diary-sub">눌러서 비밀번호를 입력하세요</div></div></div>';return;}
   el.onclick=openDiaryReader;
   const moodEmoji=d.diaryMood?MOODS_MOB[d.diaryMood]:'📓';
   const moodLabel=d.diaryMood?MOOD_LABELS_MOB[d.diaryMood]:'';
@@ -11229,13 +11251,20 @@ function pxHash(pw){
   var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return Promise.resolve('f'+(h>>>0).toString(16));
 }
 function pxPwStored(){try{return localStorage.getItem('do_diary_pw')||'';}catch(e){return'';}}
+var _pxDiaryUntil=0;
+function pxDiaryUnlocked(){return !pxPwStored()||(_pxDiaryOk&&Date.now()<_pxDiaryUntil);}
+function pxDiaryMarkOk(){_pxDiaryOk=true;_pxDiaryUntil=Date.now()+180000;}
+function pxDiaryGuard(fn){
+  if(pxDiaryUnlocked())return true;
+  pxPwStart('unlock',fn);return false;
+}
 function pxDiaryOpen(){
   if(!pxPwStored()){pxPwStart('set');return;}
-  if(_pxDiaryOk){goPage('diary');return;}
+  if(_pxDiaryOk&&Date.now()<_pxDiaryUntil){goPage('diary');return;}
   pxPwStart('unlock');
 }
-function pxPwStart(mode){
-  _pxpw={mode:mode,step:0,first:'',cur:'',buf:''};
+function pxPwStart(mode,cb){
+  _pxpw={mode:mode,step:0,first:'',cur:'',buf:'',cb:cb||null};
   pxPwUi();document.getElementById('modal-pxpw').classList.add('open');
 }
 function pxPwUi(){
@@ -11261,10 +11290,10 @@ function pxPwSave(pw){
 function pxPwDone(){
   var p=_pxpw,b=p.buf;
   if(p.mode==='unlock'){
-    pxHash(b).then(function(h){if(h===pxPwStored()){_pxDiaryOk=true;closeModal('modal-pxpw');goPage('diary');}else pxPwErr('비밀번호가 맞지 않아요');});
+    pxHash(b).then(function(h){if(h===pxPwStored()){pxDiaryMarkOk();closeModal('modal-pxpw');if(p.cb)p.cb();else goPage('diary');}else pxPwErr('비밀번호가 맞지 않아요');});
   }else if(p.mode==='set'){
     if(p.step===0){p.first=b;p.step=1;p.buf='';pxPwUi();}
-    else if(b===p.first){pxPwSave(b).then(function(){_pxDiaryOk=true;closeModal('modal-pxpw');toast('일기 비밀번호를 만들었어요');goPage('diary');});}
+    else if(b===p.first){pxPwSave(b).then(function(){pxDiaryMarkOk();closeModal('modal-pxpw');toast('일기 비밀번호를 만들었어요');if(p.cb)p.cb();else goPage('diary');});}
     else{p.step=0;p.first='';pxPwUi();pxPwErr('처음 입력과 달라요. 다시 정해 주세요');}
   }else{
     if(p.step===0){pxHash(b).then(function(h){if(h===pxPwStored()){p.step=1;p.buf='';pxPwUi();}else pxPwErr('비밀번호가 맞지 않아요');});}
@@ -11280,7 +11309,7 @@ document.addEventListener('keydown',function(e){
   else if(e.key==='Escape'){closeModal('modal-pxpw');}
 });
 function pxPwChange(){pxPwStart('change');}
-function pxDiaryLock(){_pxDiaryOk=false;goPage('dashboard');}
+function pxDiaryLock(){_pxDiaryOk=false;_pxDiaryUntil=0;goPage('dashboard');}
 function pxDiaryRender(){
   var all=getAllData(),list=document.getElementById('pxd-list'),cnt=document.getElementById('pxd-count');if(!list)return;
   var keys=Object.keys(all).filter(function(k){var d=all[k]||{};return/^\d{4}-\d{2}-\d{2}$/.test(k)&&(d.diary||d.diaryTitle);}).sort().reverse();
@@ -11289,7 +11318,10 @@ function pxDiaryRender(){
     return'<button type="button" class="pxd-item" onclick="pxDiaryEdit(\''+k+'\')"><div class="pxd-d">'+p[0]+'년 '+p[1]+'월 '+p[2]+'일 '+pxWk(k)+'요일</div>'+(d.diaryTitle?'<div class="pxd-it">'+pxEsc(d.diaryTitle)+'</div>':'')+(d.diary?'<div class="pxd-b">'+pxEsc(d.diary)+'</div>':'')+'</button>';}).join(''):'<div class="pcx-empty">대시보드의 일기 카드에서 오늘 일기를 써 보세요</div>';
 }
 function pxDiaryEdit(ds){
-  curDateStr=ds;updateDateLabel();loadDay(ds);_pxDiaryOk=false;goPage('dashboard');openDiaryEditor();
+  curDateStr=ds;updateDateLabel();loadDay(ds);openDiaryEditor();
+}
+function pxDiaryWrite(){
+  curDateStr=todayStr();updateDateLabel();loadDay(curDateStr);openDiaryEditor();
 }
 </script>
 
@@ -11342,7 +11374,7 @@ var NF_NEWS=[
     {ic:'spark',t:'습관 카드 정리',d:'습관 카드 맨 위의 진행률 막대를 없애고 목록 높이를 줄였어요. 완료 개수는 제목 옆 숫자로 볼 수 있어요.'},
     {ic:'cal',t:'목표 체중',d:'체중 차트 오른쪽 위 톱니바퀴 메뉴 맨 아래에서 목표 체중을 입력하면 차트에 목표선이 그려져요.'},
     {ic:'spark',t:'구분선을 점선으로',d:'습관·할 일·식사·메모·데일리노트·먼슬리 목표의 줄이 카드 끝까지 닿지 않는 1px 점선으로 바뀌었어요.'},
-    {ic:'face',t:'일기에 비밀번호',d:'왼쪽 메뉴의 “일기”에 자물쇠가 생겼어요. 숫자 4자리 비밀번호를 정하면 일기 모아보기를 열 때마다 물어봐요.'}]},
+    {ic:'face',t:'일기에 비밀번호',d:'왼쪽 메뉴의 “일기”에 자물쇠가 생겼어요. 숫자 4자리 비밀번호를 정하면 일기 모아보기, 캘린더의 일기 보기 등 일기 내용을 보는 곳마다 물어봐요. 한 번 열면 3분 동안은 다시 묻지 않고, 검색 결과의 일기 내용은 잠금을 풀기 전까지 가려져요. 일기 화면에는 “일기 쓰기” 버튼도 생겼어요.'}]},
   {id:'2026-12-19a',date:'12월 19일',items:[
     {ic:'spark',t:'모바일 화면이 더 iOS답게',d:'아래 탭바가 iPhone 기본처럼 화면 아래에 붙고, 아이콘 밑에 이름이 보여요. 스크롤하면 위쪽 바가 흐리게 비치고 가는 선이 생겨요.'},
     {ic:'bell',t:'시트를 아래로 끌어서 닫기',d:'아래에서 올라오는 창을 손잡이나 위쪽에서 아래로 끌면 닫혀요. 다크모드는 iPhone처럼 검정 바탕으로 정리했어요.'}]},
