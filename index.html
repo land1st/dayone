@@ -3506,6 +3506,16 @@ body.dark #page-schedule{--sc-vac:rgba(142,162,255,.16);--sc-vacbg:rgba(142,162,
 }
 :root{--pcd-dot:#CBCBD2;}
 body.dark{--pcd-dot:#46464A;}
+
+.pcx-contact{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:10px;background:var(--text);color:var(--card);font-size:13px;font-weight:700;text-decoration:none;font-family:inherit;}
+.pcx-contact:hover{opacity:.88;}
+.pcx-contact-addr{font-size:12px;color:var(--text3);margin-top:10px;user-select:all;}
+
+.pcx-hit{cursor:pointer;}
+.pcx-tip{position:fixed;z-index:9999;display:none;padding:7px 12px;border-radius:12px;background:var(--text);color:var(--card);font-size:12.5px;font-weight:700;white-space:nowrap;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.22);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;}
+.pcx-tip.on{opacity:1;transform:none;}
+.pcx-tip::after{content:'';position:absolute;left:var(--ax,50%);bottom:-5px;width:10px;height:10px;margin-left:-5px;background:inherit;transform:rotate(45deg);border-radius:2px;}
+.pcx-tip.below::after{bottom:auto;top:-5px;}
 </style>
 </head>
 <body>
@@ -4329,6 +4339,20 @@ body.dark{--pcd-dot:#46464A;}
           <div class="set-info-row"><span>버전</span><span>1.0.0</span></div>
           <div class="set-info-row"><span>개발자</span><span>land1st</span></div>
           <div class="set-info-row"><span>Powered by</span><span>Claude</span></div>
+        </div>
+      </div>
+    
+      <div class="settings-section">
+        <div class="settings-head">문의하기</div>
+        <div class="settings-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:14px;font-weight:500;color:var(--text);">제작자에게 문의하기</div>
+              <div style="font-size:12px;color:var(--text3);margin-top:2px;">불편한 점이나 바라는 기능을 메일로 보내 주세요</div>
+            </div>
+            <a class="pcx-contact" href="mailto:alsdn88@gmail.com?subject=%5BDay%20One%5D%20%EB%AC%B8%EC%9D%98" onclick="return pxContact(event)">메일 보내기</a>
+          </div>
+          <div class="pcx-contact-addr" id="pcx-contact-addr">alsdn88@gmail.com</div>
         </div>
       </div>
     </div>
@@ -11083,11 +11107,32 @@ function pxWk(ds){var p=ds.split('-').map(Number);return['일','월','화','수'
 function pxMD(ds){return(+ds.slice(5,7))+'/'+(+ds.slice(8,10));}
 function pxMonthEnd(days){var t=new Date();t.setDate(t.getDate()+days);var m=t.getMonth()+1,d=t.getDate();return m+'월 '+(d<=10?'초':d<=20?'중순':'말');}
 
+function pxTipDate(ds){var p=ds.split('-').map(Number);return p[1]+'월 '+p[2]+'일 '+pxWk(ds);}
+var _pxTip=null;
+function pxTipShow(el){
+  var t=el.getAttribute('data-tip');if(!t)return;
+  if(!_pxTip){_pxTip=document.createElement('div');_pxTip.className='pcx-tip';_pxTip.setAttribute('role','tooltip');document.body.appendChild(_pxTip);}
+  _pxTip.textContent=t;_pxTip.style.display='block';
+  var r=el.getBoundingClientRect(),w=_pxTip.offsetWidth,h=_pxTip.offsetHeight;
+  var x=r.left+r.width/2-w/2;x=Math.max(8,Math.min(window.innerWidth-w-8,x));
+  var y=r.top-h-6;var below=y<8;if(below)y=r.bottom+6;
+  _pxTip.style.left=x+'px';_pxTip.style.top=y+'px';
+  _pxTip.style.setProperty('--ax',(r.left+r.width/2-x)+'px');_pxTip.classList.toggle('below',below);
+  requestAnimationFrame(function(){if(_pxTip)_pxTip.classList.add('on');});
+}
+function pxTipHide(){if(_pxTip){_pxTip.classList.remove('on');_pxTip.style.display='none';}}
+(function(){
+  var box=document.getElementById('pcx-charts');if(!box)return;
+  box.addEventListener('mouseover',function(e){var h=e.target.closest&&e.target.closest('.pcx-hit');if(h)pxTipShow(h);});
+  box.addEventListener('mouseout',function(e){var h=e.target.closest&&e.target.closest('.pcx-hit');if(h)pxTipHide();});
+  box.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('.pcx-hit');if(h)pxTipShow(h);else pxTipHide();});
+  document.addEventListener('scroll',pxTipHide,true);
+})();
 function pxWeightCard(W,c){
   var days=c.wr,all=getAllData(),end=todayStr(),pts=[],i;
   for(i=days-1;i>=0;i--){var ds=pxAddDays(end,-i),d=all[ds];pts.push({ds:ds,w:(d&&d.weight!=null&&d.weight!=='')?Number(d.weight):null});}
   var have=pts.filter(function(p){return p.w!=null;});
-  var head='<div class="pcx-cc-h"><div class="pcx-cc-t"><b>체중</b><span>점 매일 · 선 7일 평균</span></div><div class="pcx-seg">'+[7,30,90].map(function(v){return'<button type="button" class="'+(v===days?'on':'')+'" onclick="pxRange(\'w\','+v+')">'+v+'일</button>';}).join('')+'</div></div>';
+  var head='<div class="pcx-cc-h"><div class="pcx-cc-t"><b>체중</b><span>매일 기록한 체중</span></div><div class="pcx-seg">'+[7,30,90].map(function(v){return'<button type="button" class="'+(v===days?'on':'')+'" onclick="pxRange(\'w\','+v+')">'+v+'일</button>';}).join('')+'</div></div>';
   if(have.length<2)return head+'<div class="pcx-empty">체중을 2번 이상 기록하면 추이가 보여요</div>';
   var goal=c.goals.wt>0?c.goals.wt:null;
   var ma=pts.map(function(p,idx){var s=0,n=0;for(var j=Math.max(0,idx-6);j<=idx;j++){if(pts[j].w!=null){s+=pts[j].w;n++;}}return n?s/n:null;});
@@ -11099,11 +11144,12 @@ function pxWeightCard(W,c){
   var s='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="최근 '+days+'일 체중 추이">';
   for(var g=lo;g<=hi;g+=step){s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(g).toFixed(1)+'" y2="'+Y(g).toFixed(1)+'" stroke="var(--border)" stroke-width="1"/><text x="'+(pl-8)+'" y="'+(Y(g)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="var(--text3)">'+g+'</text>';}
   if(goal){s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(goal).toFixed(1)+'" y2="'+Y(goal).toFixed(1)+'" stroke="var(--pcd-ac)" stroke-width="1.5" stroke-dasharray="5 5"/><text x="'+(W-pr)+'" y="'+(Y(goal)-6).toFixed(1)+'" text-anchor="end" font-size="11" font-weight="700" fill="var(--pcd-ac)">목표 '+goal.toFixed(1)+'kg</text>';}
-  pts.forEach(function(p,k){if(p.w!=null)s+='<circle cx="'+X(k).toFixed(1)+'" cy="'+Y(p.w).toFixed(1)+'" r="2.6" fill="var(--pcd-ac)" fill-opacity=".35"/>';});
-  var line=[];ma.forEach(function(v,k){if(v!=null)line.push(X(k).toFixed(1)+','+Y(v).toFixed(1));});
+  var line=[];pts.forEach(function(p,k){if(p.w!=null)line.push(X(k).toFixed(1)+','+Y(p.w).toFixed(1));});
   s+='<polyline points="'+line.join(' ')+'" fill="none" stroke="var(--text)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+  pts.forEach(function(p,k){if(p.w!=null){var cx=X(k).toFixed(1),cy=Y(p.w).toFixed(1);s+='<circle class="pcx-dot" cx="'+cx+'" cy="'+cy+'" r="3.8" fill="var(--card)" stroke="var(--text)" stroke-width="2"/><circle class="pcx-hit" cx="'+cx+'" cy="'+cy+'" r="13" fill="transparent" data-tip="'+pxEsc(pxTipDate(p.ds)+' · '+p.w.toFixed(1)+'kg')+'"/>';}});
   var last=have[have.length-1],li=pts.indexOf(last);
   s+='<circle cx="'+X(li).toFixed(1)+'" cy="'+Y(last.w).toFixed(1)+'" r="5.5" fill="var(--text)" stroke="var(--card)" stroke-width="2"/><text x="'+(X(li)-10).toFixed(1)+'" y="'+(Y(last.w)-12).toFixed(1)+'" text-anchor="end" font-size="13" font-weight="800" fill="var(--text)">'+last.w.toFixed(1)+'</text>';
+  s+='<circle class="pcx-hit" cx="'+X(li).toFixed(1)+'" cy="'+Y(last.w).toFixed(1)+'" r="13" fill="transparent" data-tip="'+pxEsc(pxTipDate(last.ds)+' · '+last.w.toFixed(1)+'kg')+'"/>';
   var lbl=days<=7?pts.map(function(p,k){return k;}):[0,Math.round((days-1)/3),Math.round((days-1)*2/3),days-1];
   lbl.forEach(function(k){var t=days<=7?pxWk(pts[k].ds):(k===days-1?'오늘':pxMD(pts[k].ds));s+='<text x="'+X(k).toFixed(1)+'" y="'+(H-7)+'" text-anchor="'+(days>7&&k===0?'start':days>7&&k===days-1?'end':'middle')+'" font-size="11" fill="var(--text3)" font-weight="'+(k===days-1?700:500)+'">'+t+'</text>';});
   s+='</svg>';
@@ -11173,6 +11219,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=docum
 (function(){var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){try{if(curPage==='dashboard')pxRender();}catch(e){}},200);});})();
 
 // ── 먼슬리 목표 ──
+function pxContact(e){
+  // 메일 앱이 없는 PC에서도 쓸 수 있게 주소를 복사해 둠
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText('alsdn88@gmail.com');toast('메일 주소를 복사했어요 · alsdn88@gmail.com');}}catch(err){}
+  return true;
+}
 function pxGoalList(c,ym){return(c.gm&&c.gm[ym])||[];}
 function pxGoalsRender(){
   var el=document.getElementById('pcx-goals');if(!el)return;
@@ -11368,13 +11419,14 @@ try{['g_cal_token','g_cal_exp','do_gcal_on','g_cal_tasks'].forEach(function(k){l
 var NF_NEWS=[
   {id:'2026-12-22a',date:'12월 22일',items:[
     {ic:'spark',t:'PC 대시보드 새 배치',d:'숫자 카드가 한 줄로 줄고, 옆에 이번 주 습관 완료율이 나란히 보여요. 오른쪽에는 프로필·먼슬리 목표·습관·식사가, 가운데 아래에는 데일리노트·메모·할 일이 가로 3단으로 모였어요. 날짜 이동은 제목 오른쪽으로 옮겼고 오른쪽 사이드바가 같은 높이에서 시작해요. 카드 제목은 흰 카드 밖으로 나왔어요.'},
-    {ic:'cal',t:'체중·운동 추이 차트',d:'체중은 점(매일)과 7일 평균선, 목표선으로, 운동과 공부는 막대로 보여요. 차트 줄 오른쪽 위 톱니바퀴에서 보고 싶은 차트만 켜고 끌 수 있어요.'},
+    {ic:'cal',t:'체중·운동 추이 차트',d:'체중은 매일 기록한 점을 선으로 이어 주고, 점에 마우스를 올리면 그날 체중이 말풍선으로 보여요. 목표선도 함께, 운동과 공부는 막대로 보여요. 차트 줄 오른쪽 위 톱니바퀴에서 보고 싶은 차트만 켜고 끌 수 있어요.'},
     {ic:'habit',t:'먼슬리 목표 체크리스트',d:'“먼슬리 목표”의 설정에서 이번 달에 이루고 싶은 것을 이름만 적어 추가하세요. 달성하면 눌러서 체크해요. 오른쪽에는 이번 달 목표만 보이고, 지난달 목표는 월간 리포트의 “먼슬리 목표”에서 달을 넘겨 가며 볼 수 있어요.'},
     {ic:'spark',t:'가운데 아래 세 칸 높이 통일',d:'데일리노트·메모·할 일 카드의 높이를 같게 맞췄어요. 내용이 넘치면 “더보기”를 눌러 펼치고 “접기”로 닫아요. 습관과 할 일 항목의 글자도 조금 줄였어요.'},
     {ic:'spark',t:'습관 카드 정리',d:'습관 카드 맨 위의 진행률 막대를 없애고 목록 높이를 줄였어요. 완료 개수는 제목 옆 숫자로 볼 수 있어요.'},
     {ic:'cal',t:'목표 체중',d:'체중 차트 오른쪽 위 톱니바퀴 메뉴 맨 아래에서 목표 체중을 입력하면 차트에 목표선이 그려져요.'},
     {ic:'spark',t:'구분선을 점선으로',d:'습관·할 일·식사·메모·데일리노트·먼슬리 목표의 줄이 카드 끝까지 닿지 않는 1px 점선으로 바뀌었어요.'},
-    {ic:'face',t:'일기에 비밀번호',d:'왼쪽 메뉴의 “일기”에 자물쇠가 생겼어요. 숫자 4자리 비밀번호를 정하면 일기 모아보기, 캘린더의 일기 보기 등 일기 내용을 보는 곳마다 물어봐요. 한 번 열면 3분 동안은 다시 묻지 않고, 검색 결과의 일기 내용은 잠금을 풀기 전까지 가려져요. 일기 화면에는 “일기 쓰기” 버튼도 생겼어요.'}]},
+    {ic:'face',t:'일기에 비밀번호',d:'왼쪽 메뉴의 “일기”에 자물쇠가 생겼어요. 숫자 4자리 비밀번호를 정하면 일기 모아보기, 캘린더의 일기 보기 등 일기 내용을 보는 곳마다 물어봐요. 한 번 열면 3분 동안은 다시 묻지 않고, 검색 결과의 일기 내용은 잠금을 풀기 전까지 가려져요. 일기 화면에는 “일기 쓰기” 버튼도 생겼어요.'},
+    {ic:'bell',t:'제작자에게 문의하기',d:'설정 맨 아래에 “문의하기”가 생겼어요. 불편한 점이나 바라는 기능을 메일로 보낼 수 있어요.'}]},
   {id:'2026-12-19a',date:'12월 19일',items:[
     {ic:'spark',t:'모바일 화면이 더 iOS답게',d:'아래 탭바가 iPhone 기본처럼 화면 아래에 붙고, 아이콘 밑에 이름이 보여요. 스크롤하면 위쪽 바가 흐리게 비치고 가는 선이 생겨요.'},
     {ic:'bell',t:'시트를 아래로 끌어서 닫기',d:'아래에서 올라오는 창을 손잡이나 위쪽에서 아래로 끌면 닫혀요. 다크모드는 iPhone처럼 검정 바탕으로 정리했어요.'}]},
