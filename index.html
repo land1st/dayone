@@ -3516,6 +3516,10 @@ body.dark{--pcd-dot:#46464A;}
 .pcx-tip.on{opacity:1;transform:none;}
 .pcx-tip::after{content:'';position:absolute;left:var(--ax,50%);bottom:-5px;width:10px;height:10px;margin-left:-5px;background:inherit;transform:rotate(45deg);border-radius:2px;}
 .pcx-tip.below::after{bottom:auto;top:-5px;}
+.sidebar .nav-ic{flex-shrink:0;margin-right:-2px;}
+.nav-item:has(.nav-ic) .nav-dot{display:none;}
+.nav-item .nav-ic{flex-shrink:0;}
+.sidebar .nav-item{gap:10px;}
 </style>
 </head>
 <body>
@@ -3638,14 +3642,14 @@ body.dark{--pcd-dot:#46464A;}
   </div>
 
   <div class="nav-wrap">
-    <div class="nav-item active" id="nav-dashboard" onclick="goPage('dashboard')"><div class="nav-dot"></div>대시보드</div>
-    <div class="nav-item" id="nav-calendar" onclick="goPage('calendar')"><div class="nav-dot"></div>캘린더</div>
-    <div class="nav-item" id="nav-stats" onclick="goPage('stats')"><div class="nav-dot"></div>통계</div>
-    <div class="nav-item" id="nav-monthly" onclick="goPage('monthly')"><div class="nav-dot"></div>월간 리포트</div>
-    <div class="nav-item" id="nav-schedule" onclick="goPage('schedule')"><div class="nav-dot"></div>주간 스케줄러</div>
-    <div class="nav-item" id="nav-notes" onclick="goPage('notes')"><div class="nav-dot"></div>데일리노트</div>
-    <div class="nav-item" id="nav-diary" onclick="pxDiaryOpen()"><div class="nav-dot"></div>일기<svg class="nav-lock" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
-    <div class="nav-item" id="nav-settings" onclick="goPage('settings')"><div class="nav-dot"></div>설정</div>
+    <div class="nav-item active" id="nav-dashboard" onclick="goPage('dashboard')"><div class="nav-dot"></div><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.5H9v5.5H5.5A1.5 1.5 0 0 1 4 19z"/></svg>홈</div>
+    <div class="nav-item" id="nav-calendar" onclick="goPage('calendar')"><div class="nav-dot"></div><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10.5h16"/></svg>캘린더</div>
+    <div class="nav-item" id="nav-stats" onclick="goPage('stats')"><div class="nav-dot"></div><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-7M12 20V5M18 20v-10"/></svg>통계</div>
+    <div class="nav-item" id="nav-monthly" onclick="goPage('monthly')"><div class="nav-dot"></div><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M14 3.5V8h4.5M9 13h6M9 16.5h6"/></svg>월간 리포트</div>
+    <div class="nav-item" id="nav-schedule" onclick="goPage('schedule')"><div class="nav-dot"></div><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>주간 스케줄러</div>
+    <div class="nav-item" id="nav-notes" onclick="goPage('notes')"><div class="nav-dot"></div><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4 3.5V16h-.5A1.5 1.5 0 0 1 5 14.5z"/><path d="M9 8.5h6M9 11.5h4"/></svg>데일리노트</div>
+    <div class="nav-item" id="nav-diary" onclick="pxDiaryOpen()"><div class="nav-dot"></div><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3H18v15.5H7.5A1.5 1.5 0 0 0 6 20z"/><path d="M6 20a1.5 1.5 0 0 0 1.5 1.5H18M10 7.5h5"/></svg>일기<svg class="nav-lock" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+    <div class="nav-item" id="nav-settings" onclick="goPage('settings')"><div class="nav-dot"></div><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>설정</div>
   </div>
 
   <div class="sidebar-widgets">
@@ -3747,11 +3751,11 @@ body.dark{--pcd-dot:#46464A;}
       <div class="logo">DAY ONE</div>
     </div>
     <div class="nav-wrap">
-      <div class="nav-item" id="dnav-dashboard" onclick="goPage('dashboard');closeDrawer();"><div class="nav-dot"></div>대시보드</div>
-      <div class="nav-item" id="dnav-calendar" onclick="goPage('calendar');closeDrawer();"><div class="nav-dot"></div>캘린더</div>
-      <div class="nav-item" id="dnav-stats" onclick="goPage('stats');closeDrawer();"><div class="nav-dot"></div>통계</div>
-      <div class="nav-item" id="dnav-monthly" onclick="goPage('monthly');closeDrawer();"><div class="nav-dot"></div>월간 리포트</div>
-      <div class="nav-item" id="dnav-settings" onclick="goPage('settings');closeDrawer();"><div class="nav-dot"></div>설정</div>
+      <div class="nav-item" id="dnav-dashboard" onclick="goPage('dashboard');closeDrawer();"><div class="nav-dot"></div><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.5H9v5.5H5.5A1.5 1.5 0 0 1 4 19z"/></svg>홈</div>
+      <div class="nav-item" id="dnav-calendar" onclick="goPage('calendar');closeDrawer();"><div class="nav-dot"></div><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10.5h16"/></svg>캘린더</div>
+      <div class="nav-item" id="dnav-stats" onclick="goPage('stats');closeDrawer();"><div class="nav-dot"></div><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-7M12 20V5M18 20v-10"/></svg>통계</div>
+      <div class="nav-item" id="dnav-monthly" onclick="goPage('monthly');closeDrawer();"><div class="nav-dot"></div><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M14 3.5V8h4.5M9 13h6M9 16.5h6"/></svg>월간 리포트</div>
+      <div class="nav-item" id="dnav-settings" onclick="goPage('settings');closeDrawer();"><div class="nav-dot"></div><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>설정</div>
     </div>
     <div class="sidebar-widgets" style="margin-top:8px;">
       <!-- 시계 -->
@@ -3796,7 +3800,7 @@ body.dark{--pcd-dot:#46464A;}
 <div class="main">
   <div class="topbar">
     <div class="topbar-left">
-      <span class="page-title" id="topbar-title">대시보드</span>
+      <span class="page-title" id="topbar-title">홈</span>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
       <button class="srch-btn" onclick="openSearch()" title="검색 (Ctrl+K)" aria-label="검색"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
@@ -5908,7 +5912,7 @@ function goPage(page){
     if(mn)mn.classList.toggle('active',p===page);
   });
 
-  const titles={dashboard:'대시보드',calendar:'캘린더',stats:'통계',settings:'설정',monthly:'월간 리포트',schedule:'주간 스케줄러',notes:'데일리노트',diary:'일기'};
+  const titles={dashboard:'홈',calendar:'캘린더',stats:'통계',settings:'설정',monthly:'월간 리포트',schedule:'주간 스케줄러',notes:'데일리노트',diary:'일기'};
   document.getElementById('topbar-title').textContent=titles[page]||page;
   document.getElementById('date-nav-wrap').style.display=page==='dashboard'?'flex':'none';
 
@@ -11472,7 +11476,7 @@ var NF_GUIDE_M=[
   {t:'설정',s:['오늘 화면 오른쪽 위 버튼으로 열어요.','테마 컬러, 화면 모드, 습관 관리를 바꿔요.','계정·동기화에서 Google Drive를 연결하고, 데이터는 내보내거나 가져와요.']}
 ];
 var NF_GUIDE_PC=[
-  {t:'대시보드',s:['오늘 완료, 체중, 운동, 공부를 한눈에 봐요.','습관은 체크해서 완료로 표시해요.','지난 일주일 습관 완료율은 가운데 주간 카드에서 보고, 화살표로 지난 주를 넘겨봐요.','할 일은 오늘·내일 탭으로 나눠 추가해요.','메모는 입력창에 적고 Enter로 저장해요.']},
+  {t:'홈',s:['오늘 완료, 체중, 운동, 공부를 한눈에 봐요.','습관은 체크해서 완료로 표시해요.','지난 일주일 습관 완료율은 가운데 주간 카드에서 보고, 화살표로 지난 주를 넘겨봐요.','할 일은 오늘·내일 탭으로 나눠 추가해요.','메모는 입력창에 적고 Enter로 저장해요.']},
   {t:'캘린더',s:['날짜를 누르면 그날의 기록이 오른쪽에 나와요.','“이날 기록 열기”로 그날의 대시보드로 이동해요.','날짜 아래 점은 습관(파랑)·운동(검정)·일기(회색) 기록이 있다는 뜻이에요.']},
   {t:'통계',s:['지난 30일의 습관 달성률, 체중 추이, 운동 추이를 한눈에 봐요.','습관 한 칸이 하루이고, 검정 칸은 한 날이에요. 오른쪽에 달성률과 연속일이 나와요.','위쪽 카드의 증감은 그 전 30일과 비교한 값이에요.']},
   {t:'월간 리포트',s:['위쪽 화살표로 달을 옮기고, “이번 달”로 돌아와요.','습관은 한 칸이 하루이고, 인디고 칸이 한 날이에요.','위쪽 카드의 증감은 지난달 같은 기간과 비교한 값이에요.']},
