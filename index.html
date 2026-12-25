@@ -5292,10 +5292,14 @@ body.dark{--pcd-dot:#46464A;}
 <!-- DIARY EDITOR MODAL -->
 <div class="modal-bg" id="modal-diary-editor">
   <div class="modal" style="width:580px;" onclick="event.stopPropagation()">
-    <button class="modal-close" onclick="closeModal('modal-diary-editor')">×</button>
+    <button class="modal-close" onclick="pxDiaryEditorClose()">×</button>
     <div class="modal-title">일기 편집</div>
     <div class="form-row">
-      <label class="form-lbl">오늘의 기분</label>
+      <label class="form-lbl">날짜</label>
+      <input class="form-input" id="diary-date" type="date" onchange="pxDiaryDate(this.value)" aria-label="일기 날짜">
+    </div>
+    <div class="form-row">
+      <label class="form-lbl">기분</label>
       <div class="diary-mood-editor-row" id="diary-mood-row">
         <div class="dme-btn" data-mood="1" onclick="setDiaryMood(1)"><span class="dme-emoji">😔</span><span class="dme-lbl">울적함</span></div>
         <div class="dme-btn" data-mood="2" onclick="setDiaryMood(2)"><span class="dme-emoji">😐</span><span class="dme-lbl">보통</span></div>
@@ -5312,7 +5316,7 @@ body.dark{--pcd-dot:#46464A;}
       <input class="form-input" id="diary-tag-inp" type="text" placeholder="#태그 입력..." style="margin-top:6px;"
         onkeydown="if(event.key==='Enter'){event.preventDefault();addDiaryTag();}">
     </div>
-    <div class="modal-btns"><button class="btn-cancel" onclick="closeModal('modal-diary-editor')">취소</button><button class="btn-save" onclick="saveDiaryEditor()">저장</button></div>
+    <div class="modal-btns"><button class="btn-cancel" onclick="pxDiaryEditorClose()">취소</button><button class="btn-save" onclick="saveDiaryEditor()">저장</button></div>
   </div>
 </div>
 
@@ -6861,6 +6865,7 @@ function openDiaryEditor(){
   _diaryTags=d.diaryTags?[...d.diaryTags]:[];
   renderTagEditor();
   renderDiaryMood(d.diaryMood||0);
+  const dd=document.getElementById('diary-date');if(dd){dd.max=todayStr();dd.value=curDateStr;}
   document.getElementById('modal-diary-editor')?.classList.add('open');
 }
 
@@ -6877,6 +6882,7 @@ function saveDiaryEditor(){
   renderDiaryPreview(d);
   try{if(typeof pxDiaryRender==='function'&&document.getElementById('page-diary').classList.contains('active'))pxDiaryRender();}catch(e){}
   closeModal('modal-diary-editor');
+  try{pxDiaryRestore();}catch(e){}
   toast('일기 저장 ✓');
   mobSyncNow();
 }
@@ -11372,11 +11378,34 @@ function pxDiaryRender(){
   list.innerHTML=keys.length?keys.map(function(k){var d=all[k],p=k.split('-').map(Number);
     return'<button type="button" class="pxd-item" onclick="pxDiaryEdit(\''+k+'\')"><div class="pxd-d">'+p[0]+'년 '+p[1]+'월 '+p[2]+'일 '+pxWk(k)+'요일</div>'+(d.diaryTitle?'<div class="pxd-it">'+pxEsc(d.diaryTitle)+'</div>':'')+(d.diary?'<div class="pxd-b">'+pxEsc(d.diary)+'</div>':'')+'</button>';}).join(''):'<div class="pcx-empty">대시보드의 일기 카드에서 오늘 일기를 써 보세요</div>';
 }
+var _pxDW=null;
+function pxDiaryRestore(){
+  if(_pxDW&&curDateStr!==_pxDW){curDateStr=_pxDW;updateDateLabel();loadDay(curDateStr);}
+  _pxDW=null;
+}
+function pxDiaryEditorClose(){closeModal('modal-diary-editor');try{pxDiaryRestore();}catch(e){}}
 function pxDiaryEdit(ds){
-  curDateStr=ds;updateDateLabel();loadDay(ds);openDiaryEditor();
+  _pxDW=curDateStr;curDateStr=ds;updateDateLabel();loadDay(ds);openDiaryEditor();
 }
 function pxDiaryWrite(){
-  curDateStr=todayStr();updateDateLabel();loadDay(curDateStr);openDiaryEditor();
+  _pxDW=curDateStr;curDateStr=todayStr();updateDateLabel();loadDay(curDateStr);openDiaryEditor();
+}
+function pxDiaryDate(v,skipDirty){
+  var inp=document.getElementById('diary-date');
+  if(!v){if(inp)inp.value=curDateStr;return;}
+  if(v===curDateStr)return;
+  if(v>todayStr()){if(inp)inp.value=curDateStr;toast('오늘 이후 날짜는 고를 수 없어요');return;}
+  var cur=getDayData(curDateStr);
+  var dirty=((document.getElementById('diary-title').value||'')!==(cur.diaryTitle||''))||((document.getElementById('diary-body').value||'')!==(cur.diary||''));
+  if(dirty&&!skipDirty&&!confirm('작성 중인 내용이 사라져요. 날짜를 바꿀까요?')){if(inp)inp.value=curDateStr;return;}
+  var t=getDayData(v);
+  if((t.diary||t.diaryTitle)&&!pxDiaryUnlocked()){
+    if(inp)inp.value=curDateStr;
+    pxDiaryGuard(function(){pxDiaryDate(v,true);});
+    return;
+  }
+  if(_pxDW==null)_pxDW=curDateStr;
+  curDateStr=v;updateDateLabel();loadDay(v);openDiaryEditor();
 }
 </script>
 
