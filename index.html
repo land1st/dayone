@@ -3250,6 +3250,7 @@ body.dark #page-schedule{--sc-vac:rgba(142,162,255,.16);--sc-vacbg:rgba(142,162,
 .sched-kind-seg button:focus-visible{outline:2px solid #2D4BE0;outline-offset:1px;}
 }
 </style>
+
 <style id="n3-chip-style">
 #mob-root .n3-mc{margin-top:12px;}
 #mob-root .n3-mc-pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 12px;border-radius:22px;border:1.4px dashed var(--n-ring,#C7C7CC);background:var(--n-card);color:var(--n-t2);font-family:inherit;font-size:15px;font-weight:600;letter-spacing:-.2px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s;}
@@ -3520,6 +3521,70 @@ body.dark{--pcd-dot:#46464A;}
 .nav-item:has(.nav-ic) .nav-dot{display:none;}
 .nav-item .nav-ic{flex-shrink:0;}
 .sidebar .nav-item{gap:10px;}
+</style>
+<style id="n3-mobhome-style">
+@media(max-width:680px){
+  #mob-root .n3-mc{margin-top:0;}
+  #mob-root .n3-mc-pill{display:none;}
+  #mob-root .n3-mc-pick{margin-top:6px;}
+  #mob-root .n3-head .n3-gear{margin-left:0;}
+  #mob-root .n3-head>div:nth-child(2){flex:1;min-width:0;}
+  .n3-mood{width:44px;height:44px;border-radius:50%;border:0;background:var(--n-card);color:var(--n-t2);display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .n3-mood.open{box-shadow:0 0 0 2px var(--n-ind);}
+  .n3-mood .n3-emo{display:flex;align-items:center;justify-content:center;}
+  /* 주간 칩 */
+  .n3-wkc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px;}
+  .n3-wkc-b{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;border:0;border-radius:14px;background:var(--n-card);color:var(--n-t2);font-family:inherit;font-size:11px;font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .n3-wkc-b b{font-size:15px;font-weight:700;color:var(--n-text);margin-bottom:2px;font-variant-numeric:tabular-nums;}
+  .n3-wkc-b .t{stroke:var(--n-track);}.n3-wkc-b .f{stroke:var(--n-ind);}
+  .n3-wkc-b.fut{opacity:.45;cursor:default;}
+  .n3-wkc-b.cur{background:var(--n-ind);color:var(--n-on);}
+  .n3-wkc-b.cur b{color:var(--n-on);}
+  .n3-wkc-b.cur .t{stroke:rgba(128,128,128,.4);}.n3-wkc-b.cur .f{stroke:var(--n-on);}
+  /* 완료 링 카드 */
+  .n3-sum2{display:flex;align-items:center;gap:16px;padding:16px;}
+  .n3-ring{position:relative;width:92px;height:92px;flex-shrink:0;}
+  .n3-ring .t{stroke:var(--n-track);}.n3-ring .f{stroke:var(--n-ind);transition:stroke-dasharray .35s;}
+  .n3-ring-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .n3-ring-v{font-size:26px;font-weight:700;letter-spacing:-.8px;line-height:1.1;font-variant-numeric:tabular-nums;}
+  .n3-ring-v small{font-size:13px;font-weight:600;color:var(--n-t2);margin-left:1px;letter-spacing:0;}
+  .n3-ring-l{font-size:11px;font-weight:500;color:var(--n-t2);margin-top:1px;}
+  .n3-sum2-r{flex:1;min-width:0;}
+  .n3-sum2-row{display:flex;justify-content:space-between;gap:12px;}
+  .n3-sum2 .n3-btn.n3-wtb{width:auto;background:transparent;padding:0;text-align:left;}
+  .n3-sum-pill{margin-top:12px;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--n-track);color:var(--n-text);}
+  /* 운동·공부 카드: 세로 */
+  #mob-root .n3-two .n3-mini{flex-direction:column;align-items:stretch;gap:0;padding:14px 14px 12px;min-height:0;}
+  #mob-root .n3-two .n3-mini-i{display:none;}
+  #mob-root .n3-two .n3-mini-t{flex:none;gap:4px;}
+  #mob-root .n3-two .n3-big{font-size:28px;letter-spacing:-.9px;}
+  #mob-root .n3-two .n3-mini-g{width:100%;height:54px;margin:10px 0 0;gap:6px;}
+  #mob-root .n3-two .n3-mini-g i{border-radius:5px;}
+  #mob-root .n3-two .n3-mini-g svg{display:block;}
+  /* 먼슬리 목표 */
+  .n3-goal-set{border:0;background:transparent;color:var(--n-ind);font-family:inherit;font-size:13px;font-weight:700;padding:6px 0 6px 4px;cursor:pointer;}
+  .n3-goal-e{font-size:13px;color:var(--n-t2);padding:4px 0 14px;}
+  .n3-gr{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;font-family:inherit;font-size:15px;font-weight:500;color:var(--n-text);text-align:left;padding:11px 0;border-top:.5px solid var(--n-div);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .n3-gr i{width:22px;height:22px;border-radius:50%;border:1.6px solid var(--n-ring);display:flex;align-items:center;justify-content:center;color:transparent;flex-shrink:0;}
+  .n3-gr.on i{background:var(--n-ind);border-color:var(--n-ind);color:var(--n-on);}
+  .n3-gr.on span{color:var(--n-t2);}
+  #mob-root .m2-habit-chk.on svg{stroke:var(--n-on,#fff);}
+  /* PC 대시보드와 같은 컨셉: 블랙 UI + 인디고 데이터 포인트 */
+  #mob-root[data-theme="black"]{--m-ac:#2D4BE0;--m-acbg:#E8ECFC;--m-acon:#fff;}
+  body.dark #mob-root[data-theme="black"]{--m-ac:#8EA2FF;--m-acbg:rgba(142,162,255,.16);--m-acon:#14161f;}
+  #mob-root[data-theme="black"] .n3-ring .f,
+  #mob-root[data-theme="black"] .n3-wkc-b:not(.cur) .f{stroke:var(--m-ac);}
+  #mob-root[data-theme="black"] .n3-two .n3-mini-g i{background:var(--m-ac);}
+  #mob-root[data-theme="black"] .n3-two .n3-mini-g i.zero,
+  #mob-root[data-theme="black"] .n3-two .n3-mini-g i.fut{background:var(--n-track);}
+  #mob-root[data-theme="black"] .n3-two .n3-mini-g polyline{stroke:var(--m-ac);}
+  #mob-root[data-theme="black"] .n3-two .n3-mini-g circle:not(:only-child){fill:var(--m-ac);}
+  #mob-root[data-theme="black"] .m2-habit-chk.on{background:var(--m-ac);border-color:var(--m-ac);}
+  #mob-root[data-theme="black"] .m2-habit-chk.on svg{stroke:var(--m-acon);}
+  #mob-root[data-theme="black"] .n3-gr.on i{background:var(--m-ac);border-color:var(--m-ac);color:var(--m-acon);}
+  #mob-root[data-theme="black"] .n3-goal-set{color:var(--m-ac);}
+  #mob-root[data-theme="black"] .n3-sum-pill{background:var(--m-acbg);color:var(--m-ac);}
+}
 </style>
 </head>
 <body>
@@ -4402,6 +4467,7 @@ body.dark{--pcd-dot:#46464A;}
 <div class="n3-head" id="mob-header">
   <div class="n3-avatar" id="mob-avatar" onclick="mobOpenDrawer()" role="button" tabindex="0" aria-label="프로필 열기">🙂</div>
   <div><div class="n3-head-d" id="n3-date"></div><div class="n3-head-g" id="m2-greet">안녕하세요</div></div>
+  <button type="button" class="n3-mood" id="n3-mood-btn" onclick="mobMoodChipToggle()" aria-expanded="false" aria-controls="n3-mc-pick" aria-label="기분 기록하기"></button>
   <button class="n3-gear" onclick="mobGoPage('settings')" aria-label="설정"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </div>
 
@@ -4414,13 +4480,19 @@ body.dark{--pcd-dot:#46464A;}
     <div class="n3-mc-pick" id="n3-mc-pick" role="group" aria-label="기분 고르기" hidden></div>
   </div>
 
-  <!-- 오늘의 현황 (한 줄) -->
-  <div class="n3-card n3-sum">
-    <div class="n3-sum-c"><div class="n3-sum-l">오늘 완료</div><div class="n3-sum-v"><span id="n3-sum-done">0</span><small id="n3-sum-total">/ 0</small></div><div class="n3-bar-t"><div class="n3-bar-f" id="n3-sum-bar"></div></div></div>
-    <div class="n3-sum-c"><div class="n3-sum-l">연속 기록</div><div class="n3-sum-v" id="m2-streak-val">0일</div></div>
-    <button class="n3-sum-c n3-btn" id="m2-hero-wt" onclick="mobTileWtTap()" aria-label="체중 기록">
-      <div class="n3-sum-l">체중</div><div class="n3-sum-v"><span id="m2-hero-wt-num">--</span><small>kg</small></div><div class="n3-sum-d" id="m2-hero-wt-diff" style="display:none;"></div>
-    </button>
+  <!-- 이번 주 습관 달성 -->
+  <div class="n3-wkc" id="n3-wkc" role="group" aria-label="이번 주 습관 달성"></div>
+
+  <!-- 오늘의 현황 (링) -->
+  <div class="n3-card n3-sum2">
+    <div class="n3-ring"><svg width="92" height="92" viewBox="0 0 92 92" aria-hidden="true"><circle class="t" cx="46" cy="46" r="40" fill="none" stroke-width="10"/><circle class="f" id="n3-sum-ring" cx="46" cy="46" r="40" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 251.3" transform="rotate(-90 46 46)"/></svg><div class="n3-ring-c"><div class="n3-ring-v"><span id="n3-sum-done">0</span><small id="n3-sum-total">/ 0</small></div><div class="n3-ring-l">오늘 완료</div></div></div>
+    <div class="n3-sum2-r">
+      <div class="n3-sum2-row">
+        <div><div class="n3-sum-l">연속 기록</div><div class="n3-sum-v" id="m2-streak-val">0일</div></div>
+        <button class="n3-btn n3-wtb" id="m2-hero-wt" onclick="mobTileWtTap()" aria-label="체중 기록"><div class="n3-sum-l">체중</div><div class="n3-sum-v"><span id="m2-hero-wt-num">--</span><small>kg</small></div></button>
+      </div>
+      <div class="n3-sum-pill" id="m2-hero-wt-diff" style="display:none;"></div>
+    </div>
   </div>
 
   <!-- 공부 · 운동 (한 줄로 작게, 이번 주 막대는 오른쪽) -->
@@ -4450,6 +4522,12 @@ body.dark{--pcd-dot:#46464A;}
     <div class="m2-habit-group-body">
       <div class="m2-habit-list-inner" id="m2-habit-list-morning"></div>
     </div>
+  </div>
+
+  <!-- 먼슬리 목표 -->
+  <div class="n3-card" id="n3-goal-card">
+    <div class="n3-card-h"><span class="n3-card-t">먼슬리 목표</span><span style="display:flex;align-items:center;gap:10px;"><span class="n3-card-s" id="n3-goal-s"></span><button type="button" class="n3-goal-set" onclick="pxGoalOpen()">설정</button></span></div>
+    <div id="n3-goal-list"></div>
   </div>
 
   <!-- 식사 기록 (기본: 접힘) -->
@@ -8284,6 +8362,7 @@ function mobRenderHero(d,habits){
   const n3d=document.getElementById('n3-sum-done');if(n3d)n3d.textContent=done;
   const n3t=document.getElementById('n3-sum-total');if(n3t)n3t.textContent='/ '+total;
   const n3b=document.getElementById('n3-sum-bar');if(n3b)n3b.style.width=pct+'%';
+  const n3r=document.getElementById('n3-sum-ring');if(n3r){const C=2*Math.PI*40;n3r.setAttribute('stroke-dasharray',(C*pct/100).toFixed(1)+' '+C.toFixed(1));}
 
   // 히어로 카드 오른쪽: 체중
   const heroWtNum=document.getElementById('m2-hero-wt-num');
@@ -8304,7 +8383,7 @@ function mobRenderHero(d,habits){
       if(prevW!=null){
         const diff=(d.weight-prevW).toFixed(1);
         heroWtDiff.style.display='inline-block';
-        heroWtDiff.textContent=(diff>0?'+':'')+diff;
+        heroWtDiff.textContent=(diff>0?'▲ ':diff<0?'▼ ':'± ')+Math.abs(diff)+'kg · 이전 기록 대비';
       }else{
         heroWtDiff.style.display='none';
       }
@@ -9328,6 +9407,8 @@ function mobRenderWeekMood(){
   pill.classList.toggle('done',v>0);
   pill.classList.toggle('open',n3MoodOpen);
   pill.setAttribute('aria-expanded',n3MoodOpen?'true':'false');
+  const mb=document.getElementById('n3-mood-btn');
+  if(mb){mb.innerHTML=v?n3Face(v,28):N3_MC_LINE;mb.classList.toggle('done',v>0);mb.classList.toggle('open',n3MoodOpen);mb.setAttribute('aria-expanded',n3MoodOpen?'true':'false');mb.setAttribute('aria-label',who+(v?' 기분 '+N3_MOOD_LABEL[v]+', 눌러서 바꾸기':' 기분 기록하기'));}
   if(v){
     if(ic)ic.innerHTML=n3Face(v,24);
     if(tx)tx.textContent=who+'은 '+N3_MOOD_LABEL[v];
@@ -9359,8 +9440,12 @@ function mobMoodSet(ds,v){
 }
 
 // ── 공부 · 운동 미니 그래프 (이번 주, 일~토) ──
+function n3MonWeek(){
+  const b0=new Date(curDateStr+'T00:00:00'),mon=new Date(b0);mon.setDate(b0.getDate()-((b0.getDay()+6)%7));
+  return [0,1,2,3,4,5,6].map(i=>{const x=new Date(mon);x.setDate(mon.getDate()+i);return localDateStr(x);});
+}
 function n3RenderMiniBars(){
-  const all=getAllData(),today=todayStr(),dates=n3WeekDates();
+  const all=getAllData(),today=todayStr(),dates=n3MonWeek();
   const minutes=(dd,k)=>{
     if(k==='study')return (dd.study||[]).reduce((s,x)=>s+(x.dur||0),0);
     const ex=dd.exercises||(dd.exercise?[dd.exercise]:[]);
@@ -9371,14 +9456,53 @@ function n3RenderMiniBars(){
     if(!el)return;
     const vals=dates.map(ds=>ds>today?null:minutes(all[ds]||{},k));
     const mx=Math.max(1,...vals.map(v=>v||0));
+    if(k==='study'){
+      const W=140,H=54,px=i=>6+i*(W-12)/6,py=v=>H-6-(v/mx)*(H-14);
+      const pts=vals.map((v,i)=>v==null?null:[px(i),py(v)]).filter(Boolean);
+      const ci=dates.indexOf(curDateStr),cv=vals[ci];
+      el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="'+W+'" y1="'+(H-3)+'" y2="'+(H-3)+'" stroke="var(--n-track)" stroke-width="1.5"/>'+(pts.length>1?'<polyline points="'+pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')+'" fill="none" stroke="var(--n-indf)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>':'')+(cv!=null?'<circle cx="'+px(ci).toFixed(1)+'" cy="'+py(cv).toFixed(1)+'" r="4.5" fill="var(--n-indf)"/>':'')+'</svg>';
+      return;
+    }
     el.innerHTML=vals.map((v,i)=>{
       if(v==null)return '<i class="fut"></i>';
-      const h=v?Math.max(6,Math.round(v/mx*32)):4;
+      const h=v?Math.max(8,Math.round(v/mx*50)):4;
       const cls=dates[i]===curDateStr?'cur':(v?'dim':'zero');
       return `<i class="${cls}" style="height:${h}px"></i>`;
     }).join('');
   });
 }
+
+// ── 이번 주 습관 달성 칩 ──
+function n3RenderWkChips(){
+  const el=document.getElementById('n3-wkc');if(!el)return;
+  const all=getAllData(),today=todayStr(),habits=getHabits(),tot=habits.length;
+  const C=2*Math.PI*8;
+  el.innerHTML=n3MonWeek().map(ds=>{
+    const dd=all[ds]||{},n=tot?habits.filter(h=>dd.habits&&dd.habits[habitName(h)]).length:0;
+    const f=ds>today,pct=tot&&!f?n/tot:0,cur=ds===curDateStr;
+    const d=new Date(ds+'T00:00:00');
+    return `<button type="button" class="n3-wkc-b${cur?' cur':''}${f?' fut':''}" onclick="n3WkcGo('${ds}')" aria-label="${n3DateLbl(ds)} 습관 ${n}/${tot}"${cur?' aria-current="date"':''}><span>${N3_DAYS[d.getDay()]}</span><b>${d.getDate()}</b><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle class="t" cx="11" cy="11" r="8" fill="none" stroke-width="3"/><circle class="f" cx="11" cy="11" r="8" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(C*pct).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 11 11)"/></svg></button>`;
+  }).join('');
+}
+function n3WkcGo(ds){
+  if(ds>todayStr()||ds===curDateStr)return;
+  curDateStr=ds;
+  try{updateDateLabel();}catch(e){}
+  try{loadDay(ds);}catch(e){}
+}
+
+// ── 먼슬리 목표 (모바일 카드) ──
+function n3GoalsRender(){
+  const el=document.getElementById('n3-goal-list');if(!el)return;
+  const c=pxCfg(),ym=todayStr().slice(0,7),list=pxGoalList(c,ym);
+  const n=list.filter(g=>g.done).length;
+  const sEl=document.getElementById('n3-goal-s');
+  if(sEl)sEl.textContent=(+ym.slice(5,7))+'월'+(list.length?' · '+n+'/'+list.length:'');
+  if(!list.length){el.innerHTML='<div class="n3-goal-e">이번 달에 이루고 싶은 것을 “설정”에서 추가해 보세요</div>';return;}
+  el.innerHTML=list.map(g=>{const on=!!g.done;
+    return `<button type="button" class="n3-gr${on?' on':''}" onclick="n3GoalToggle('${g.id}')" aria-pressed="${on}"><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i><span>${pxEsc(g.name)}</span></button>`;}).join('');
+}
+function n3GoalToggle(id){pxGoalToggle(id);n3GoalsRender();if(typeof mobSyncNow==='function')try{mobSyncNow();}catch(e){}}
 
 // ── 식사 기록 접기 (기본: 접힘) ──
 let n3MealOpen=false;
@@ -9550,7 +9674,7 @@ function n3Mix(a,b,t){
 }
 function n3GetTheme(){
   try{const o=JSON.parse(localStorage.getItem('do_theme')||'null');if(o&&o.k&&N3_THEMES.some(t=>t.k===o.k))return o;}catch(e){}
-  return {k:'indigo',t:0};
+  return {k:'black',t:0};
 }
 function n3ApplyTheme(){
   const root=document.getElementById('mob-root');
@@ -9601,6 +9725,8 @@ function mobRender(){
   const habits=getHabits();
   mobUpdateGreeting();
   mobRenderHero(d,habits);
+  try{n3RenderWkChips();}catch(e){}
+  try{n3GoalsRender();}catch(e){}
   mobRenderHabits(d,habits);
   renderMemoList();
   mobRenderMeals(d);
@@ -11272,7 +11398,7 @@ function pxGoalDel(i){_pxgRows.splice(i,1);pxGoalRows();}
 function pxGoalSave(){
   var c=pxCfg(),ym=todayStr().slice(0,7);
   c.gm[ym]=_pxgRows.filter(function(r){return(r.name||'').trim();}).map(function(r){return{id:r.id,name:String(r.name).trim().slice(0,30),done:r.done?1:0};});
-  pxCfgSave(c);closeModal('modal-pxgoal');pxRender();toast('먼슬리 목표 저장 ✓');
+  pxCfgSave(c);closeModal('modal-pxgoal');pxRender();try{n3GoalsRender();}catch(e){}toast('먼슬리 목표 저장 ✓');
 }
 // 월간 리포트: 선택한 달의 목표 보기
 function pxMrGoals(y,m){
@@ -11450,6 +11576,10 @@ function pxDiaryDate(v,skipDirty){
 var NF_KEY='do_news_seen'; // 이 기기에서 마지막으로 본 안내 id (Drive 동기화 대상 아님)
 try{['g_cal_token','g_cal_exp','do_gcal_on','g_cal_tasks'].forEach(function(k){localStorage.removeItem(k);});}catch(e){}
 var NF_NEWS=[
+  {id:'2026-12-27a',date:'12월 27일',items:[
+    {ic:'spark',t:'모바일 오늘 화면 새 디자인',d:'맨 위에 이번 주 습관 달성 링이 요일별로 보이고, 날짜를 누르면 그날로 이동해요. 오늘 완료는 큰 링으로, 공부는 선 그래프·운동은 막대 그래프로 바뀌었어요. 기분 기록은 인사말 오른쪽 얼굴 버튼으로 옮겼어요.'},
+    {ic:'habit',t:'먼슬리 목표를 모바일에서도',d:'습관 아래에서 이번 달 목표를 눌러 체크하고, “설정”에서 목표를 추가할 수 있어요. 기본 포인트 색은 블랙으로 바뀌었고, 설정의 테마 컬러에서 인디고 등 다른 색으로 바꿀 수 있어요.'}
+  ]},
   {id:'2026-12-22a',date:'12월 22일',items:[
     {ic:'spark',t:'PC 대시보드 새 배치',d:'숫자 카드가 한 줄로 줄고, 옆에 이번 주 습관 완료율이 나란히 보여요. 오른쪽에는 프로필·먼슬리 목표·습관·식사가, 가운데 아래에는 데일리노트·메모·할 일이 가로 3단으로 모였어요. 날짜 이동은 제목 오른쪽으로 옮겼고 오른쪽 사이드바가 같은 높이에서 시작해요. 카드 제목은 흰 카드 밖으로 나왔어요.'},
     {ic:'cal',t:'체중·운동 추이 차트',d:'체중은 매일 기록한 점을 선으로 이어 주고, 점에 마우스를 올리면 그날 체중이 말풍선으로 보여요. 목표선도 함께, 운동과 공부는 막대로 보여요. 차트 줄 오른쪽 위 톱니바퀴에서 보고 싶은 차트만 켜고 끌 수 있어요.'},
