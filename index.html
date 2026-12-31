@@ -3586,6 +3586,64 @@ body.dark{--pcd-dot:#46464A;}
   #mob-root[data-theme="black"] .n3-sum-pill{background:var(--m-acbg);color:var(--m-ac);}
 }
 </style>
+<style id="rc-style">
+#rc-root{position:fixed;inset:0;z-index:24000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-family:inherit;-webkit-font-smoothing:antialiased}
+#rc-root.open{display:flex}
+#rc-root *{box-sizing:border-box}
+.rc-card{outline:none;position:relative;width:min(420px,100vw);height:min(780px,100vh);height:min(780px,100dvh);border-radius:32px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);user-select:none;-webkit-user-select:none}
+.rc-sl{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .25s;background:var(--bg);color:var(--fg)}
+.rc-sl.on{opacity:1}
+.rc-sl.on .rc-btn{pointer-events:auto}
+.rc-dark{--bg:#000;--fg:#fff;--sub:#9A9AA2;--chip:#1C1C1E;--ac:#8EA2FF;--tr:rgba(255,255,255,.14)}
+.rc-light{--bg:#F2F2F7;--fg:#111;--sub:#6B6B75;--chip:#fff;--ac:#2D4BE0;--tr:#D4D4DA}
+.rc-ind{--bg:#2D4BE0;--fg:#fff;--sub:rgba(255,255,255,.74);--chip:rgba(255,255,255,.18);--ac:#fff;--tr:rgba(255,255,255,.28)}
+.rc-bar{position:absolute;top:16px;left:16px;right:16px;display:flex;gap:4px;z-index:5}
+.rc-bar i{flex:1;height:3px;border-radius:2px;background:rgba(128,128,140,.4);overflow:hidden}
+.rc-bar i.on{background:var(--rc-bf,#fff)}
+.rc-top{position:absolute;top:30px;left:24px;right:16px;display:flex;justify-content:space-between;align-items:center;z-index:5;font-size:14px;font-weight:600;color:var(--sub)}
+.rc-x{width:32px;height:32px;border-radius:50%;border:0;background:var(--chip);color:var(--fg);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.rc-b{position:absolute;left:30px;right:30px;top:112px;bottom:44px;display:flex;flex-direction:column}
+.rc-k{font-size:17px;font-weight:600;color:var(--sub);margin-bottom:10px}
+.rc-big{font-size:84px;font-weight:800;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.rc-big small{font-size:28px;font-weight:700;letter-spacing:-.02em;margin-left:6px}
+.rc-t{font-size:32px;font-weight:800;letter-spacing:-.035em;line-height:1.25}
+.rc-p{font-size:16px;line-height:1.5;color:var(--sub);margin-top:14px}
+.rc-p b{color:var(--fg)}
+.rc-c{background:var(--chip);border-radius:22px;padding:18px 20px}
+.rc-2{display:flex;gap:12px}.rc-2>.rc-c{flex:1;min-width:0}
+.rc-n{font-size:42px;font-weight:800;letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums}
+.rc-n small{font-size:16px;font-weight:700;margin-left:3px;letter-spacing:0}
+.rc-l{font-size:13px;font-weight:600;color:var(--sub);margin-bottom:6px}
+.rc-ac{color:var(--ac)}
+.rc-bars{display:flex;align-items:flex-end;gap:6px;height:170px}
+.rc-bars>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.rc-bars i{display:block;width:100%;border-radius:6px;background:var(--tr);min-height:4px}
+.rc-bars i.hi{background:var(--ac)}
+.rc-bars span{font-size:11px;color:var(--sub)}
+.rc-track{height:10px;border-radius:5px;background:var(--tr);overflow:hidden;margin:8px 0 12px}
+.rc-track i{display:block;height:100%;background:var(--ac)}
+.rc-ind .rc-track i{background:#fff}
+.rc-seg{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px}
+.rc-seg i{display:block;min-width:0}
+.rc-tap{position:absolute;top:80px;bottom:0;z-index:4}
+.rc-tap.l{left:0;width:34%}.rc-tap.r{right:0;width:66%}
+.rc-arr{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:24px;cursor:pointer;display:none;align-items:center;justify-content:center}
+.rc-arr.l{left:calc(50% - 210px - 76px)}.rc-arr.r{right:calc(50% - 210px - 76px)}
+.rc-arr:hover{background:rgba(255,255,255,.28)}
+.rc-hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:var(--sub);opacity:.75;z-index:5;pointer-events:none}
+.rc-btns{margin-top:40px;display:flex;flex-direction:column;gap:12px}
+.rc-btn{height:52px;border-radius:16px;border:0;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;position:relative;z-index:6}
+.rc-btn.p{background:#fff;color:#000}.rc-btn.s{background:#1C1C1E;color:#fff;font-weight:600}
+.rc-entry{display:flex;align-items:center;justify-content:space-between;width:100%;margin:0 0 14px;padding:16px 18px;border:0;border-radius:18px;background:#2D4BE0;color:#fff;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;text-align:left}
+.rc-entry small{display:block;font-size:12px;font-weight:500;opacity:.8;margin-top:3px}
+.nfp-foot .nf-btn,.nfp-foot .nf-chk{white-space:nowrap}
+.nf-btn.rc-pop{width:100%;background:#2D4BE0;color:#fff;margin-top:12px}
+.rc-h2{display:none}
+@media(min-width:900px){.rc-arr{display:flex}.rc-h1{display:none}.rc-h2{display:inline}}
+@media(max-width:680px){.rc-card{width:100vw;height:100vh;height:100dvh;border-radius:0}.rc-b{top:104px;bottom:34px}.rc-big{font-size:76px}}
+@media(max-height:700px){.rc-b{top:96px;bottom:30px}.rc-big{font-size:64px}.rc-t{font-size:28px}.rc-bars{height:120px}}
+@media(prefers-reduced-motion:reduce){.rc-sl{transition:none}}
+</style>
 </head>
 <body>
 
@@ -11543,6 +11601,7 @@ function pxDiaryDate(v,skipDirty){
   <div class="nf-poptitle" id="nfm-pop-t">새로운 기능이<br>추가됐어요</div>
   <div id="nfm-pop-items"></div>
   <label class="nf-chk nfm-chk"><input type="checkbox" id="nfm-pop-never"><span class="bx"></span>다시 보지 않기</label>
+  <button class="nf-btn rc-pop" id="nfm-rc" style="display:none" onclick="rcFromPop()">2026 리캡 보기</button>
   <button class="nf-btn p" id="nfm-pop-ok" style="margin-top:12px;" onclick="nfMobPopClose()">확인</button>
   <button class="nf-btn s" style="margin-top:4px;" onclick="nfMobPopGuide()">사용법 보기</button>
 </div>
@@ -11563,7 +11622,7 @@ function pxDiaryDate(v,skipDirty){
       <button class="nfp-x" onclick="nfPcPopClose()" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="nf-poptitle" id="nfp-pop-t" style="font-size:26px;margin:12px 0 8px;">새로운 기능이 추가됐어요</div>
     <div id="nfp-pop-items"></div>
-    <div class="nfp-foot"><label class="nf-chk"><input type="checkbox" id="nfp-pop-never"><span class="bx"></span>다시 보지 않기</label><button class="nf-btn s" onclick="nfPcPopGuide()">사용법 보기</button><button class="nf-btn p" id="nfp-pop-ok" onclick="nfPcPopClose()">확인</button></div>
+    <button class="nf-btn rc-pop" id="nfp-rc" style="display:none;margin:16px 0 0" onclick="rcFromPop()">2026 리캡 보기</button><div class="nfp-foot"><label class="nf-chk"><input type="checkbox" id="nfp-pop-never"><span class="bx"></span>다시 보지 않기</label><button class="nf-btn s" onclick="nfPcPopGuide()">사용법 보기</button><button class="nf-btn p" id="nfp-pop-ok" onclick="nfPcPopClose()">확인</button></div>
   </div>
 </div>
 
@@ -11576,6 +11635,9 @@ function pxDiaryDate(v,skipDirty){
 var NF_KEY='do_news_seen'; // 이 기기에서 마지막으로 본 안내 id (Drive 동기화 대상 아님)
 try{['g_cal_token','g_cal_exp','do_gcal_on','g_cal_tasks'].forEach(function(k){localStorage.removeItem(k);});}catch(e){}
 var NF_NEWS=[
+  {id:'2026-12-31a',date:'12월 31일',recap:true,items:[
+    {ic:'spark',t:'2026 연말 리캡',d:'올해 남긴 기록으로 만든 스토리형 리캡을 볼 수 있어요. 기록한 날, 가장 꾸준한 습관, 체중·운동, 공부·기분·일기를 한 장씩 넘겨 보세요. 계산은 이 기기 안에서만 이뤄져요. 설정의 새로운 기능에서도 다시 볼 수 있어요.'}
+  ]},
   {id:'2026-12-27a',date:'12월 27일',items:[
     {ic:'spark',t:'모바일 오늘 화면 새 디자인',d:'맨 위에 이번 주 습관 달성 링이 요일별로 보이고, 날짜를 누르면 그날로 이동해요. 오늘 완료는 큰 링으로, 공부는 선 그래프·운동은 막대 그래프로 바뀌었어요. 기분 기록은 인사말 오른쪽 얼굴 버튼으로 옮겼어요.'},
     {ic:'habit',t:'먼슬리 목표를 모바일에서도',d:'습관 아래에서 이번 달 목표를 눌러 체크하고, “설정”에서 목표를 추가할 수 있어요. 기본 포인트 색은 블랙으로 바뀌었고, 설정의 테마 컬러에서 인디고 등 다른 색으로 바꿀 수 있어요.'}
@@ -11664,6 +11726,7 @@ function itemHtml(it,isNew){return '<div class="nf-it"><div class="nf-ico'+(isNe
 var NF_LIMIT=5; // 설정의 새로운 기능 목록에서 처음 보여 줄 항목 수
 function newsHtml(wrapPanel){
   var shown='',more='',count=0,rest=0;
+  if(NF_NEWS.some(function(x){return x.recap;}))shown+='<button type="button" class="rc-entry" onclick="rcOpen()"><span>2026 리캡 보기<small>올해 남긴 기록을 6장으로 돌아봐요</small></span><span aria-hidden="true">›</span></button>';
   NF_NEWS.forEach(function(e){
     var isNew=(e.id===NEW_ID);
     var head='<div class="nf-gd">'+esc(e.date)+(isNew?'<span class="nf-chip">새 소식</span>':'')+'</div>';
@@ -11712,6 +11775,7 @@ var mobOpener=null;
 window.nfMobPopOpen=function(){
   document.getElementById('nfm-pop-chip').textContent=NF_NEWS[0]?NF_NEWS[0].date+' 업데이트':'';
   document.getElementById('nfm-pop-items').innerHTML=popItems(false);
+  var rb=document.getElementById('nfm-rc');if(rb)rb.style.display=(NF_NEWS[0]&&NF_NEWS[0].recap)?'':'none';
   var nv=document.getElementById('nfm-pop-never');if(nv)nv.checked=false;
   var d=document.getElementById('nfm-dim'),p=document.getElementById('nfm-pop');
   d.classList.add('open');p.classList.add('open');p.setAttribute('aria-hidden','false');
@@ -11748,6 +11812,7 @@ window.nfMobClose=function(){
 window.nfPcPopOpen=function(){
   document.getElementById('nfp-pop-chip').textContent=NF_NEWS[0]?NF_NEWS[0].date+' 업데이트':'';
   document.getElementById('nfp-pop-items').innerHTML=popItems(true);
+  var rp=document.getElementById('nfp-rc');if(rp)rp.style.display=(NF_NEWS[0]&&NF_NEWS[0].recap)?'':'none';
   var nv=document.getElementById('nfp-pop-never');if(nv)nv.checked=false;
   document.getElementById('nfp-dim').classList.add('open');
   setTimeout(function(){var b=document.getElementById('nfp-pop-ok');if(b)b.focus();},50);
@@ -11855,6 +11920,159 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   document.addEventListener('touchend',end,{passive:true});
   document.addEventListener('touchcancel',end,{passive:true});
+})();
+</script>
+<div id="rc-root" role="dialog" aria-modal="true" aria-label="연말 리캡" aria-hidden="true">
+  <button type="button" class="rc-arr l" aria-label="이전" onclick="rcGo(-1)">‹</button>
+  <div class="rc-card" id="rc-card"></div>
+  <button type="button" class="rc-arr r" aria-label="다음" onclick="rcGo(1)">›</button>
+</div>
+<script>
+/* ══ 연말 리캡: 올해 기록으로 만든 스토리형 슬라이드 (기기 안에서만 계산, 어디로도 보내지 않음) ══ */
+(function(){
+'use strict';
+var RC_YEAR=2026;
+var cur=0,slides=[];
+function pad2(n){return String(n).padStart(2,'0');}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function num(n){return Number(n).toLocaleString('ko-KR');}
+function stats(){
+  var all=getAllData(),pre=RC_YEAR+'-',habits=[];
+  try{habits=getHabits().map(function(h){return habitName(h);});}catch(e){}
+  var keys=Object.keys(all).filter(function(k){return k.indexOf(pre)===0;}).sort();
+  var S={year:RC_YEAR,rec:0,month:new Array(12).fill(0),hab:{},habTotal:0,wts:[],exMin:0,exDays:0,stMin:0,mood:[0,0,0,0,0],moodN:0,diary:0};
+  habits.forEach(function(n){S.hab[n]={done:0,first:null,streak:0,max:0,prev:null};});
+  keys.forEach(function(k){
+    var d=all[k]||{},has=false;
+    habits.forEach(function(n){
+      var h=S.hab[n];
+      if(d.habits&&d.habits[n]){
+        h.done++;S.habTotal++;has=true;if(!h.first)h.first=k;
+        var p=new Date(k+'T00:00:00');p.setDate(p.getDate()-1);
+        var ps=p.getFullYear()+'-'+pad2(p.getMonth()+1)+'-'+pad2(p.getDate());
+        h.streak=(h.prev===ps)?h.streak+1:1;h.prev=k;if(h.streak>h.max)h.max=h.streak;
+      }
+    });
+    var w=parseFloat(d.weight);if(w>0){S.wts.push(w);has=true;}
+    var ex=d.exercises||(d.exercise?[d.exercise]:[]);
+    var em=ex.reduce(function(s,x){return s+(+x.dur||0);},0);
+    if(em>0){S.exMin+=em;S.exDays++;has=true;}else if(ex.length){has=true;}
+    var sm=(d.study||[]).reduce(function(s,x){return s+(+x.dur||0);},0);
+    if(sm>0){S.stMin+=sm;has=true;}
+    var mv=+(d.mood||d.diaryMood||0);
+    if(mv>=1&&mv<=5){S.mood[mv-1]++;S.moodN++;has=true;}
+    if(d.diary||d.diaryTitle){S.diary++;has=true;}
+    if(has){S.rec++;S.month[+k.slice(5,7)-1]++;}
+  });
+  S.habNames=habits;
+  return S;
+}
+function bestHabit(S){
+  var best=null;
+  S.habNames.forEach(function(n){var h=S.hab[n];if(h.done>0&&(!best||h.done>best.h.done||(h.done===best.h.done&&h.max>best.h.max)))best={n:n,h:h};});
+  return best;
+}
+function lastDay(){var t=new Date(),e=new Date(RC_YEAR,11,31);return t<e?t:e;}
+function build(){
+  var S=stats(),out=[];
+  out.push({c:'dark',t:'DAY ONE',h:'<div class="rc-b" style="justify-content:center"><div class="rc-k">'+'나의'+'</div><div class="rc-big" style="font-size:120px;letter-spacing:-.06em">'+S.year+'</div><div class="rc-t" style="margin-top:18px">올해의 기록을<br>돌아볼게요</div><div class="rc-p">화면을 탭하면 다음으로 넘어가요</div></div>'});
+  if(!S.rec){
+    out.push({c:'light',t:'기록',h:'<div class="rc-b" style="justify-content:center"><div class="rc-t">아직 '+S.year+'년<br>기록이 없어요</div><div class="rc-p">습관, 체중, 운동, 일기를 기록하면 다음 리캡에서 만나요.</div></div>'});
+  }else{
+    var mx=0,mi=0;S.month.forEach(function(v,i){if(v>mx){mx=v;mi=i;}});
+    var days=Math.round((new Date(RC_YEAR+1,0,1)-new Date(RC_YEAR,0,1))/864e5);
+    var pct=Math.round(S.rec/days*100);
+    out.push({c:'light',t:'기록한 날',h:'<div class="rc-b"><div class="rc-k">올해 데이원에 남긴 날</div><div class="rc-big rc-ac">'+S.rec+'<small>일</small></div><div class="rc-p">1년의 '+pct+'%, 가장 많이 기록한 달은 <b>'+(mi+1)+'월('+mx+'일)</b>이에요.</div><div class="rc-c" style="margin-top:auto;padding:22px 18px 14px"><div class="rc-bars">'+S.month.map(function(v,i){return '<div><i class="'+(i===mi?'hi':'')+'" style="height:'+Math.max(4,v/Math.max(mx,1)*140)+'px"></i><span>'+(i+1)+'</span></div>';}).join('')+'</div></div></div>'});
+    var bh=bestHabit(S);
+    if(bh){
+      var end=lastDay(),from=new Date(bh.h.first+'T00:00:00');
+      var span=Math.max(1,Math.round((end-from)/864e5)+1);
+      var rate=Math.min(100,Math.round(bh.h.done/span*100));
+      var tot=Math.min(100,Math.round(S.habTotal/(S.rec*Math.max(S.habNames.length,1))*100));
+      out.push({c:'ind',t:'습관',h:'<div class="rc-b"><div class="rc-k">가장 꾸준했던 습관</div><div class="rc-t" style="font-size:38px;word-break:keep-all">'+esc(bh.n)+'</div><div class="rc-2" style="margin-top:26px"><div class="rc-c"><div class="rc-l">최장 연속</div><div class="rc-n">'+bh.h.max+'<small>일</small></div></div><div class="rc-c"><div class="rc-l">달성률</div><div class="rc-n">'+rate+'<small>%</small></div></div></div><div class="rc-c" style="margin-top:auto;padding:20px"><div class="rc-l" style="font-size:14px">올해 전체 습관 완료율</div><div class="rc-track"><i style="width:'+tot+'%"></i></div><div style="font-size:26px;font-weight:800">'+tot+'%<span style="font-size:14px;font-weight:600;margin-left:8px;color:var(--sub)">'+num(S.habTotal)+'번 체크</span></div></div></div>'});
+    }
+    var hasW=S.wts.length>=2;
+    if(hasW||S.exMin>0){
+      var h='<div class="rc-b">',first=S.wts[0],last=S.wts[S.wts.length-1];
+      if(hasW){
+        var diff=Math.round((last-first)*10)/10,mn=Math.min.apply(null,S.wts),mxw=Math.max.apply(null,S.wts),pts=[],N=Math.min(S.wts.length,24);
+        for(var i=0;i<N;i++){var v=S.wts[Math.round(i*(S.wts.length-1)/Math.max(N-1,1))];pts.push((6+i*(322/Math.max(N-1,1))).toFixed(1)+','+(10+(mxw===mn?50:(mxw-v)/(mxw-mn)*100)).toFixed(1));}
+        var lp=pts[pts.length-1].split(',');
+        h+='<div class="rc-k">체중 변화</div><div class="rc-big">'+(diff>0?'+':diff<0?'−':'')+Math.abs(diff).toFixed(1)+'<small>kg</small></div><div class="rc-p" style="margin-top:8px">'+first.toFixed(1)+'kg → '+last.toFixed(1)+'kg</div><svg viewBox="0 0 334 120" style="margin-top:18px;width:100%" aria-hidden="true"><polyline fill="none" stroke="var(--ac)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(' ')+'"/><circle cx="'+lp[0]+'" cy="'+lp[1]+'" r="6" fill="var(--ac)"/></svg>';
+      }else{
+        h+='<div class="rc-k">올해의 운동</div><div class="rc-big">'+Math.round(S.exMin/60)+'<small>시간</small></div>';
+      }
+      if(S.exMin>0){
+        h+='<div class="rc-2" style="margin-top:auto"><div class="rc-c"><div class="rc-l">운동 시간</div><div class="rc-n">'+(S.exMin>=600?Math.round(S.exMin/60):Math.round(S.exMin/6)/10)+'<small>시간</small></div></div><div class="rc-c"><div class="rc-l">운동한 날</div><div class="rc-n">'+S.exDays+'<small>일</small></div></div></div>';
+      }
+      out.push({c:'dark',t:hasW?'체중 · 운동':'운동',h:h+'</div>'});
+    }
+    if(S.stMin>0||S.moodN>0||S.diary>0){
+      var g='<div class="rc-b">';
+      if(S.stMin>0)g+='<div class="rc-k">공부한 시간</div><div class="rc-big">'+(S.stMin>=600?Math.round(S.stMin/60):Math.round(S.stMin/6)/10)+'<small>시간</small></div>';
+      var cols=['#C9D1F8','#B0BCF4','#7E92F0','#5470EA','#2D4BE0'];
+      if(S.moodN>0){
+        var good=Math.round((S.mood[3]+S.mood[4])/S.moodN*100);
+        g+='<div class="rc-c" style="margin-top:'+(S.stMin>0?26:0)+'px"><div class="rc-l" style="font-size:14px;margin-bottom:14px">올해의 기분</div><div class="rc-seg">'+S.mood.map(function(v,i){return v?'<i style="flex:'+v+';background:'+cols[i]+'"></i>':'';}).join('')+'</div><div style="font-size:15px;color:var(--sub);margin-top:12px">기분이 좋았던 날(좋음 이상)이 <b style="color:var(--fg)">'+good+'%</b>였어요</div></div>';
+      }
+      if(S.diary>0)g+='<div class="rc-c" style="margin-top:12px;display:flex;justify-content:space-between;align-items:center"><span class="rc-k" style="margin:0;font-size:16px">일기 쓴 날</span><span class="rc-ac" style="font-size:34px;font-weight:800">'+S.diary+'일</span></div>';
+      out.push({c:'light',t:'공부 · 기분 · 일기',h:g+'</div>'});
+    }
+  }
+  out.push({c:'dark',t:'DAY ONE',h:'<div class="rc-b" style="justify-content:center"><div class="rc-t" style="font-size:38px">한 해 동안<br>수고했어요</div><div class="rc-p" style="font-size:18px;margin-top:18px">'+(S.year+1)+'년에도 매일의 기록을<br>데이원이 함께할게요.</div><div class="rc-btns"><button type="button" class="rc-btn p" onclick="rcClose()">닫기</button><button type="button" class="rc-btn s" onclick="rcSet(0)">처음부터 다시 보기</button></div></div>'});
+  return out;
+}
+function render(){
+  var card=document.getElementById('rc-card');
+  card.innerHTML=slides.map(function(s,i){
+    return '<div class="rc-sl rc-'+s.c+(i===cur?' on':'')+'" aria-hidden="'+(i===cur?'false':'true')+'">'+s.h+'</div>';
+  }).join('')+'<div class="rc-bar" id="rc-bar"></div><div class="rc-top"><span id="rc-tt"></span><button type="button" class="rc-x" aria-label="닫기" onclick="rcClose()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="rc-tap l" onclick="rcGo(-1)"></div><div class="rc-tap r" onclick="rcGo(1)"></div><div class="rc-hint"><span class="rc-h1">탭하여 넘기기</span><span class="rc-h2">← → 키로 넘기기 · Esc 닫기</span></div>';
+  paint();
+}
+function paint(){
+  var s=slides[cur];if(!s)return;
+  var card=document.getElementById('rc-card');
+  [].forEach.call(card.querySelectorAll('.rc-sl'),function(el,i){el.classList.toggle('on',i===cur);el.setAttribute('aria-hidden',i===cur?'false':'true');});
+  var dk=s.c!=='light';
+  card.style.setProperty('--rc-bf',dk?'#fff':'#111');
+  var x=card.querySelector('.rc-x'),tt=document.getElementById('rc-tt');
+  card.className='rc-card rc-'+s.c;
+  tt.textContent=s.t;
+  document.getElementById('rc-bar').innerHTML=slides.map(function(_,i){return '<i class="'+(i<=cur?'on':'')+'"></i>';}).join('');
+  var h=card.querySelector('.rc-hint');if(h)h.style.display=(cur===slides.length-1)?'none':'';
+}
+function key(e){
+  var r=document.getElementById('rc-root');if(!r||!r.classList.contains('open'))return;
+  if(e.key==='Escape'){e.preventDefault();window.rcClose();}
+  else if(e.key==='ArrowRight'){e.preventDefault();window.rcGo(1);}
+  else if(e.key==='ArrowLeft'){e.preventDefault();window.rcGo(-1);}
+}
+var opener=null;
+window.rcOpen=function(){
+  slides=build();cur=0;opener=document.activeElement;
+  var r=document.getElementById('rc-root');render();
+  r.classList.add('open');r.setAttribute('aria-hidden','false');
+  document.addEventListener('keydown',key);
+  var cd=document.getElementById('rc-card');cd.setAttribute('tabindex','-1');cd.focus();
+};
+window.rcClose=function(){
+  var r=document.getElementById('rc-root');r.classList.remove('open');r.setAttribute('aria-hidden','true');
+  document.removeEventListener('keydown',key);
+  if(opener&&opener.focus){try{opener.focus();}catch(e){}}
+};
+window.rcSet=function(i){cur=Math.max(0,Math.min(slides.length-1,i));paint();};
+window.rcGo=function(d){
+  var n=cur+d;
+  if(n>=slides.length){window.rcClose();return;}
+  if(n<0)n=0;
+  window.rcSet(n);
+};
+/* 팝업·새로운 기능 목록에서 리캡 열기 */
+window.rcFromPop=function(){
+  try{if(window.nfMobPopClose&&document.getElementById('nfm-pop').classList.contains('open')){document.getElementById('nfm-dim').classList.remove('open');var p=document.getElementById('nfm-pop');p.classList.remove('open');p.setAttribute('aria-hidden','true');}}catch(e){}
+  try{var d=document.getElementById('nfp-dim');if(d)d.classList.remove('open');}catch(e){}
+  window.rcOpen();
+};
 })();
 </script>
 </body>
