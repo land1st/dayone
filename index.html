@@ -10645,8 +10645,11 @@ function saveTrackerNames(){
   const mobExInp=document.getElementById('mob-tracker-ex-inp');
   const mobStInp=document.getElementById('mob-tracker-study-inp');
   // 활성 입력창(값이 있는 쪽) 우선
-  const exVal=(pcExInp?.value.trim()||mobExInp?.value.trim()||'운동');
-  const stVal=(pcStInp?.value.trim()||mobStInp?.value.trim()||'공부');
+  const pick=(a,b,key,def)=>{const cur=localStorage.getItem(key)||def;const vis=e=>e&&e.offsetParent!==null;const av=(a&&a.value.trim())||'',bv=(b&&b.value.trim())||'';
+    if(vis(a)&&av)return av;if(vis(b)&&bv)return bv;
+    if(av&&av!==cur)return av;if(bv&&bv!==cur)return bv;return av||bv||def;};
+  const exVal=pick(pcExInp,mobExInp,'tracker_ex_name','운동');
+  const stVal=pick(pcStInp,mobStInp,'tracker_study_name','공부');
   localStorage.setItem('tracker_ex_name',exVal);
   localStorage.setItem('tracker_study_name',stVal);
   applyTrackerNames();
@@ -11685,7 +11688,8 @@ var NF_KEY='do_news_seen'; // 이 기기에서 마지막으로 본 안내 id (Dr
 try{['g_cal_token','g_cal_exp','do_gcal_on','g_cal_tasks'].forEach(function(k){localStorage.removeItem(k);});}catch(e){}
 var NF_NEWS=[
   {id:'2027-01-01b',date:'1월 1일',items:[
-    {ic:'spark',t:'대시보드에도 트래커 이름 적용',d:'설정에서 바꾼 운동·공부 트래커 이름이 PC 홈 카드, 차트 설정, 통계 제목, 기록 모아보기, 모바일 오늘 화면에 모두 똑같이 보여요.'}]},
+    {ic:'spark',t:'대시보드에도 트래커 이름 적용',d:'설정에서 바꾼 운동·공부 트래커 이름이 PC 홈 카드, 차트 설정, 통계 제목, 기록 모아보기, 모바일 오늘 화면에 모두 똑같이 보여요.'},
+    {ic:'spark',t:'모바일에서 트래커 이름 저장 오류 수정',d:'모바일 설정에서 바꾼 트래커 이름이 저장되지 않던 문제를 고쳤어요.'}]},
   {id:'2027-01-01a',date:'1월 1일',recap:true,items:[
     {ic:'spark',t:'기록 태그와 태그 통계',d:'공부(트래커 이름 변경 가능) 기록을 남길 때 최근에 쓴 태그가 칩으로 나와 눌러서 고를 수 있어요. 통계에서는 태그별 시간 비율, 월별 추이, 기록한 날과 최장 연속을 볼 수 있고, 연말 리캡에도 태그별 시간이 나와요.'},
     {ic:'spark',t:'트래커 이름이 모든 화면에',d:'설정에서 바꾼 공부 트래커 이름이 모바일 오늘 화면, 월간 리포트, 기록 모아보기, 연말 리캡에도 그대로 보여요.'}
