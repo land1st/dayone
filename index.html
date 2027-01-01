@@ -3645,8 +3645,8 @@ body.dark{--pcd-dot:#46464A;}
 @media(prefers-reduced-motion:reduce){.rc-sl{transition:none}}
 </style>
 <style id="tg-style">
-:root{--tg1:#2D4BE0;--tg2:#7E92F0;--tg3:#C9D1F8;--tg4:#D4D4DA}
-body.dark{--tg1:#8EA2FF;--tg2:#5C73D9;--tg3:#3A4373;--tg4:#48484A}
+:root{--tg1:#2D4BE0;--tg2:#7E92F0;--tg3:#14B8A6;--tg4:#F59E0B;--tg5:#EC6A8B;--tg6:#8B5CF6;--tg7:#5BA4E6;--tg8:#B8B8C0;--tg9:#DADADF}
+body.dark{--tg1:#8EA2FF;--tg2:#5C73D9;--tg3:#2DD4BF;--tg4:#FBBF24;--tg5:#F472A0;--tg6:#A78BFA;--tg7:#7DB9F0;--tg8:#6A6A70;--tg9:#48484A}
 .tg-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
 .tg-chips:empty{display:none}
 .tg-chip{height:34px;padding:0 14px;border-radius:17px;border:0;background:var(--surface2,#F2F2F7);color:var(--text,#111);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
@@ -11689,6 +11689,7 @@ try{['g_cal_token','g_cal_exp','do_gcal_on','g_cal_tasks'].forEach(function(k){l
 var NF_NEWS=[
   {id:'2027-01-01b',date:'1월 1일',items:[
     {ic:'spark',t:'대시보드에도 트래커 이름 적용',d:'설정에서 바꾼 운동·공부 트래커 이름이 PC 홈 카드, 차트 설정, 통계 제목, 기록 모아보기, 모바일 오늘 화면에 모두 똑같이 보여요.'},
+    {ic:'spark',t:'태그 통계에서 태그를 각각 따로 표시',d:'상위 3개만 색을 받고 나머지가 기타로 묶이던 방식을 바꿨어요. 고른 기간에 많이 쓴 태그부터 최대 7개가 각자 색으로 나오고, 태그를 안 적은 기록은 “태그 없음”으로 보여요.'},
     {ic:'spark',t:'모바일에서 트래커 이름 저장 오류 수정',d:'모바일 설정에서 바꾼 트래커 이름이 저장되지 않던 문제를 고쳤어요.'}]},
   {id:'2027-01-01a',date:'1월 1일',recap:true,items:[
     {ic:'spark',t:'기록 태그와 태그 통계',d:'공부(트래커 이름 변경 가능) 기록을 남길 때 최근에 쓴 태그가 칩으로 나와 눌러서 고를 수 있어요. 통계에서는 태그별 시간 비율, 월별 추이, 기록한 날과 최장 연속을 볼 수 있고, 연말 리캡에도 태그별 시간이 나와요.'},
@@ -12153,16 +12154,22 @@ function entries(){
   return out;
 }
 /* 최근 1년 기준 상위 3개 태그 = 고유 색, 나머지·빈 태그 = 기타 */
-function ranking(E){
-  var now=new Date(),from=new Date(now);from.setDate(from.getDate()-364);var f=ds(from),map={};
+function rankFrom(E,f){
+  var map={};
   E.forEach(function(e){if(e.k>=f&&e.tag&&e.tag!=='기타')map[e.tag]=(map[e.tag]||0)+e.m;});
-  return Object.keys(map).sort(function(a,b){return map[b]-map[a];}).slice(0,3);
+  return Object.keys(map).sort(function(a,b){return map[b]-map[a];});
 }
-function grp(tag,top){var i=top.indexOf(tag);return i>=0?i:3;}
+/* 선택한 기간에서 많이 쓴 태그부터 색을 주고(최대 7개), 그래프 기간(12개월)의 나머지 태그가 뒤를 잇는다 */
+function ranking(E,f){
+  var n=new Date(),b=ds(new Date(n.getFullYear(),n.getMonth()-11,1)),top=rankFrom(E,f);
+  rankFrom(E,b).forEach(function(t){if(top.indexOf(t)<0)top.push(t);});
+  return top.slice(0,7);
+}
+function grp(tag,top){if(!tag)return 7;var i=top.indexOf(tag);return i>=0?i:8;}
 function startOf(r){var n=new Date();if(r==='m')return ds(new Date(n.getFullYear(),n.getMonth(),1));var d=new Date(n);d.setDate(d.getDate()-(r==='q'?89:364));return ds(d);}
 function calc(r){
-  var E=entries(),top=ranking(E),f=startOf(r),t=ds(new Date());
-  var G=[0,1,2,3].map(function(i){return {i:i,name:i<3?top[i]:'기타',m:0,days:{}};});
+  var E=entries(),f=startOf(r),top=ranking(E,f),t=ds(new Date());
+  var G=[0,1,2,3,4,5,6,7,8].map(function(i){return {i:i,name:i<7?top[i]:(i===7?'태그 없음':'기타'),m:0,days:{}};});
   var any={};
   E.forEach(function(e){
     if(e.k<f||e.k>t)return;var g=G[grp(e.tag,top)];g.m+=e.m;g.days[e.k]=1;any[e.k]=1;
@@ -12192,7 +12199,7 @@ function legend(R,pct){
 }
 function months(n,top,E){
   var now=new Date(),cols=[];
-  for(var i=n-1;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1);cols.push({key:d.getFullYear()+'-'+p2(d.getMonth()+1),lbl:(d.getMonth()+1)+'월',v:[0,0,0,0]});}
+  for(var i=n-1;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1);cols.push({key:d.getFullYear()+'-'+p2(d.getMonth()+1),lbl:(d.getMonth()+1)+'월',v:[0,0,0,0,0,0,0,0,0]});}
   E.forEach(function(e){var c=cols.filter(function(x){return e.k.indexOf(x.key)===0;})[0];if(c)c.v[grp(e.tag,top)]+=e.m;});
   var mx=Math.max.apply(null,cols.map(function(c){return c.v.reduce(function(a,b){return a+b;},0);}).concat([1]));
   return '<div class="tg-bars">'+cols.map(function(c){
